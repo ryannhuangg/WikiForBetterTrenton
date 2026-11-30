@@ -10,7 +10,7 @@ zh:{signup:'创建账户',noAcct:'没有账户？注册',haveAcct:'已有账户�
 Object.assign(A.en,{access:"Accessibility",aTheme:"Theme",aAuto:"System",aLight:"Light",aDark:"Dark",aSize:"Text size",aContrast:"High contrast",aMotion:"Reduce motion",aMarks:"Mark selected items with underlines and checks, not color alone",aReset:"Reset to defaults",aDevSize:"Match device text size",aHint:"Need larger text or higher contrast?",aAdjust:"Adjust",aNo:"No thanks"});
 Object.assign(A.es,{access:"Accesibilidad",aTheme:"Tema",aAuto:"Sistema",aLight:"Claro",aDark:"Oscuro",aSize:"Tamaño del texto",aContrast:"Alto contraste",aMotion:"Reducir movimiento",aMarks:"Marcar lo seleccionado con subrayados y marcas, no solo con color",aReset:"Restablecer",aDevSize:"Usar el tamaño de texto del dispositivo",aHint:"¿Necesitas texto más grande o más contraste?",aAdjust:"Ajustar",aNo:"No, gracias"});
 Object.assign(A.hi,{access:"सुलभता",aTheme:"थीम",aAuto:"सिस्टम",aLight:"हल्का",aDark:"गहरा",aSize:"टेक्स्ट का आकार",aContrast:"उच्च कंट्रास्ट",aMotion:"एनिमेशन कम करें",aMarks:"चुने हुए आइटम को केवल रंग से नहीं, रेखांकन और निशान से दिखाएँ",aReset:"डिफ़ॉल्ट पर लौटें",aDevSize:"डिवाइस के टेक्स्ट आकार का उपयोग करें",aHint:"बड़ा टेक्स्ट या ज़्यादा कंट्रास्ट चाहिए?",aAdjust:"बदलें",aNo:"नहीं, धन्यवाद"});
-Object.assign(A.tl,{access:"Accessibility",aTheme:"Tema",aAuto:"Sistema",aLight:"Maliwanag",aDark:"Madilim",aSize:"Laki ng teksto",aContrast:"Mataas na contrast",aMotion:"Bawasan ang galaw",aMarks:"Markahan ang napili ng underline at tsek, hindi kulay lang",aReset:"I-reset",aDevSize:"Gamitin ang laki ng teksto ng device",aHint:"Kailangan ng mas malaking teksto o mas mataas na contrast?",aAdjust:"I-adjust",aNo:"Hindi, salamat"});
+Object.assign(A.tl,{access:"Aksesibilidad",aTheme:"Tema",aAuto:"Sistema",aLight:"Maliwanag",aDark:"Madilim",aSize:"Laki ng teksto",aContrast:"Mataas na contrast",aMotion:"Bawasan ang galaw",aMarks:"Markahan ang napili ng underline at tsek, hindi kulay lang",aReset:"I-reset",aDevSize:"Gamitin ang laki ng teksto ng device",aHint:"Kailangan ng mas malaking teksto o mas mataas na contrast?",aAdjust:"I-adjust",aNo:"Hindi, salamat"});
 Object.assign(A.ko,{access:"접근성",aTheme:"테마",aAuto:"시스템",aLight:"라이트",aDark:"다크",aSize:"글자 크기",aContrast:"고대비",aMotion:"움직임 줄이기",aMarks:"선택 항목을 색상만이 아니라 밑줄과 체크로 표시",aReset:"기본값으로 되돌리기",aDevSize:"기기 글자 크기 따르기",aHint:"더 큰 글자나 높은 대비가 필요하신가요?",aAdjust:"조정",aNo:"괜찮아요"});
 Object.assign(A.zh,{access:"无障碍",aTheme:"主题",aAuto:"跟随系统",aLight:"浅色",aDark:"深色",aSize:"文字大小",aContrast:"高对比度",aMotion:"减少动画",aMarks:"用下划线和对勾标记所选项，而不只靠颜色",aReset:"恢复默认",aDevSize:"跟随设备文字大小",aHint:"需要更大的文字或更高的对比度吗？",aAdjust:"调整",aNo:"不用了"});
 
@@ -77,7 +77,7 @@ Object.assign(A.zh,{undo:'撤销',axDone:'设置已重置。'});
 Object.assign(A.en,{ad:{admin:'Admin',adminOnly:'Admins only.',mtgs:'Meetings',subs:'Submissions',wikiT:'Wiki',councilMtg:'Council meeting',mDate:'Meeting date',title:'Title',outcomeF:'Outcome (optional, shown on the meeting card)',summary:'Summary',relA:'Related articles',saveM:'Save meeting',cancelEd:'Cancel edit',filter:'Filter',wikiArt:'Wiki article',idUrl:'ID (used in the URL)',topic:'Topic',shortS:'Short summary',bodyF:'Body (blank line between paragraphs)',imgUrl:'Image URL',imgCr:'Image credit',imgAlt:'Image alt text (describes the photo for screen readers)',saveW:'Save wiki article',photoSubs:'Photo submissions',caption:'Caption',tagsCsv:'Tags (comma-separated, max 5)',saveS:'Save submission',showRev:'Show reviewed',noArts:'No articles yet.',noSubs:'No submissions.',noPend:'No pending submissions.',viewPhoto:'View photo',edit:'Edit',approve:'Approve',reject:'Reject',del:'Delete',saved:'Saved.',couldNot:'Could not save: ',failed:'Failed: ',mDel:'Meeting deleted.',wDel:'Wiki article deleted. It was also removed from any meetings.',sDel:'Submission deleted.',sApp:'Submission approved.',sRej:'Submission rejected.',status:'Status: ',topicL:'Topic: ',submitted:'Submitted: ',pending:'pending',approved:'approved',rejected:'rejected'}});
 Object.assign(A.es,{ad:{admin:'Administración',adminOnly:'Solo para administradores.',mtgs:'Reuniones',subs:'Envíos',wikiT:'Wiki',councilMtg:'Reunión del concejo',mDate:'Fecha de la reunión',title:'Título',outcomeF:'Resultado (opcional, se muestra en la tarjeta de la reunión)',summary:'Resumen',relA:'Artículos relacionados',saveM:'Guardar reunión',cancelEd:'Cancelar edición',filter:'Filtrar',wikiArt:'Artículo de la wiki',idUrl:'ID (se usa en la URL)',topic:'Tema',shortS:'Resumen corto',bodyF:'Texto (deja una línea en blanco entre párrafos)',imgUrl:'URL de la imagen',imgCr:'Crédito de la imagen',imgAlt:'Texto alternativo (describe la foto para lectores de pantalla)',saveW:'Guardar artículo',photoSubs:'Fotos enviadas',caption:'Pie de foto',tagsCsv:'Etiquetas (separadas por comas, máx. 5)',saveS:'Guardar envío',showRev:'Mostrar revisados',noArts:'Aún no hay artículos.',noSubs:'No hay envíos.',noPend:'No hay envíos pendientes.',viewPhoto:'Ver foto',edit:'Editar',approve:'Aprobar',reject:'Rechazar',del:'Eliminar',saved:'Guardado.',couldNot:'No se pudo guardar: ',failed:'Error: ',mDel:'Reunión eliminada.',wDel:'Artículo eliminado. También se quitó de las reuniones.',sDel:'Envío eliminado.',sApp:'Envío aprobado.',sRej:'Envío rechazado.',status:'Estado: ',topicL:'Tema: ',submitted:'Enviado: ',pending:'pendiente',approved:'aprobado',rejected:'rechazado'}});
 Object.assign(A.zh,{ad:{admin:'管理',adminOnly:'仅限管理员。',mtgs:'会议',subs:'投稿',wikiT:'百科',councilMtg:'市议会会议',mDate:'会议日期',title:'标题',outcomeF:'结果（可选，显示在会议卡片上）',summary:'摘要',relA:'相关文章',saveM:'保存会议',cancelEd:'取消编辑',filter:'筛选',wikiArt:'百科文章',idUrl:'ID（用于网址）',topic:'主题',shortS:'简短摘要',bodyF:'正文（段落之间空一行）',imgUrl:'图片网址',imgCr:'图片来源',imgAlt:'图片替代文字（为读屏软件描述照片）',saveW:'保存百科文章',photoSubs:'照片投稿',caption:'说明',tagsCsv:'标签（用逗号分隔，最多 5 个）',saveS:'保存投稿',showRev:'显示已审核',noArts:'还没有文章。',noSubs:'没有投稿。',noPend:'没有待审核的投稿。',viewPhoto:'查看照片',edit:'编辑',approve:'通过',reject:'拒绝',del:'删除',saved:'已保存。',couldNot:'无法保存：',failed:'失败：',mDel:'会议已删除。',wDel:'百科文章已删除，并已从相关会议中移除。',sDel:'投稿已删除。',sApp:'投稿已通过。',sRej:'投稿已拒绝。',status:'状态：',topicL:'主题：',submitted:'提交时间：',pending:'待审核',approved:'已通过',rejected:'已拒绝'}});
-Object.assign(A.tl,{ad:{admin:'Admin',adminOnly:'Para sa admin lamang.',mtgs:'Mga pulong',subs:'Mga isinumite',wikiT:'Wiki',councilMtg:'Pulong ng konseho',mDate:'Petsa ng pulong',title:'Pamagat',outcomeF:'Resulta (opsyonal, makikita sa card ng pulong)',summary:'Buod',relA:'Mga kaugnay na artikulo',saveM:'I-save ang pulong',cancelEd:'Kanselahin ang pag-edit',filter:'Salain',wikiArt:'Artikulo ng wiki',idUrl:'ID (ginagamit sa URL)',topic:'Paksa',shortS:'Maikling buod',bodyF:'Nilalaman (blangkong linya sa pagitan ng mga talata)',imgUrl:'URL ng larawan',imgCr:'Kredito ng larawan',imgAlt:'Alt text ng larawan (inilalarawan ang larawan para sa screen reader)',saveW:'I-save ang artikulo',photoSubs:'Mga isinumiteng larawan',caption:'Caption',tagsCsv:'Mga tag (hiwalay sa kuwit, hanggang 5)',saveS:'I-save ang isinumite',showRev:'Ipakita ang nasuri na',noArts:'Wala pang artikulo.',noSubs:'Walang isinumite.',noPend:'Walang naghihintay na isinumite.',viewPhoto:'Tingnan ang larawan',edit:'I-edit',approve:'Aprubahan',reject:'Tanggihan',del:'Burahin',saved:'Na-save.',couldNot:'Hindi ma-save: ',failed:'Nabigo: ',mDel:'Nabura ang pulong.',wDel:'Nabura ang artikulo. Inalis din ito sa mga pulong.',sDel:'Nabura ang isinumite.',sApp:'Naaprubahan ang isinumite.',sRej:'Tinanggihan ang isinumite.',status:'Status: ',topicL:'Paksa: ',submitted:'Isinumite: ',pending:'naghihintay',approved:'aprubado',rejected:'tinanggihan'}});
+Object.assign(A.tl,{ad:{admin:'Admin',adminOnly:'Para sa admin lamang.',mtgs:'Mga pulong',subs:'Mga isinumite',wikiT:'Wiki',councilMtg:'Pulong ng konseho',mDate:'Petsa ng pulong',title:'Pamagat',outcomeF:'Resulta (opsyonal, makikita sa card ng pulong)',summary:'Buod',relA:'Mga kaugnay na artikulo',saveM:'I-save ang pulong',cancelEd:'Kanselahin ang pag-edit',filter:'Salain',wikiArt:'Artikulo ng wiki',idUrl:'ID (ginagamit sa URL)',topic:'Paksa',shortS:'Maikling buod',bodyF:'Nilalaman (blangkong linya sa pagitan ng mga talata)',imgUrl:'URL ng larawan',imgCr:'Kredito ng larawan',imgAlt:'Alt text ng larawan (inilalarawan ang larawan para sa screen reader)',saveW:'I-save ang artikulo',photoSubs:'Mga isinumiteng larawan',caption:'Paglalarawan',tagsCsv:'Mga tag (hiwalay sa kuwit, hanggang 5)',saveS:'I-save ang isinumite',showRev:'Ipakita ang nasuri na',noArts:'Wala pang artikulo.',noSubs:'Walang isinumite.',noPend:'Walang naghihintay na isinumite.',viewPhoto:'Tingnan ang larawan',edit:'I-edit',approve:'Aprubahan',reject:'Tanggihan',del:'Burahin',saved:'Na-save.',couldNot:'Hindi ma-save: ',failed:'Nabigo: ',mDel:'Nabura ang pulong.',wDel:'Nabura ang artikulo. Inalis din ito sa mga pulong.',sDel:'Nabura ang isinumite.',sApp:'Naaprubahan ang isinumite.',sRej:'Tinanggihan ang isinumite.',status:'Katayuan: ',topicL:'Paksa: ',submitted:'Isinumite: ',pending:'naghihintay',approved:'aprubado',rejected:'tinanggihan'}});
 Object.assign(A.ko,{ad:{admin:'관리자',adminOnly:'관리자 전용입니다.',mtgs:'회의',subs:'제출물',wikiT:'위키',councilMtg:'시의회 회의',mDate:'회의 날짜',title:'제목',outcomeF:'결과 (선택, 회의 카드에 표시)',summary:'요약',relA:'관련 글',saveM:'회의 저장',cancelEd:'편집 취소',filter:'필터',wikiArt:'위키 글',idUrl:'ID (URL에 사용)',topic:'주제',shortS:'짧은 요약',bodyF:'본문 (문단 사이에 빈 줄)',imgUrl:'이미지 URL',imgCr:'이미지 출처',imgAlt:'이미지 대체 텍스트 (화면 낭독기용 사진 설명)',saveW:'위키 글 저장',photoSubs:'사진 제출물',caption:'설명',tagsCsv:'태그 (쉼표로 구분, 최대 5개)',saveS:'제출물 저장',showRev:'검토한 항목 보기',noArts:'아직 글이 없습니다.',noSubs:'제출물이 없습니다.',noPend:'대기 중인 제출물이 없습니다.',viewPhoto:'사진 보기',edit:'편집',approve:'승인',reject:'거절',del:'삭제',saved:'저장했습니다.',couldNot:'저장할 수 없습니다: ',failed:'실패: ',mDel:'회의를 삭제했습니다.',wDel:'위키 글을 삭제했습니다. 관련 회의에서도 제거되었습니다.',sDel:'제출물을 삭제했습니다.',sApp:'제출물을 승인했습니다.',sRej:'제출물을 거절했습니다.',status:'상태: ',topicL:'주제: ',submitted:'제출일: ',pending:'대기 중',approved:'승인됨',rejected:'거절됨'}});
 Object.assign(A.hi,{ad:{admin:'एडमिन',adminOnly:'केवल एडमिन के लिए।',mtgs:'बैठकें',subs:'सबमिशन',wikiT:'विकी',councilMtg:'परिषद की बैठक',mDate:'बैठक की तारीख',title:'शीर्षक',outcomeF:'परिणाम (वैकल्पिक, बैठक कार्ड पर दिखता है)',summary:'सारांश',relA:'संबंधित लेख',saveM:'बैठक सहेजें',cancelEd:'संपादन रद्द करें',filter:'फ़िल्टर',wikiArt:'विकी लेख',idUrl:'ID (URL में उपयोग होता है)',topic:'विषय',shortS:'छोटा सारांश',bodyF:'मुख्य पाठ (अनुच्छेदों के बीच खाली पंक्ति)',imgUrl:'इमेज URL',imgCr:'इमेज का श्रेय',imgAlt:'इमेज का वैकल्पिक पाठ (स्क्रीन रीडर के लिए फ़ोटो का विवरण)',saveW:'विकी लेख सहेजें',photoSubs:'फ़ोटो सबमिशन',caption:'कैप्शन',tagsCsv:'टैग (कॉमा से अलग, अधिकतम 5)',saveS:'सबमिशन सहेजें',showRev:'समीक्षा किए गए दिखाएँ',noArts:'अभी कोई लेख नहीं।',noSubs:'कोई सबमिशन नहीं।',noPend:'कोई लंबित सबमिशन नहीं।',viewPhoto:'फ़ोटो देखें',edit:'संपादित करें',approve:'स्वीकृत करें',reject:'अस्वीकार करें',del:'हटाएँ',saved:'सहेजा गया।',couldNot:'सहेजा नहीं जा सका: ',failed:'विफल: ',mDel:'बैठक हटाई गई।',wDel:'विकी लेख हटाया गया। इसे बैठकों से भी हटा दिया गया।',sDel:'सबमिशन हटाया गया।',sApp:'सबमिशन स्वीकृत।',sRej:'सबमिशन अस्वीकृत।',status:'स्थिति: ',topicL:'विषय: ',submitted:'सबमिट किया गया: ',pending:'लंबित',approved:'स्वीकृत',rejected:'अस्वीकृत'}});
 Object.assign(A.en,{meeting:'Meeting',discussed:'Discussed at council meetings'});
@@ -280,10 +280,10 @@ return href?`<a class="${c}"${dc}${attr||''} href="${href}">${inner}</a>`:`<arti
 // outcome is free text from admins; keyword match on the English original
 const outK=o=>/\bnot\b|defund|den(y|ied)|reject|fail|vote[sd]? down/i.test(o)?'no':/\b(approv|funded|pass|adopt)/i.test(o)?'yes':'wait';
 console.assert(outK('Not approved')==='no'&&outK('Defunded')==='no'&&outK('Approved 5-2')==='yes'&&outK('Tabled pending funding')==='wait'&&outK('Bypassed')==='wait','outK');
-const TL={es:'es',hi:'hi',tl:'tl',ko:'ko',zh:'zh-CN'};
+const TL={en:'en',es:'es',hi:'hi',tl:'tl',ko:'ko',zh:'zh-CN'};
 let TC={};
 try{TC=JSON.parse(localStorage.getItem('tc')||'{}')}catch(e){}
-const TX=s=>lang==='en'?s:(TC[lang+'|'+s]||s);
+const TX=s=>TC[lang+'|'+s]||s;
 async function trOne(l,s){
 const k=l+'|'+s;
 if(TC[k])return;
@@ -304,9 +304,10 @@ if(t)TC[k]=t;
 }catch(e){}
 }
 async function prep(list){
-if(lang==='en')return;
 const l=lang;
-const todo=[...new Set(list.filter(s=>s&&!TC[l+'|'+s]))];
+// site content is written in English; in English mode only user submissions can be in another language
+const all=l==='en'?list.filter(s=>USR.has(s)):[...list,...WIKI.map(w=>w.title)];
+const todo=[...new Set(all.filter(s=>s&&!TC[l+'|'+s]))];
 if(!todo.length)return;
 app.innerHTML=`<div class="none">${T().loading}</div>`;
 let i=0;
@@ -332,7 +333,7 @@ store={meetings:m.data||[],links:l.data||[]};
 return store;
 }
 
-let PUB=[];
+let PUB=[],USR=new Set();
 async function loadWiki(){
 if(!sb)return;
 const{data,error}=await sb.from('wiki_articles').select('*').order('title');
@@ -346,6 +347,7 @@ const rows=ph.data||[];
 const su=rows.length?await sb.storage.from('submissions').createSignedUrls(rows.map(r=>r.photo_path),3600):{data:[]};
 const urls=new Map((su.data||[]).map(u=>[u.path,u.signedUrl]));
 PUB=rows.filter(r=>urls.get(r.photo_path)).map(r=>({path:r.photo_path,cat:r.cat||'all',t:r.title,b:r.caption||'',tags:r.tags||[],rel:r.related||[],s:urls.get(r.photo_path),lat:r.lat??null,lng:r.lng??null}));
+USR=new Set(PUB.flatMap(p=>[p.t,p.b,...p.tags]));
 }
 
 async function loadUser(s){
@@ -486,7 +488,7 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 const t=T();
 d.setAttribute('aria-label',o.t);
-d.innerHTML=`<button class="btn icon lbx" type="button" aria-label="${t.close}">${ic('x')}</button><div class="lbimg">${o.s?pic(o.s,1280,o.t):''}</div><div class="lbtx"><h2>${esc(o.t)}</h2>${o.user?`<p class="badge">${ic('user')}${esc(t.userSub)}</p>`:''}${o.b?`<p>${esc(o.b)}</p>`:''}${(o.cat&&o.cat!=='all')||(o.tags&&o.tags.length)?`<div class="tags">${o.cat&&o.cat!=='all'?`<a class="tag" href="#photos/${o.cat}">${esc(nameOf(o.cat))}</a>`:''}${(o.tags||[]).map(x=>o.plain?`<span class="tag">${esc(x)}</span>`:`<a class="tag" href="#tag/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div>`:''}${o.rel&&o.rel.length?`<h3>${esc(t.relT)}</h3><div class="tags">${o.rel.map(x=>`<a class="tag" href="#wiki/${esc(x.id)}">${ic('book-open')}${esc(x.title)}</a>`).join('')}</div>`:''}${hasLoc(o)&&!o.plain?`<a class="btn" href="#map/${(+o.lat).toFixed(4)},${(+o.lng).toFixed(4)}">${ic('map-pin')}${t.onMap}</a>`:''}${hasLoc(o)&&o.plain?`<a class="btn" href="https://www.openstreetmap.org/?mlat=${o.lat}&mlon=${o.lng}#map=18/${o.lat}/${o.lng}" target="_blank" rel="noopener">${ic('map-pin')}${o.lat}, ${o.lng}</a>`:''}${o.meta?`<ul class="meta">${o.meta.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${o.h?`<a class="btn" href="${o.h}">${ic('book-open')}${esc(t.readArt)}</a>`:''}</div>`;
+d.innerHTML=`<button class="btn icon lbx" type="button" aria-label="${t.close}">${ic('x')}</button><div class="lbimg">${o.s?pic(o.s,1280,o.t):''}</div><div class="lbtx"><h2>${esc(o.t)}</h2>${o.user?`<p class="badge">${ic('user')}${esc(t.userSub)}</p>`:''}${o.b?`<p>${esc(o.b)}</p>`:''}${(o.cat&&o.cat!=='all')||(o.tags&&o.tags.length)?`<div class="tags">${o.cat&&o.cat!=='all'?`<a class="tag" href="#photos/${o.cat}">${esc(nameOf(o.cat))}</a>`:''}${(o.tags||[]).map(x=>o.plain?`<span class="tag">${esc(TX(x))}</span>`:`<a class="tag" href="#tag/${encodeURIComponent(x)}">${esc(TX(x))}</a>`).join('')}</div>`:''}${o.rel&&o.rel.length?`<h3>${esc(t.relT)}</h3><div class="tags">${o.rel.map(x=>`<a class="tag" href="#wiki/${esc(x.id)}">${ic('book-open')}${esc(x.title)}</a>`).join('')}</div>`:''}${hasLoc(o)&&!o.plain?`<a class="btn" href="#map/${(+o.lat).toFixed(4)},${(+o.lng).toFixed(4)}">${ic('map-pin')}${t.onMap}</a>`:''}${hasLoc(o)&&o.plain?`<a class="btn" href="https://www.openstreetmap.org/?mlat=${o.lat}&mlon=${o.lng}#map=18/${o.lat}/${o.lng}" target="_blank" rel="noopener">${ic('map-pin')}${o.lat}, ${o.lng}</a>`:''}${o.meta?`<ul class="meta">${o.meta.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${o.h?`<a class="btn" href="${o.h}">${ic('book-open')}${esc(t.readArt)}</a>`:''}</div>`;
 d.querySelector('.lbx').addEventListener('click',()=>d.close());
 d.showModal();
 }
@@ -540,13 +542,13 @@ reveal(app.querySelectorAll('section .card,section .rel'));
 async photos(tag,cat){
 const t=T(),tok=tokn;
 cat=tag||!cat?'all':cat;
-await prep([...PUB.flatMap(p=>[p.t,p.b]),...WIKI.filter(w=>w.img).flatMap(w=>[w.title,w.short])]);
+await prep([...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...WIKI.filter(w=>w.img).flatMap(w=>[w.title,w.short])]);
 if(tok!==tokn)return;
 const com=PUB.map(mkCom);
 const wk=WIKI.filter(w=>w.img).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:[],cat:w.cat,h:'#wiki/'+w.id}));
 const all=(tag?com.filter(p=>(p.tags||[]).includes(tag)):[...com,...wk].filter(p=>cat==='all'||p.cat===cat)).sort(byT);
 const on=id=>!tag&&id===cat;
-app.innerHTML=`<div class="th"><h1>${t.photos}</h1><div class="thb"><a class="btn icon" href="#contribute" aria-label="${esc(t.contribute)}" title="${esc(t.contribute)}">${ic('upload-simple')}</a></div></div>${viewSw('photos')}<div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',tag))}">${ic('tag')}${esc(tag)}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
+app.innerHTML=`<div class="th"><h1>${t.photos}</h1><div class="thb"><a class="btn icon" href="#contribute" aria-label="${esc(t.contribute)}" title="${esc(t.contribute)}">${ic('upload-simple')}</a></div></div>${viewSw('photos')}<div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',TX(tag)))}">${ic('tag')}${esc(TX(tag))}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
 const sel=$('tsel')||$('pch').querySelector('.on');if(sel)$('pch').scrollLeft=sel.offsetLeft-$('pch').offsetLeft-16;
 const mt=$('mt');if(mt)mt.addEventListener('click',()=>tagPicker(tag));
 const g=$('gal');
@@ -555,7 +557,7 @@ if(g)reveal(g.querySelectorAll('.shot'));
 },
 async map(focus){
 const t=T(),tok=tokn;
-await prep(PUB.flatMap(p=>[p.t,p.b]));
+await prep(PUB.flatMap(p=>[p.t,p.b,...p.tags]));
 if(tok!==tokn)return;
 document.title=t.mapT+' · Our Streets Trenton';
 const pts=PUB.filter(hasLoc).map(mkCom);
@@ -611,9 +613,9 @@ const ph=PUB.filter(p=>(p.rel||[]).includes(w.id)).map(mkCom).sort(byT);
 const dd=await getData();
 if(tok!==tokn)return;
 const mt=dd.err?[]:dd.meetings.filter(m=>dd.links.some(l=>l.meeting_id===m.id&&l.article_id===w.id));
-await prep([w.title,w.short,...bodyText(w.body),...rel.flatMap(x=>[x.title,x.short]),...PUB.flatMap(p=>[p.t,p.b]),...mt.map(m=>m.title)]);
+await prep([w.title,w.short,w.img?.alt,...bodyText(w.body),...rel.flatMap(x=>[x.title,x.short]),...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...mt.map(m=>m.title)]);
 if(tok!==tokn)return;
-app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,img.alt||TX(w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),false,'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
+app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),false,'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
 if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'',false,'#council/'+m.id,null,'sm')).join(''));
 if(ph.length)bindGal($('ag'),ph);
 bindInl(app.querySelector('article'));
@@ -639,8 +641,10 @@ faq(){
 const t=T();
 app.innerHTML=`<div class="page"><h1>${t.faq}</h1>`+[1,2,3].map(n=>`<details><summary>${t['q'+n]}</summary><p>${t['a'+n]}</p></details>`).join('')+`</div>`;
 },
-contribute(){
-const t=T();
+async contribute(){
+const t=T(),tok=tokn;
+await prep([...WIKI.map(w=>w.short),...PUB.flatMap(p=>p.tags)]);
+if(tok!==tokn)return;
 app.innerHTML=`<div class="page"><h1>${t.contribute}</h1><p>${t.contribBody}</p><form id="f"><label class="field">${t.photoF}<input type="file" accept="image/*" required><small class="hint">${t.photoHint}</small></label><label class="field">${t.topicF}<select id="pc">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="ptitle" required maxlength="120" aria-describedby="ptc" placeholder="${esc(t.titleEx)}"><small class="hint" id="ptc"></small></label><label class="field">${t.capF}<input type="text" id="pcap" maxlength="300" aria-describedby="pcc" placeholder="${esc(t.capEx)}"><small class="hint" id="pcc"></small></label><div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh">${t.relHint}</small></fieldset><div class="field"><span id="plocL">${t.locF}</span><small class="hint" id="ploc" role="status">${t.locNone}</small><div class="locb" role="group" aria-labelledby="plocL"><button class="btn" type="button" id="plme">${ic('crosshair')}${t.locMe}</button><button class="btn" type="button" id="plpick">${ic('map-pin')}${t.locPick}</button><button class="btn icon" type="button" id="plx" hidden aria-label="${esc(t.locRm)}">${ic('x')}</button></div></div><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
 const counter=(i,o,n)=>{const u=()=>{const l=i.value.length;o.textContent=t.maxC.replace('{n}',n)+' · '+l+'/'+n;o.classList.toggle('warn',l>=n)};i.addEventListener('input',u);u()};
 counter($('ptitle'),$('ptc'),120);
@@ -663,7 +667,7 @@ $('prc').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b
 $('pc').addEventListener('change',rl);
 rl();
 const tl=()=>{
-$('ptl').innerHTML=tags.map((x,n)=>`<button type="button" class="tag rm" data-n="${n}" aria-label="${esc(t.rmTag.replace('{x}',x))}">${esc(x)}${ic('x')}</button>`).join('');
+$('ptl').innerHTML=tags.map((x,n)=>`<button type="button" class="tag rm" data-n="${n}" aria-label="${esc(t.rmTag.replace('{x}',TX(x)))}">${esc(TX(x))}${ic('x')}</button>`).join('');
 $('ptg').textContent=t.tagHint.replace('{n}',5)+' · '+tags.length+'/5';
 };
 const addTag=raw=>{
@@ -674,8 +678,8 @@ tags.push(v);$('ptg').classList.remove('warn');tl();
 };
 const ts=()=>{
 const q=$('ptag').value.trim().toLowerCase();
-const l=[...tagCounts()].filter(([x])=>!tags.includes(x)&&(!q||x.includes(q))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6);
-$('pts').innerHTML=tags.length>=5?'':l.map(([x])=>`<button type="button" class="opt" data-t="${esc(x)}"><b>${esc(x)}</b></button>`).join('');
+const l=[...tagCounts()].filter(([x])=>!tags.includes(x)&&(!q||(x+' '+TX(x)).toLowerCase().includes(q))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6);
+$('pts').innerHTML=tags.length>=5?'':l.map(([x])=>`<button type="button" class="opt" data-t="${esc(x)}"><b>${esc(TX(x))}</b></button>`).join('');
 };
 $('pts').addEventListener('pointerdown',e=>e.preventDefault());
 $('pts').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){addTag(b.dataset.t);$('ptag').value='';ts()}});
@@ -1022,7 +1026,7 @@ if(!d){d=document.createElement('dialog');d.id='tgd';document.body.appendChild(d
 d.setAttribute('aria-labelledby','tgdh');
 d.innerHTML=`<div class="tgh"><h2 id="tgdh">${t.tagsL}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div><input type="search" id="tgq" placeholder="${esc(t.tagSearch)}" aria-label="${esc(t.tagSearch)}" autocomplete="off"><div class="chips wrap" id="tgl"></div>`;
 const l=[...tagCounts('all')].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-const draw=()=>{const q=$('tgq').value.trim().toLowerCase();const v=l.filter(([x])=>!q||x.includes(q));$('tgl').innerHTML=v.length?v.map(([x,n])=>`<a class="chip${x===cur?' on':''}" href="#tag/${encodeURIComponent(x)}"${x===cur?' aria-current="true"':''}>${esc(x)} <small>${n}</small></a>`).join(''):`<p class="hint">${t.none}</p>`};
+const draw=()=>{const q=$('tgq').value.trim().toLowerCase();const v=l.filter(([x])=>!q||(x+' '+TX(x)).toLowerCase().includes(q));$('tgl').innerHTML=v.length?v.map(([x,n])=>`<a class="chip${x===cur?' on':''}" href="#tag/${encodeURIComponent(x)}"${x===cur?' aria-current="true"':''}>${esc(TX(x))} <small>${n}</small></a>`).join(''):`<p class="hint">${t.none}</p>`};
 $('tgq').addEventListener('input',draw);
 draw();
 d.showModal();
@@ -1032,7 +1036,7 @@ async function search(cat){
 const t=T(),tok=tokn;
 const dd=await getData();
 const MT=dd.err?[]:dd.meetings;
-await prep([...PUB.flatMap(p=>[p.t,p.b]),...PHOTOS.map(p=>p[1]),...WIKI.flatMap(w=>[w.title,w.short]),...MT.flatMap(m=>[m.title,plain(m.body)])]);
+await prep([...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...PHOTOS.map(p=>p[1]),...WIKI.flatMap(w=>[w.title,w.short]),...MT.flatMap(m=>[m.title,plain(m.body)])]);
 if(tok!==tokn)return;
 app.innerHTML=`<h1>${cat==='all'?t.search:nameOf(cat)}</h1><input id="q" type="search" aria-label="${t.ph}" placeholder="${t.ph}" autocomplete="off"><div class="chips">`+
 ['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip ${id===cat?'on':''}" href="#search-${id}">${nameOf(id)}</a>`).join('')+`</div><div id="tg" class="chips"></div><div id="res"></div>`;
@@ -1045,13 +1049,13 @@ const items=[
 ...MT.map(m=>({cats:dd.links.filter(l=>l.meeting_id===m.id).map(l=>(WIKI.find(w=>w.id===l.article_id)||{}).cat),t:TX(m.title),k:t.meeting+' · '+fmt(m.meeting_date),b:TX(plain(m.body)),h:'#council/'+m.id,ic:'bank'}))
 ].sort(byT);
 const drawTags=s=>{
-const l=[...tagCounts(cat)].filter(([x])=>!s||x.includes(s)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8);
-$('tg').innerHTML=l.length?`<span class="lbl">${t.tagsL}</span>`+l.map(([x,n])=>`<a class="chip" href="#tag/${encodeURIComponent(x)}">${esc(x)} <small>${n}</small></a>`).join(''):'';
+const l=[...tagCounts(cat)].filter(([x])=>!s||(x+' '+TX(x)).toLowerCase().includes(s)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8);
+$('tg').innerHTML=l.length?`<span class="lbl">${t.tagsL}</span>`+l.map(([x,n])=>`<a class="chip" href="#tag/${encodeURIComponent(x)}">${esc(TX(x))} <small>${n}</small></a>`).join(''):'';
 };
 const draw=()=>{
 const s=q.value.trim().toLowerCase();
 drawTags(s);
-const out=items.filter(i=>(cat==='all'||i.cat===cat||(i.cats||[]).includes(cat))&&(!s||(i.t+' '+i.b+' '+(i.tags||[]).join(' ')).toLowerCase().includes(s)));
+const out=items.filter(i=>(cat==='all'||i.cat===cat||(i.cats||[]).includes(cat))&&(!s||(i.t+' '+i.b+' '+(i.tags||[]).map(x=>x+' '+TX(x)).join(' ')).toLowerCase().includes(s)));
 res.innerHTML=out.length?out.map(i=>card(i.ic||iconOf(i.cat),i.t,i.k,i.b,false,i.h,i.s,'res',i.user?` role="button" tabindex="0" data-k="${items.indexOf(i)}"`:'')).join(''):`<div class="none"><p>${t.none}</p><p>${t.noneHint}</p></div>`;
 };
 q.addEventListener('input',draw);
@@ -1160,8 +1164,8 @@ cur=h;
 back.hidden=true;brand.hidden=false;
 views[h]();
 }
-document.title=(h.startsWith('wiki/')?(WIKI.find(x=>x.id===h.slice(5))||{}).title||T().wiki:h==='search-all'?T().search:h.startsWith('search-')?nameOf(h.slice(7)==='all'||CATS.some(x=>x.id===h.slice(7))?h.slice(7):'all'):(T()[PAGES.includes(h)||SECTIONS.includes(h)?h:'council']||T().ad.admin))+' · Our Streets Trenton';
-if(h.startsWith('tag/')){let n=T().photos;try{n=decodeURIComponent(h.slice(4))}catch(e){}document.title=n+' · Our Streets Trenton'}
+document.title=(h.startsWith('wiki/')?TX((WIKI.find(x=>x.id===h.slice(5))||{}).title||'')||T().wiki:h==='search-all'?T().search:h.startsWith('search-')?nameOf(h.slice(7)==='all'||CATS.some(x=>x.id===h.slice(7))?h.slice(7):'all'):(T()[PAGES.includes(h)||SECTIONS.includes(h)?h:'council']||T().ad.admin))+' · Our Streets Trenton';
+if(h.startsWith('tag/')){let n=T().photos;try{n=TX(decodeURIComponent(h.slice(4)))}catch(e){}document.title=n+' · Our Streets Trenton'}
 if(h==='wiki'||h==='photos'||h.startsWith('map')||h.startsWith('search-')||h.startsWith('tag/'))app.dataset.wide='1';else delete app.dataset.wide;
 nav();
 renderDrawer();
