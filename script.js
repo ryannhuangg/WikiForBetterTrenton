@@ -1118,6 +1118,7 @@ page='';
 if(h.startsWith('search-')){
 let c=h.slice(7);
 if(c!=='all'&&!CATS.some(x=>x.id===c))c='all';
+page='search';// mixes photos, articles and meetings, so no bottom tab owns it
 back.hidden=false;brand.hidden=true;
 back.href='#'+cur;
 back.innerHTML=ic('arrow-left')+T().back;
