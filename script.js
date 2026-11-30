@@ -93,7 +93,7 @@ Object.assign(A.tl,{moreTags:'Iba pang tag',tagSearch:'Maghanap ng tag'});
 Object.assign(A.ko,{moreTags:'태그 더 보기',tagSearch:'태그 검색'});
 Object.assign(A.hi,{moreTags:'और टैग',tagSearch:'टैग खोजें'});
 Object.assign(A.en,{locF:'Location (optional)',locNone:'No location added.',locPhoto:'Location found in the photo:',locSet:'Location set:',locMe:'Use my location',locPick:'Pick on map',locAdj:'Adjust on map',locRm:'Remove location',locFail:"Couldn't get your location. Try picking it on the map.",mapPickT:'Tap to zoom in, then tap to place the pin. Drag it to adjust.',done:'Done',cancel:'Cancel',mapView:'Map view',gridView:'Grid view',mapT:'Photo map',onMap:'Show on map',noMap:'No photos with a location yet.',mapLbl:'Map of photo locations. Grid view lists the same photos.'});
-Object.assign(A.es,{locF:'Ubicación (opcional)',locNone:'Sin ubicación.',locPhoto:'Ubicación encontrada en la foto:',locSet:'Ubicación elegida:',locMe:'Usar mi ubicación',locPick:'Elegir en el mapa',locAdj:'Ajustar en el mapa',locRm:'Quitar ubicación',locFail:'No se pudo obtener tu ubicación. Elígela en el mapa.',mapPickT:'Toca para acercar y luego toca para poner el marcador. Arrástralo para ajustarlo.',done:'Listo',cancel:'Cancelar',mapView:'Ver mapa',gridView:'Ver cuadrícula',mapT:'Mapa de fotos',onMap:'Ver en el mapa',noMap:'Aún no hay fotos con ubicación.',mapLbl:'Mapa de ubicaciones de las fotos. La cuadrícula muestra las mismas fotos.'});
+Object.assign(A.es,{locF:'Ubicación (opcional)',locNone:'Sin ubicación.',locPhoto:'Ubicación encontrada en la foto:',locSet:'Ubicación elegida:',locMe:'Usar mi ubicación',locPick:'Elegir en el mapa',locAdj:'Ajustar en el mapa',locRm:'Quitar ubicación',locFail:'No se pudo obtener tu ubicación. Elígela en el mapa.',mapPickT:'Toca para acercar y luego toca para poner el marcador. Arrástralo para ajustarlo.',done:'Listo',cancel:'Cancelar',mapView:'Mapa',gridView:'Cuadrícula',mapT:'Mapa de fotos',onMap:'Ver en el mapa',noMap:'Aún no hay fotos con ubicación.',mapLbl:'Mapa de ubicaciones de las fotos. La cuadrícula muestra las mismas fotos.'});
 Object.assign(A.zh,{locF:'位置（可选）',locNone:'未添加位置。',locPhoto:'已从照片中找到位置：',locSet:'已设置位置：',locMe:'使用我的位置',locPick:'在地图上选择',locAdj:'在地图上调整',locRm:'移除位置',locFail:'无法获取你的位置。请在地图上选择。',mapPickT:'点按放大，再点按放置标记。拖动可调整。',done:'完成',cancel:'取消',mapView:'地图视图',gridView:'网格视图',mapT:'照片地图',onMap:'在地图上查看',noMap:'还没有带位置的照片。',mapLbl:'照片位置地图。网格视图列出相同的照片。'});
 Object.assign(A.tl,{locF:'Lokasyon (opsyonal)',locNone:'Walang lokasyon.',locPhoto:'Nakita ang lokasyon sa larawan:',locSet:'Naitakda ang lokasyon:',locMe:'Gamitin ang lokasyon ko',locPick:'Pumili sa mapa',locAdj:'Ayusin sa mapa',locRm:'Alisin ang lokasyon',locFail:'Hindi makuha ang lokasyon mo. Pumili na lang sa mapa.',mapPickT:'I-tap para mag-zoom in, saka i-tap para ilagay ang pin. I-drag para ayusin.',done:'Tapos',cancel:'Kanselahin',mapView:'Mapa',gridView:'Grid',mapT:'Mapa ng mga larawan',onMap:'Ipakita sa mapa',noMap:'Wala pang larawang may lokasyon.',mapLbl:'Mapa ng lokasyon ng mga larawan. Nasa grid ang parehong mga larawan.'});
 Object.assign(A.ko,{locF:'위치 (선택)',locNone:'위치가 없습니다.',locPhoto:'사진에서 위치를 찾았습니다:',locSet:'위치 설정됨:',locMe:'내 위치 사용',locPick:'지도에서 선택',locAdj:'지도에서 조정',locRm:'위치 삭제',locFail:'위치를 가져올 수 없습니다. 지도에서 선택해 주세요.',mapPickT:'눌러서 확대한 뒤 다시 눌러 핀을 놓으세요. 끌어서 조정할 수 있습니다.',done:'완료',cancel:'취소',mapView:'지도 보기',gridView:'격자 보기',mapT:'사진 지도',onMap:'지도에서 보기',noMap:'아직 위치가 있는 사진이 없습니다.',mapLbl:'사진 위치 지도. 격자 보기에 같은 사진이 있습니다.'});
@@ -253,6 +253,7 @@ let ready=!sb;
 let store=null;
 let authMode='in';
 let tokn=0;
+let hNow='',hPrev='';
 let first=true;
 app.tabIndex=-1;
 try{lang=localStorage.getItem('lang')||'en'}catch(e){}
@@ -444,7 +445,11 @@ const bindInl=el=>el.addEventListener('click',e=>{const b=e.target.closest('.inl
 const libs={};
 const load=(src,css)=>libs[src]||(libs[src]=new Promise((ok,no)=>{if(css){const l=document.createElement('link');l.rel='stylesheet';l.href=css;document.head.appendChild(l)}const x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=()=>{delete libs[src];no()};document.head.appendChild(x)}));
 const useMap=()=>load('lib/leaflet.js?v=1','lib/leaflet.css?v=1');
-const hasLoc=p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng);
+const validLL=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180;
+const hasLoc=p=>p&&validLL(p.lat,p.lng);
+// '#map/lat,lng' for one spot, '#map/s,w,n,e' bounds for several; '' when none have a location
+const mapHref=ps=>{const l=ps.filter(hasLoc);if(!l.length)return '';const f=x=>x.toFixed(4),la=l.map(p=>+p.lat),ln=l.map(p=>+p.lng),b=[Math.min(...la),Math.min(...ln),Math.max(...la),Math.max(...ln)];return '#map/'+(b[0]===b[2]&&b[1]===b[3]?b.slice(0,2):b).map(f).join(',')};
+const viewSw=on=>PUB.some(hasLoc)?`<div class="vsw">`+[['photos','squares-four',T().gridView],['map','map-trifold',T().mapView]].map(([h,i,l])=>`<a href="#${h}"${h===on?' aria-current="page"':''}>${ic(i)}${l}</a>`).join('')+`</div>`:'';
 const CITY=window.CITY||null;
 let curMap=null;
 const newMap=id=>{const t=T(),q=calm(),m=window.L.map(id,{zoomControl:false,zoomAnimation:!q,fadeAnimation:!q,markerZoomAnimation:!q});window.L.control.zoom({zoomInTitle:t.zIn,zoomOutTitle:t.zOut}).addTo(m);let bad=0,shown=false;window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on('tileerror',()=>{if(++bad>=4&&!shown){shown=true;m.getContainer().insertAdjacentHTML('beforeend',`<p class="mapmsg" role="status">${esc(t.tilesErr)}</p>`)}}).on('tileload',()=>{bad=0}).addTo(m);return m};
@@ -464,7 +469,7 @@ m=newMap('mpm');
 const put=ll=>{if(pin)pin.setLatLng(ll);else pin=window.L.marker(ll,{draggable:true,icon:window.L.divIcon({className:'pin',iconSize:[28,28],iconAnchor:[14,28]})}).addTo(m);$('mpok').disabled=false};
 if(cur){m.setView([cur.lat,cur.lng],17);put([cur.lat,cur.lng])}else home(m);
 m.on('click',e=>{if(m.getZoom()<15&&!pin)m.setView(e.latlng,Math.min(15,m.getZoom()+4));else put(e.latlng)});
-$('mpok').onclick=()=>{const ll=pin.getLatLng();d.close();cb(ll.lat,ll.lng)};
+$('mpok').onclick=()=>{const ll=pin.getLatLng().wrap();d.close();cb(ll.lat,ll.lng)};
 }).catch(()=>{$('mpm').textContent=t.err});
 }
 const tile=(i,n)=>`<button class="shot" type="button" data-i="${n}">${pic(i.s,500,'',' loading="lazy"')}<span class="cap">${esc(i.t)}</span></button>`;
@@ -541,7 +546,7 @@ const com=PUB.map(mkCom);
 const wk=WIKI.filter(w=>w.img).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:[],cat:w.cat,h:'#wiki/'+w.id}));
 const all=(tag?com.filter(p=>(p.tags||[]).includes(tag)):[...com,...wk].filter(p=>cat==='all'||p.cat===cat)).sort(byT);
 const on=id=>!tag&&id===cat;
-app.innerHTML=`<div class="th"><h1>${t.photos}</h1><div class="thb">${PUB.some(hasLoc)?`<a class="btn icon" href="#map" aria-label="${esc(t.mapView)}" title="${esc(t.mapView)}">${ic('map-trifold')}</a>`:''}<a class="btn icon" href="#contribute" aria-label="${esc(t.contribute)}" title="${esc(t.contribute)}">${ic('upload-simple')}</a></div></div><div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',tag))}">${ic('tag')}${esc(tag)}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
+app.innerHTML=`<div class="th"><h1>${t.photos}</h1><div class="thb"><a class="btn icon" href="#contribute" aria-label="${esc(t.contribute)}" title="${esc(t.contribute)}">${ic('upload-simple')}</a></div></div>${viewSw('photos')}<div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',tag))}">${ic('tag')}${esc(tag)}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
 const sel=$('tsel')||$('pch').querySelector('.on');if(sel)$('pch').scrollLeft=sel.offsetLeft-$('pch').offsetLeft-16;
 const mt=$('mt');if(mt)mt.addEventListener('click',()=>tagPicker(tag));
 const g=$('gal');
@@ -554,13 +559,13 @@ await prep(PUB.flatMap(p=>[p.t,p.b]));
 if(tok!==tokn)return;
 document.title=t.mapT+' · Our Streets Trenton';
 const pts=PUB.filter(hasLoc).map(mkCom);
-app.innerHTML=`<div class="th"><h1>${t.mapT}</h1><div class="thb"><a class="btn icon" href="#photos" aria-label="${esc(t.gridView)}" title="${esc(t.gridView)}">${ic('squares-four')}</a></div></div>`+(pts.length?`<div class="pmap" id="pmap" role="region" aria-label="${esc(t.mapLbl)}"></div>`:`<div class="none"><p>${t.noMap}</p><a class="btn" href="#photos">${ic('squares-four')}${t.gridView}</a></div>`);
+app.innerHTML=`<div class="th"><h1>${t.mapT}</h1></div>${viewSw('map')}`+(pts.length?`<div class="pmap" id="pmap" role="region" aria-label="${esc(t.mapLbl)}"></div>`:`<div class="none"><p>${t.noMap}</p><a class="btn" href="#photos">${ic('squares-four')}${t.gridView}</a></div>`);
 if(!pts.length)return;
 try{await useMap()}catch(e){$('pmap').textContent=t.err;return}
 if(tok!==tokn)return;
 const m=curMap=newMap('pmap');
 const g=window.L.featureGroup(pts.map(p=>window.L.circleMarker([p.lat,p.lng],{radius:10,weight:3,color:'#fff',fillColor:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#1b7a4a',fillOpacity:1}).on('click',()=>showPhoto(p)).bindTooltip(esc(p.t)))).addTo(m);
-if(focus)m.setView(focus,16);else if(CITY&&CITY.center)home(m);else if(pts.length===1)m.setView([pts[0].lat,pts[0].lng],14);else m.fitBounds(g.getBounds(),{padding:[32,32],maxZoom:15});
+if(focus&&focus.length===4)m.fitBounds([[focus[0],focus[1]],[focus[2],focus[3]]],{padding:[48,48],maxZoom:16});else if(focus)m.setView(focus,16);else if(CITY&&CITY.center)home(m);else if(pts.length===1)m.setView([pts[0].lat,pts[0].lng],14);else m.fitBounds(g.getBounds(),{padding:[32,32],maxZoom:15});
 },
 async wiki(){
 const t=T(),tok=tokn;
@@ -587,7 +592,8 @@ const rel=d.links.filter(l=>l.meeting_id===m.id).map(l=>WIKI.find(w=>w.id===l.ar
 await prep([m.title,m.outcome,...bodyText(m.body),...rel.flatMap(w=>[w.title,w.short])]);
 if(tok!==tokn)return;
 document.title=TX(m.title)+' · Our Streets Trenton';
-app.innerHTML=`<article class="wiki-article mtg"><p class="kick">${ic('bank')}<span>${fmt(m.meeting_date)}</span></p><h1>${esc(TX(m.title))}</h1>`+(m.outcome?`<p class="pill" data-out="${outK(m.outcome)}">${esc(TX(m.outcome))}</p>`:'')+`<div class="actions"><button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(m.body)+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(w=>card(iconOf(w.cat),TX(w.title),nameOf(w.cat),TX(w.short),false,'#wiki/'+w.id,w.img?.src,'res h3')).join(''):'')+`</article>`;
+const mh=mapHref(PUB.filter(p=>(p.rel||[]).some(id=>rel.some(w=>w.id===id))));
+app.innerHTML=`<article class="wiki-article mtg"><p class="kick">${ic('bank')}<span>${fmt(m.meeting_date)}</span></p><h1>${esc(TX(m.title))}</h1>`+(m.outcome?`<p class="pill" data-out="${outK(m.outcome)}">${esc(TX(m.outcome))}</p>`:'')+`<div class="actions">${mh?`<a class="btn" href="${mh}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(m.body)+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(w=>card(iconOf(w.cat),TX(w.title),nameOf(w.cat),TX(w.short),false,'#wiki/'+w.id,w.img?.src,'res h3')).join(''):'')+`</article>`;
 bindInl(app.querySelector('article'));
 $('shr').addEventListener('click',async()=>{
 const u=location.href;
@@ -607,7 +613,7 @@ if(tok!==tokn)return;
 const mt=dd.err?[]:dd.meetings.filter(m=>dd.links.some(l=>l.meeting_id===m.id&&l.article_id===w.id));
 await prep([w.title,w.short,...bodyText(w.body),...rel.flatMap(x=>[x.title,x.short]),...PUB.flatMap(p=>[p.t,p.b]),...mt.map(m=>m.title)]);
 if(tok!==tokn)return;
-app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,img.alt||TX(w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}">${ic('images')}${t.seeImg}</a><button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),false,'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
+app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,img.alt||TX(w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),false,'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
 if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'',false,'#council/'+m.id,null,'sm')).join(''));
 if(ph.length)bindGal($('ag'),ph);
 bindInl(app.querySelector('article'));
@@ -685,16 +691,26 @@ const bad=file=>!file||!['image/jpeg','image/png','image/webp','image/gif'].incl
 const why=file=>file&&file.size>5242880?t.big:t.fmt;
 const sub=$('f').querySelector('button[type=submit]');
 let busy=false;
-let loc=null;
-const setLoc=(lat,lng,src)=>{loc=lat==null?null:{lat:+lat,lng:+lng,src};$('ploc').textContent=loc?(src==='photo'?t.locPhoto:t.locSet)+' '+loc.lat.toFixed(4)+', '+loc.lng.toFixed(4):t.locNone;$('plx').hidden=!loc;$('plpick').lastChild.textContent=loc?t.locAdj:t.locPick};
+let loc=null,lver=0,pend=null;
+const st=$('ploc');
+const locTxt=()=>loc?(loc.src==='photo'?t.locPhoto:t.locSet)+' '+loc.lat.toFixed(4)+', '+loc.lng.toFixed(4):t.locNone;
+// every change bumps lver, so a slower photo read or GPS answer can't overwrite a newer choice
+const setLoc=(lat,lng,src)=>{lver++;loc=lat==null?null:{lat:+lat,lng:+lng,src};st.textContent=locTxt();$('plx').hidden=!loc;$('plpick').lastChild.textContent=loc?t.locAdj:t.locPick};
+const live=v=>v===lver&&st.isConnected;
 $('plx').addEventListener('click',()=>setLoc(null));
 $('plpick').addEventListener('click',()=>pickLoc(loc,(a,b)=>setLoc(a,b,'map')));
-const exifLoc=fl=>fl&&fl.type.startsWith('image/')?load('lib/exifr.js?v=1').then(()=>exifr.gps(fl)).then(g=>g&&Number.isFinite(g.latitude)&&Number.isFinite(g.longitude)&&Math.abs(g.latitude)<=90&&Math.abs(g.longitude)<=180&&(g.latitude||g.longitude)?g:null).catch(()=>null):Promise.resolve(null);
-$('plme').addEventListener('click',async()=>{$('ploc').textContent=t.loading;const g=await exifLoc($('f').querySelector('input[type=file]').files[0]);if(g){setLoc(g.latitude,g.longitude,'photo');return}if(!navigator.geolocation){$('ploc').textContent=t.locFail;return}navigator.geolocation.getCurrentPosition(p=>setLoc(p.coords.latitude,p.coords.longitude,'me'),()=>{$('ploc').textContent=t.locFail},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
+const exifLoc=fl=>fl&&fl.type.startsWith('image/')?load('lib/exifr.js?v=1').then(()=>exifr.gps(fl)).then(g=>g&&validLL(g.latitude,g.longitude)&&(g.latitude||g.longitude)?g:null).catch(()=>null):Promise.resolve(null);
+$('plme').addEventListener('click',()=>{
+const v=++lver,fail=()=>{if(live(v))st.textContent=t.locFail+(loc?' '+locTxt():'')};
+if(!navigator.geolocation)return fail();
+st.textContent=t.loading;
+navigator.geolocation.getCurrentPosition(p=>{if(live(v))setLoc(p.coords.latitude,p.coords.longitude,'me')},fail,{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+});
 $('f').querySelector('input[type=file]').addEventListener('change',e=>{
 const fl=e.target.files[0];
 if(loc&&loc.src==='photo')setLoc(null);
-if(!loc)exifLoc(fl).then(g=>{if(g&&!loc&&e.target.files[0]===fl)setLoc(g.latitude,g.longitude,'photo')});
+const v=lver;
+pend=loc?null:exifLoc(fl).then(g=>{if(g&&!loc&&live(v)&&e.target.files[0]===fl)setLoc(g.latitude,g.longitude,'photo')});
 const file=e.target.files[0];
 if(file&&!file.type.startsWith('image/')){e.target.value='';$('ok').textContent=t.fmt}else $('ok').textContent='';
 });
@@ -709,6 +725,7 @@ if($('hp').value){f.reset();ok.textContent=t.thanks;return}
 if(!raw||!raw.type.startsWith('image/')){ok.textContent=t.fmt;return}
 busy=true;sub.disabled=true;ok.textContent=t.loading;
 try{
+if(pend)await pend;
 const file=await shrink(raw);
 if(bad(file)){ok.textContent=why(file);return}
 addTag($('ptag').value);$('ptag').value='';
@@ -953,6 +970,12 @@ if(!b)return;
 document.querySelectorAll('#atabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
 document.querySelectorAll('[data-pane]').forEach(x=>x.hidden=x.dataset.pane!==b.dataset.p);
 });
+$('atabs').addEventListener('keydown',e=>{
+const l=[...document.querySelectorAll('#atabs button')],i=l.indexOf(document.activeElement);
+const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:l.length-1}[e.key];
+if(i<0||j===undefined)return;
+e.preventDefault();const n=l[(j+l.length)%l.length];n.focus();n.click();
+});
 $('sf').addEventListener('submit',async e=>{
 e.preventDefault();
 if(fail(await sb.from('submissions').update({cat:$('sc').value,title:$('st').value.trim(),caption:$('sp').value.trim()||null,tags:[...new Set($('stg').value.split(',').map(x=>x.trim().toLowerCase().slice(0,24)).filter(Boolean))].slice(0,5)}).eq('id',$('sid').value)))return;
@@ -1042,7 +1065,7 @@ if(wantQ){wantQ=false;q.focus()}
 function nav(){
 tabs.setAttribute('aria-label',T().menu);
 tabs.innerHTML=SECTIONS.map(s=>
-`<a href="#${s}"${s===cur?' aria-current="page"':''}>${ic(ICON[s])}<span>${T()[s]}</span></a>`).join('');
+`<a href="#${s}"${s===cur&&!page?' aria-current="page"':''}>${ic(ICON[s])}<span>${T()[s]}</span></a>`).join('');
 }
 
 function renderDrawer(){
@@ -1086,6 +1109,7 @@ const slow=await Promise.race([wikiReady.then(()=>0),new Promise(r=>setTimeout((
 if(slow)wikiReady.then(()=>route());
 if(n!==tokn)return;
 let h=location.hash.slice(1)||'council';
+if(h!==hNow){hPrev=hNow;hNow=h}
 page='';
 if(h.startsWith('search-')){
 let c=h.slice(7);
@@ -1106,9 +1130,11 @@ back.hidden=true;brand.hidden=false;
 views.photos(nm);
 }else if(h==='map'||h.startsWith('map/')){
 cur='photos';
-back.hidden=true;brand.hidden=false;
 const f=h.slice(4).split(',').map(Number);
-views.map(f.length===2&&f.every(Number.isFinite)?f:null);
+const from=h!=='map'&&hPrev&&!hPrev.startsWith('map')?hPrev:'';
+back.hidden=!from;brand.hidden=!!from;
+if(from){back.href='#'+from;back.innerHTML=ic('arrow-left')+T().back}
+views.map((f.length===2||f.length===4)&&validLL(f[0],f[1])&&validLL(f[f.length-2],f[f.length-1])?f:null);
 }else if(h.startsWith('council/')){
 cur='council';
 back.hidden=false;brand.hidden=true;
@@ -1134,8 +1160,8 @@ cur=h;
 back.hidden=true;brand.hidden=false;
 views[h]();
 }
-document.title=(h.startsWith('wiki/')?(WIKI.find(x=>x.id===h.slice(5))||{}).title:h==='search-all'?T().search:h.startsWith('search-')?nameOf(h.slice(7)==='all'||CATS.some(x=>x.id===h.slice(7))?h.slice(7):'all'):(T()[PAGES.includes(h)||SECTIONS.includes(h)?h:'council']||T().ad.admin))+' · Our Streets Trenton';
-if(h.startsWith('tag/')){try{document.title=decodeURIComponent(h.slice(4))}catch(e){}}
+document.title=(h.startsWith('wiki/')?(WIKI.find(x=>x.id===h.slice(5))||{}).title||T().wiki:h==='search-all'?T().search:h.startsWith('search-')?nameOf(h.slice(7)==='all'||CATS.some(x=>x.id===h.slice(7))?h.slice(7):'all'):(T()[PAGES.includes(h)||SECTIONS.includes(h)?h:'council']||T().ad.admin))+' · Our Streets Trenton';
+if(h.startsWith('tag/')){let n=T().photos;try{n=decodeURIComponent(h.slice(4))}catch(e){}document.title=n+' · Our Streets Trenton'}
 if(h==='wiki'||h==='photos'||h.startsWith('map')||h.startsWith('search-')||h.startsWith('tag/'))app.dataset.wide='1';else delete app.dataset.wide;
 nav();
 renderDrawer();

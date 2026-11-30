@@ -36,7 +36,7 @@ Other fixed values: scrim `rgba(16,36,26,.3)`; photo caption gradient `transpare
 
 ## Shape and spacing
 - Radii: 10px thumbs, 12px cards, inputs and photo tiles, 14px hero and gallery tiles, 999px all buttons, chips, nav and brand controls.
-- Spacing is ad hoc, not on a scale. Recurring values: 6, 8, 10, 12, 14, 16, 20, 24, 32px.
+- Spacing sits on a 4px grid (tokens `--s1`–`--s6`: 4, 8, 12, 16, 24, 32px; 20px also used). Only 2–3px nudges inside small controls fall off it.
 - Page gutter 16px plus safe-area insets. Content column 720px; 1040px on wide pages (Wiki, Photos, search) from 900px.
 - Touch targets: 48px buttons, 56px inputs and primary buttons, 56px nav items, 44-46px chips.
 
@@ -72,7 +72,7 @@ Other fixed values: scrim `rgba(16,36,26,.3)`; photo caption gradient `transpare
 Phosphor regular, vendored (`phosphor.css`, `Phosphor.woff2`). 24px default, 34px in thumbs, 56px in image-less media cards, 26px in nav. Accent color. Category icons: road-horizon, bridge, buildings, bus, tree, map-trifold, plus images for All.
 
 ## Motion
-Light. Drawer slide and scrim fade at 250ms, button press scale .97. Council cards and Photos tiles below the fold fade and rise on first view (IntersectionObserver, 60ms stagger, `opacity` and `transform` only); the page h1 dash bar (Photos and other pages too) draws in; the language and accessibility menus pop open with a short stagger, and toggles and segmented buttons ease between states; linked cards lift 2px on hover where hover exists. `prefers-reduced-motion` and the in-app Reduce motion setting turn off all of it. No page transitions.
+Light. Drawer slide and scrim fade at 250ms, button press scale .97. Council cards and Photos tiles below the fold fade and rise on first view (IntersectionObserver, 60ms stagger, `opacity` and `transform` only); the page h1 dash bar (Photos and other pages too) draws in; the language and accessibility menus pop open with a short stagger (no overshoot), and toggles and segmented buttons ease between states; linked cards lift 2px on hover where hover exists. `prefers-reduced-motion` and the in-app Reduce motion setting turn off all of it. No page transitions.
 
 ## Platform rules (iPhone)
 - `viewport-fit=cover`; top, bottom, left and right safe-area insets respected.
@@ -89,7 +89,5 @@ Visible 3px accent focus ring with 2px offset, per-page titles, focus moves to c
 - All content from the database or visitors is escaped before it reaches HTML.
 
 ## Known gaps
-- Spacing has no defined scale.
-- `.tile`, `.tile i` and `.tile .lab` are no longer used (the Photos page now uses chips and a gallery).
 - No focus-ring treatment on glass beyond the default.
 - Type has no defined scale for languages with taller scripts (Hindi, Korean, Chinese).
