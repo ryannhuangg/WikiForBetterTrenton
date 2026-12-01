@@ -220,10 +220,28 @@ Object.assign(A.hi,{addPhoto:'फ़ोटो जोड़ें',jumpTo:'{x} �
 Object.assign(A.tl,{addPhoto:'Magdagdag ng larawan',jumpTo:'Pumunta sa {x}'});
 Object.assign(A.ko,{addPhoto:'사진 추가',jumpTo:'{x}(으)로 이동'});
 Object.assign(A.zh,{addPhoto:'添加照片',jumpTo:'跳到{x}'});
+Object.assign(A.en,{'contribute-articles':"Contribute articles",artBody:"Write a short article about a street, bridge, stop, park, or planning idea. An admin reviews it before it appears in the wiki.",shortF:"Short description",shortEx:"One or two sentences that sum up the article",artBodyF:"Article text",heroF:"Hero image",heroHint:"Upload one image or pick an existing photo. Large images are resized automatically.",heroBank:"Or pick an existing photo:",heroNeed:"Add a hero image: upload one or pick an existing photo.",artThanks:"Thank you. We received your article. It will appear once it has been reviewed.",artRelHint:"Pick up to 3 articles readers might want to read next."});
+Object.assign(A.en.ad,{artsT:"Articles",descA:"Articles submitted by neighbors. Approving one publishes it to the wiki.",viewArt:"View article"});
+Object.assign(A.es,{'contribute-articles':"Aportar artículos",artBody:"Escribe un artículo corto sobre una calle, un puente, una parada, un parque o una idea de planificación. Un administrador lo revisa antes de que aparezca en la wiki.",shortF:"Descripción corta",shortEx:"Una o dos frases que resuman el artículo",artBodyF:"Texto del artículo",heroF:"Imagen principal",heroHint:"Sube una imagen o elige una foto existente. Las imágenes grandes se reducen automáticamente.",heroBank:"O elige una foto existente:",heroNeed:"Añade una imagen principal: sube una o elige una foto existente.",artThanks:"Gracias. Recibimos tu artículo. Aparecerá cuando sea revisado.",artRelHint:"Elige hasta 3 artículos que los lectores podrían querer leer después."});
+Object.assign(A.es.ad,{artsT:"Artículos",descA:"Artículos enviados por vecinos. Al aprobar uno, se publica en la wiki.",viewArt:"Ver artículo"});
+Object.assign(A.hi,{'contribute-articles':"लेख जोड़ें",artBody:"किसी सड़क, पुल, स्टॉप, पार्क या योजना के विचार पर एक छोटा लेख लिखें। विकी में दिखने से पहले एडमिन उसकी समीक्षा करते हैं।",shortF:"संक्षिप्त विवरण",shortEx:"लेख का सार बताने वाले एक या दो वाक्य",artBodyF:"लेख का पाठ",heroF:"मुख्य इमेज",heroHint:"एक इमेज अपलोड करें या मौजूदा फ़ोटो चुनें। बड़ी इमेज अपने आप छोटी हो जाती हैं।",heroBank:"या कोई मौजूदा फ़ोटो चुनें:",heroNeed:"मुख्य इमेज जोड़ें: अपलोड करें या मौजूदा फ़ोटो चुनें।",artThanks:"धन्यवाद। हमें आपका लेख मिल गया। समीक्षा के बाद वह दिखाई देगा।",artRelHint:"अधिकतम 3 ऐसे लेख चुनें जो पाठक आगे पढ़ना चाहें।"});
+Object.assign(A.hi.ad,{artsT:"लेख",descA:"पड़ोसियों के भेजे लेख। मंज़ूर करने पर वह विकी में प्रकाशित हो जाता है।",viewArt:"लेख देखें"});
+Object.assign(A.tl,{'contribute-articles':"Mag-ambag ng artikulo",artBody:"Sumulat ng maikling artikulo tungkol sa kalye, tulay, hintuan, parke, o ideya sa pagpaplano. Rerepasuhin ito ng admin bago lumabas sa wiki.",shortF:"Maikling paglalarawan",shortEx:"Isa o dalawang pangungusap na naglalagom ng artikulo",artBodyF:"Teksto ng artikulo",heroF:"Pangunahing larawan",heroHint:"Mag-upload ng isang larawan o pumili ng umiiral na larawan. Awtomatikong nirereduce ang malalaking larawan.",heroBank:"O pumili ng umiiral na larawan:",heroNeed:"Magdagdag ng pangunahing larawan: mag-upload o pumili ng umiiral na larawan.",artThanks:"Salamat. Natanggap namin ang iyong artikulo. Lalabas ito kapag nasuri na.",artRelHint:"Pumili ng hanggang 3 artikulong maaaring basahin ng mga mambabasa pagkatapos."});
+Object.assign(A.tl.ad,{artsT:"Mga artikulo",descA:"Mga artikulong isinumite ng mga kapitbahay. Kapag inaprubahan, ilalathala ito sa wiki.",viewArt:"Tingnan ang artikulo"});
+Object.assign(A.ko,{'contribute-articles':"글 기고하기",artBody:"거리, 다리, 정류장, 공원 또는 도시계획 아이디어에 대한 짧은 글을 써 주세요. 위키에 올라가기 전에 관리자가 검토합니다.",shortF:"짧은 설명",shortEx:"글을 요약하는 한두 문장",artBodyF:"글 본문",heroF:"대표 이미지",heroHint:"이미지를 업로드하거나 기존 사진을 고르세요. 큰 이미지는 자동으로 줄어듭니다.",heroBank:"또는 기존 사진 고르기:",heroNeed:"대표 이미지를 추가하세요. 업로드하거나 기존 사진을 고르세요.",artThanks:"감사합니다. 글을 받았습니다. 검토 후 게시됩니다.",artRelHint:"독자가 이어서 읽으면 좋을 글을 최대 3개 고르세요."});
+Object.assign(A.ko.ad,{artsT:"글",descA:"이웃이 보낸 글입니다. 승인하면 위키에 게시됩니다.",viewArt:"글 보기"});
+Object.assign(A.zh,{'contribute-articles':"投稿文章",artBody:"写一篇关于街道、桥梁、站点、公园或规划想法的短文。管理员审核后才会出现在百科中。",shortF:"简短说明",shortEx:"用一两句话概括文章",artBodyF:"文章正文",heroF:"主图",heroHint:"上传一张图片或选择已有照片。大图会自动缩小。",heroBank:"或选择已有照片：",heroNeed:"请添加主图：上传一张或选择已有照片。",artThanks:"谢谢。我们已收到你的文章，审核后会显示。",artRelHint:"最多选择 3 篇读者接下来可能想读的文章。"});
+Object.assign(A.en,{heroBrowse:"Browse photo bank",bankT:"Photo bank",bankHint:"Tap a photo to select it.",bankUse:"Use selected photo"});
+Object.assign(A.es,{heroBrowse:"Explorar el banco de fotos",bankT:"Banco de fotos",bankHint:"Toca una foto para seleccionarla.",bankUse:"Usar la foto seleccionada"});
+Object.assign(A.hi,{heroBrowse:"फ़ोटो बैंक देखें",bankT:"फ़ोटो बैंक",bankHint:"चुनने के लिए किसी फ़ोटो पर टैप करें।",bankUse:"चुनी हुई फ़ोटो इस्तेमाल करें"});
+Object.assign(A.tl,{heroBrowse:"Tingnan ang photo bank",bankT:"Photo bank",bankHint:"I-tap ang larawan para piliin ito.",bankUse:"Gamitin ang napiling larawan"});
+Object.assign(A.ko,{heroBrowse:"사진 보관함 열기",bankT:"사진 보관함",bankHint:"사진을 눌러 선택하세요.",bankUse:"선택한 사진 사용"});
+Object.assign(A.zh,{heroBrowse:"浏览照片库",bankT:"照片库",bankHint:"点击照片即可选中。",bankUse:"使用所选照片"});
+Object.assign(A.zh.ad,{artsT:"文章",descA:"邻居提交的文章。批准后会发布到百科。",viewArt:"查看文章"});
 const ICON={council:'bank',photos:'camera',wiki:'book-open'};
-const PICON={account:'user',contribute:'upload-simple',admin:'shield-check',access:'eye',about:'info',faq:'question'};
+const PICON={account:'user',contribute:'upload-simple','contribute-articles':'article',admin:'shield-check',access:'eye',about:'info',faq:'question'};
 const SECTIONS=['council','photos','wiki'];
-const PAGES=['account','contribute','admin','access','about','faq'];
+const PAGES=['account','contribute','contribute-articles','admin','access','about','faq'];
 const $=id=>document.getElementById(id);
 const app=$('app'),tabs=$('tabs'),back=$('back'),brand=$('brand'),drawer=$('drawer'),scrim=$('scrim'),menuBtn=$('menuBtn'),langBtn=$('langBtn'),langMenu=$('langMenu'),flag=$('flag');
 
@@ -321,7 +339,7 @@ let PUB=[],USR=new Set();
 async function loadWiki(){
 if(!sb)return;
 const{data,error}=await sb.from('wiki_articles').select('*').order('title');
-if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
+if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,related:r.related||[],body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
 let ph;
 for(const cols of ['title,caption,cat,photo_path,tags,related,lat,lng','title,caption,cat,photo_path,tags,related','title,caption,cat,photo_path,tags','title,caption,cat,photo_path']){
 ph=await sb.from('submissions').select(cols).eq('status','approved').order('created_at',{ascending:false});
@@ -592,7 +610,7 @@ async function wikiArticle(id){
 const t=T(),tok=tokn,w=WIKI.find(x=>x.id===id);
 if(!w){app.innerHTML=`<div class="none"><p>${t.none}</p><a class="btn" href="#wiki">${ic('book-open')}${t.wiki}</a></div>`;return}
 const img=w.img;
-const rel=WIKI.filter(x=>x.cat===w.cat&&x.id!==w.id);
+const pk=w.related||[];const rel=[...pk.map(i=>WIKI.find(x=>x.id===i)).filter(Boolean),...WIKI.filter(x=>x.cat===w.cat&&x.id!==w.id&&!pk.includes(x.id))];
 const ph=PUB.filter(p=>(p.rel||[]).includes(w.id)).map(mkCom).sort(byT);
 const dd=await getData();
 if(tok!==tokn)return;
@@ -730,6 +748,100 @@ f.reset();tags=[];rel=new Set();tl();rl();setLoc(null);$('pprev').hidden=true;
 finally{busy=false;sub.disabled=false}
 });
 },
+async 'contribute-articles'(){
+const t=T(),tok=tokn;
+await prep(WIKI.map(w=>w.short));
+if(tok!==tokn)return;
+const bank=PUB.slice().sort(byT);
+app.innerHTML=`<div class="page"><h1>${t['contribute-articles']}</h1><p>${t.artBody}</p><form id="f"><label class="field">${t.topicF}<select id="ac">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="atitle" required maxlength="80" aria-describedby="atc"><small class="hint" id="atc"></small></label><label class="field">${t.shortF}<input type="text" id="ashort" required maxlength="200" aria-describedby="asc" placeholder="${esc(t.shortEx)}"><small class="hint" id="asc"></small></label><div class="field"><span id="heroL">${t.heroF}</span><span class="drop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" id="hfile" accept="image/*" aria-labelledby="heroL"></span>${bank.length?`<button class="btn ghost" type="button" id="hbrowse" aria-haspopup="dialog">${ic('images')}${t.heroBrowse}</button>`:''}${bank.length?`<small class="hint">${t.heroBank}</small><div class="imgpick" id="hbank">${bank.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(p.t)}">${pic(p.s,300,'',' loading="lazy"')}</button>`).join('')}</div>`:''}<small class="hint">${t.heroHint}</small></div><label class="field">${t.artBodyF}<textarea id="abody" rows="10" required maxlength="3000" aria-describedby="abc"></textarea><small class="hint" id="abc"></small></label><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh"></small></fieldset><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
+const counter=(i,o,n)=>{const u=()=>{const l=i.value.length;o.textContent=t.maxC.replace('{n}',n)+' · '+l+'/'+n;o.classList.toggle('warn',l>=n)};i.addEventListener('input',u);u()};
+counter($('atitle'),$('atc'),80);counter($('ashort'),$('asc'),200);counter($('abody'),$('abc'),3000);
+let rel=new Set(),pick=null;
+const rl=()=>{
+const q=$('prs').value.trim().toLowerCase();
+$('prc').innerHTML=[...rel].map(id=>{const w=WIKI.find(x=>x.id===id);return w?`<button type="button" class="tag rm" data-id="${esc(id)}" aria-label="${esc(t.rmTag.replace('{x}',TX(w.title)))}">${esc(TX(w.title))}${ic('x')}</button>`:''}).join('');
+const full=rel.size>=3;
+const l=full||!q?[]:WIKI.filter(w=>!rel.has(w.id)&&(TX(w.title)+' '+TX(w.short)).toLowerCase().includes(q)).slice(0,6);
+$('prr').innerHTML=l.map(w=>`<button type="button" role="option" class="opt" data-id="${esc(w.id)}"><b>${esc(TX(w.title))}</b><small>${esc(nameOf(w.cat))}</small></button>`).join('')+(!full&&q&&!l.length?`<p class="hint">${t.none}</p>`:'');
+$('prs').setAttribute('aria-expanded',l.length?'true':'false');
+$('prs').disabled=full;
+$('prh').textContent=full?t.relMax:t.artRelHint;
+};
+$('prs').addEventListener('input',rl);$('prs').addEventListener('focus',rl);
+$('prr').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&rel.size<3){rel.add(b.dataset.id);$('prs').value='';rl();$('prs').focus()}});
+$('prc').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){rel.delete(b.dataset.id);rl()}});
+rl();
+const pv=$('pprev'),hb=$('hbank');
+const showPv=src=>{if(pv.src.startsWith('blob:'))URL.revokeObjectURL(pv.src);pv.hidden=!src;pv.src=src||''};
+$('hfile').addEventListener('change',e=>{
+const fl=e.target.files[0];$('ok').textContent='';
+if(fl&&!fl.type.startsWith('image/')){e.target.value='';$('ok').textContent=t.fmt;showPv('');return}
+pick=null;if(hb)hb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+showPv(fl?URL.createObjectURL(fl):'');
+});
+const setPick=i=>{
+pick=bank[i];$('hfile').value='';$('ok').textContent='';
+if(hb)hb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));
+showPv(pick.s);
+};
+if(hb)hb.addEventListener('click',e=>{
+const b=e.target.closest('[data-i]');if(!b)return;
+setPick(+b.dataset.i);
+});
+const openBank=()=>{
+const d=document.createElement('dialog');d.id='pbd';d.setAttribute('aria-labelledby','pbh');
+d.innerHTML=`<div class="tgh"><h2 id="pbh">${t.bankT}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div><p class="hint">${t.bankHint}</p><div class="pbg">${bank.map((p,i)=>`<button type="button" class="pbt" data-i="${i}" aria-pressed="false" aria-label="${esc(p.t)}">${pic(p.s,300,'',' loading="lazy"')}<span class="ck">${ic('check')}</span></button>`).join('')}</div><div class="pbbar"><button class="btn solid" type="button" id="pbok" disabled>${t.bankUse}</button></div>`;
+document.body.appendChild(d);
+let sel=pick?bank.indexOf(pick):-1;
+const go=d.querySelector('#pbok');
+const mark=()=>{d.querySelectorAll('.pbt').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===sel));go.disabled=sel<0};
+mark();
+d.addEventListener('close',()=>d.remove());
+d.addEventListener('click',e=>{
+if(e.target.closest('[data-x]')){d.close();return}
+const b=e.target.closest('.pbt');
+if(b){const i=+b.dataset.i;sel=sel===i?-1:i;mark()}
+});
+go.addEventListener('click',()=>{const i=sel;d.close();if(i>=0)setPick(i)});
+d.showModal();
+const on=d.querySelector('.pbt[aria-pressed="true"]');if(on)on.scrollIntoView({block:'center'});
+};
+if($('hbrowse'))$('hbrowse').addEventListener('click',openBank);
+const bad=file=>!file||!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5242880;
+const sub=$('f').querySelector('button[type=submit]');
+let busy=false;
+$('f').addEventListener('submit',async e=>{
+e.preventDefault();
+const f=e.target,ok=$('ok');
+if(busy)return;
+if(!sb){ok.textContent=t.notReady;return}
+if(!navigator.onLine){ok.textContent=t.offline;return}
+if($('hp').value){f.reset();ok.textContent=t.artThanks;return}
+const raw=$('hfile').files[0];
+if(!raw&&!pick){ok.textContent=t.heroNeed;return}
+busy=true;sub.disabled=true;ok.textContent=t.loading;
+let path='',kind='';
+try{
+if(pick){path=pick.path;kind='bank'}
+else{
+if(!raw.type.startsWith('image/')){ok.textContent=t.fmt;return}
+const file=await shrink(raw);
+if(bad(file)){ok.textContent=file.size>5242880?t.big:t.fmt;return}
+path=crypto.randomUUID()+'-'+file.name.replace(/[^\w.-]/g,'_');
+const up=await sb.storage.from('submissions').upload(path,file);
+if(up.error){const m=up.error.message||'';ok.textContent=/row-level|security|policy|rate/i.test(m)?t.slow:(/mime|type/i.test(m)?t.fmt:/size|exceed/i.test(m)?t.big:t.err);console.warn(m);path='';return}
+kind='upload';
+}
+const r=await sb.from('article_submissions').insert({cat:$('ac').value,title:$('atitle').value.trim().replace(/\s+/g,' '),short:$('ashort').value.trim(),body:$('abody').value.trim(),img_path:path,img_kind:kind,...(rel.size?{related:[...rel]}:{})});
+if(r.error){if(kind==='upload')await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;console.warn(r.error.message);return}
+ok.textContent=t.artThanks;
+f.reset();rel=new Set();pick=null;rl();showPv('');
+if(hb)hb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+['atitle','ashort','abody'].forEach(i=>$(i).dispatchEvent(new Event('input')));
+}catch(x){ok.textContent=t.err}
+finally{busy=false;sub.disabled=false}
+});
+},
 account(){
 const t=T();
 if(!sb){app.innerHTML=`<div class="page"><h1>${t.account}</h1><div class="none">${t.notReady}</div></div>`;return}
@@ -770,7 +882,7 @@ const tok=tokn;
 const topics=CATS.map((c,i)=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('');
 app.innerHTML=`<div class="page"><h1>${a.admin}</h1>
 <div class="ok" id="aerr" role="alert"></div>
-<nav class="chips" id="atabs" role="tablist"><button class="chip on" data-p="m" id="tab-m" aria-controls="pane-m" type="button" role="tab" aria-selected="true">${ic('bank')}${a.mtgs}<span class="cnt" id="cm"></span></button><button class="chip" data-p="w" id="tab-w" aria-controls="pane-w" type="button" role="tab" aria-selected="false">${ic('book-open')}${a.wikiT}<span class="cnt" id="cw"></span></button><button class="chip" data-p="s" id="tab-s" aria-controls="pane-s" type="button" role="tab" aria-selected="false">${ic('camera')}${a.subs}<span class="cnt" id="cs"></span></button></nav>
+<nav class="chips" id="atabs" role="tablist"><button class="chip on" data-p="m" id="tab-m" aria-controls="pane-m" type="button" role="tab" aria-selected="true">${ic('bank')}${a.mtgs}<span class="cnt" id="cm"></span></button><button class="chip" data-p="w" id="tab-w" aria-controls="pane-w" type="button" role="tab" aria-selected="false">${ic('book-open')}${a.wikiT}<span class="cnt" id="cw"></span></button><button class="chip" data-p="s" id="tab-s" aria-controls="pane-s" type="button" role="tab" aria-selected="false">${ic('camera')}${a.subs}<span class="cnt" id="cs"></span></button><button class="chip" data-p="a" id="tab-a" aria-controls="pane-a" type="button" role="tab" aria-selected="false">${ic('article')}${a.artsT}<span class="cnt" id="ca"></span></button></nav>
 <section data-pane="m" id="pane-m" role="tabpanel" aria-labelledby="tab-m">
 <p class="pdesc">${a.descM}</p>
 <div class="apanel"><h2 class="sec" id="mfh">${a.addM}</h2>
@@ -812,9 +924,14 @@ app.innerHTML=`<div class="page"><h1>${a.admin}</h1>
 <button class="btn solid" type="submit">${a.saveS}</button>
 <button id="sx" class="btn ghost" type="button">${a.cancelEd}</button></form></div>
 <h2 class="sec lh" id="slh">${a.review}</h2>
-<label class="check"><input type="checkbox" id="srev">${a.showRev}</label><input type="search" class="flt" data-for="sl" placeholder="${a.filter}" aria-label="${a.filter}"><div id="sl"></div></section></div>`;
+<label class="check"><input type="checkbox" id="srev">${a.showRev}</label><input type="search" class="flt" data-for="sl" placeholder="${a.filter}" aria-label="${a.filter}"><div id="sl"></div></section>
+<section data-pane="a" id="pane-a" role="tabpanel" aria-labelledby="tab-a" hidden>
+<p class="pdesc">${a.descA}</p>
+<h2 class="sec lh" id="alh">${a.review}</h2>
+<label class="check"><input type="checkbox" id="arev">${a.showRev}</label><input type="search" class="flt" data-for="al" placeholder="${a.filter}" aria-label="${a.filter}"><div id="al"></div></section></div>`;
 let D={meetings:[],links:[]};
 let S=[];
+let AS=[];
 let mSel=new Set();
 const mrl=()=>{
 const q=$('mrs').value.trim().toLowerCase();
@@ -873,7 +990,7 @@ d.close();ta.focus();ta.setSelectionRange(pos,pos);
 });
 d.showModal();
 };
-const counts=()=>{$('cm').textContent=D.meetings.filter(m=>!gone.has(m.id)).length;$('cw').textContent=WIKI.filter(w=>!gone.has(w.id)).length;const p=S.filter(s=>!gone.has(s.id)&&s.status==='pending').length;$('cs').textContent=p;$('cs').classList.toggle('hot',p>0)};
+const counts=()=>{$('cm').textContent=D.meetings.filter(m=>!gone.has(m.id)).length;$('cw').textContent=WIKI.filter(w=>!gone.has(w.id)).length;const p=S.filter(s=>!gone.has(s.id)&&s.status==='pending').length;$('cs').textContent=p;$('cs').classList.toggle('hot',p>0);const pa=AS.filter(s=>!gone.has(s.id)&&s.status==='pending').length;$('ca').textContent=pa;$('ca').classList.toggle('hot',pa>0)};
 const gone=new Set();
 const cut=(b,id,msg,commit)=>{gone.add(id);const row=b.closest('.arow');if(row)row.hidden=true;counts();toast(msg,()=>{gone.delete(id);if(row)row.hidden=false;counts()},async()=>{await commit();gone.delete(id);await draw()})};
 const fail=r=>{$('aerr').textContent=r&&r.error?a.failed+r.error.message:'';return !!(r&&r.error)};
@@ -889,8 +1006,12 @@ if(tok!==tokn)return;
 const{data:subs}=await sb.from('submissions').select('*').order('created_at',{ascending:false});
 if(tok!==tokn)return;
 S=subs||[];
+const{data:asub}=await sb.from('article_submissions').select('*').order('created_at',{ascending:false});
+if(tok!==tokn)return;
+AS=asub||[];
 $('wl').innerHTML=WIKI.filter(w=>!gone.has(w.id)).map(w=>`<div class="arow"><div><b>${esc(w.title)}</b><small>${esc(w.id)}</small></div><button class="btn icon" data-we="${w.id}" aria-label="${a.edit}">${ic('pencil-simple')}</button><button class="btn icon" data-wd="${w.id}" aria-label="${a.del}">${ic('trash')}</button></div>`).join('');
 drawS();
+drawA();
 mrl();
 $('ml').innerHTML=D.meetings.filter(m=>!gone.has(m.id)).map(m=>`<div class="arow"><div><b>${esc(m.title)}</b><small>${m.meeting_date}${m.outcome?' · '+esc(m.outcome):''}</small></div><button class="btn icon" data-me="${m.id}" aria-label="${a.edit}">${ic('pencil-simple')}</button><button class="btn icon" data-md="${m.id}" aria-label="${a.del}">${ic('trash')}</button></div>`).join('');
 };
@@ -1000,6 +1121,55 @@ document.querySelectorAll('.flt').forEach(i=>i.addEventListener('input',()=>{
 const q=i.value.toLowerCase();
 $(i.dataset.for).querySelectorAll('.arow').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));
 }));
+const drawA=()=>{
+const v=AS.filter(s=>!gone.has(s.id)&&($('arev').checked||s.status==='pending'));
+$('alh').textContent=($('arev').checked?a.allS:a.review)+' ('+v.length+')';
+counts();
+$('al').innerHTML=v.map(s=>`<div class="arow"><div><b>${esc(s.title)}</b><small>${a[s.status]||s.status} · ${esc(nameOf(s.cat))}</small></div><button class="btn icon" data-av="${s.id}" aria-label="${a.viewArt}">${ic('eye')}</button><button class="btn icon" data-aa="${s.id}" aria-label="${a.approve}">${ic('check')}</button><button class="btn icon" data-ar="${s.id}" aria-label="${a.reject}">${ic('x')}</button><button class="btn icon" data-ad="${s.id}" aria-label="${a.del}">${ic('trash')}</button></div>`).join('')||`<small>${$('arev').checked?a.noSubs:a.noPend}</small>`;
+};
+$('arev').addEventListener('change',drawA);
+$('al').addEventListener('click',async e=>{
+let b=e.target.closest('button');
+if(!b){const r=e.target.closest('.arow');b=r&&r.querySelector('[data-av]');if(!b)return}
+const id=b.dataset.av||b.dataset.aa||b.dataset.ar||b.dataset.ad;
+const s=AS.find(x=>x.id===id);
+if(!s)return;
+if(b.dataset.av){
+const{data}=await sb.storage.from('submissions').createSignedUrl(s.img_path,300);
+const d=document.createElement('dialog');d.setAttribute('aria-labelledby','avh');
+d.innerHTML=`<div class="tgh"><h2 id="avh">${esc(s.title)}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div>${data?`<img src="${esc(data.signedUrl)}" alt="" style="width:100%;border-radius:12px">`:''}<p><b>${esc(s.short)}</b></p>${paras(s.body).map(x=>`<p>${esc(x)}</p>`).join('')}<small class="hint">${a.status+(a[s.status]||s.status)} · ${a.topicL+nameOf(s.cat)} · ${a.submitted+new Date(s.created_at).toLocaleString(lang)}${(s.related||[]).length?' · '+t.relT+': '+s.related.map(r=>{const w=WIKI.find(x=>x.id===r);return w?w.title:r}).map(esc).join(', '):''}</small>`;
+document.body.appendChild(d);
+d.addEventListener('close',()=>d.remove());
+d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});
+d.showModal();
+}else if(b.dataset.aa){
+const wid=slug(s.title);
+if(!wid||WIKI.some(w=>w.id===wid||w.title.toLowerCase()===s.title.toLowerCase())){$('aerr').textContent=a.dupTitle;return}
+b.disabled=true;
+const dl=await sb.storage.from('submissions').download(s.img_path);
+if(dl.error){b.disabled=false;fail(dl);return}
+const ext=(dl.data.type.split('/')[1]||'jpg').replace('jpeg','jpg'),mp=crypto.randomUUID()+'.'+ext;
+const up=await sb.storage.from('media').upload(mp,dl.data,{contentType:dl.data.type});
+if(up.error){b.disabled=false;fail(up);return}
+const row={id:wid,cat:s.cat,title:s.title,short:s.short,body:paras(s.body),img_src:sb.storage.from('media').getPublicUrl(mp).data.publicUrl,img_credit:null,img_alt:s.title,related:s.related||[]};
+let r=await sb.from('wiki_articles').insert(row);
+if(r.error&&/related/i.test(r.error.message||'')){delete row.related;r=await sb.from('wiki_articles').insert(row)}
+if(r.error){await sb.storage.from('media').remove([mp]);b.disabled=false;fail(r);return}
+if(fail(await sb.from('article_submissions').update({status:'approved'}).eq('id',s.id))){b.disabled=false;return}
+wikiReady=loadWiki();await wikiReady;
+$('aerr').textContent='';
+await draw();
+toast(a.sApp,()=>{},null);
+}else if(b.dataset.ar){
+const prev=s.status;
+const set=async st=>{if(fail(await sb.from('article_submissions').update({status:st}).eq('id',s.id)))return;await draw()};
+flushUndo();
+await set('rejected');
+toast(a.sRej,()=>set(prev));
+}else if(b.dataset.ad){
+cut(b,s.id,a.sDel,async()=>{if(fail(await sb.from('article_submissions').delete().eq('id',s.id)))return;if(s.img_kind==='upload')await sb.storage.from('submissions').remove([s.img_path])});
+}
+});
 $('mx').addEventListener('click',()=>{resetM();$('mok').textContent=''});
 await draw();
 }
@@ -1060,7 +1230,7 @@ tabs.innerHTML=SECTIONS.map(s=>
 
 function renderDrawer(){
 const t=T();
-const items=['account','contribute',...(isAdmin?['admin']:[]),'|','access','about','faq'];
+const items=['account','contribute','contribute-articles',...(isAdmin?['admin']:[]),'|','access','about','faq'];
 drawer.innerHTML=`<div class="dh"><b>${t.menu}</b><button id="closeBtn" class="btn icon" aria-label="${t.close}">${ic('x')}</button></div>`+
 items.map(p=>p==='|'?'<hr>':`<a class="item" href="#${p}"${page===p?' aria-current="page"':''}>${ic(PICON[p])}${p==='admin'?t.ad.admin:t[p]}</a>`).join('');
 $('closeBtn').addEventListener('click',()=>setDrawer(false));

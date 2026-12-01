@@ -19,7 +19,7 @@ English, Spanish, Hindi, Tagalog, Korean, Mandarin. Language picked from a flag 
 - Photos: one gallery of approved submissions and wiki article images. Category chips filter it in place (`#photos/<cat>`); tags filter it too (`#tag/<name>`), with a tag picker for the full list. Tapping a photo opens a lightbox with its tags and related articles.
 - Search: header button opens a search across photos, articles and meetings, with category chips and tag chips.
 - Wiki: category rows of article cards; article pages with hero image, "See images" (that category's photos), Share, then body, community photos of the article, related articles, and the meetings that discussed it.
-- Drawer: Account, Contribute, Admin (admins only), Accessibility, About, FAQ. A footer link also opens Accessibility.
+- Drawer: Account, Contribute photos, Contribute articles (topic, title, short description, one hero image uploaded or picked from the photo bank, 3000-character body, up to 3 related articles; goes to an admin review queue, `article_submissions`), Admin (admins only), Accessibility, About, FAQ. A footer link also opens Accessibility.
 - Bottom nav shows Council, Photos, Wiki with the current one marked. Header has hamburger, back, search, language.
 
 ## Constraints
