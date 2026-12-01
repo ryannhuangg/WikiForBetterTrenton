@@ -33,6 +33,9 @@ Other fixed values: scrim `rgba(16,36,26,.3)`; photo caption gradient `transpare
   - Credit line 13px
 - Form controls never go below 16px (prevents iOS zoom).
 - Weights are 600 for emphasis and 400 for body. Nothing else.
+- Hindi, Korean and Chinese drop Fraunces from `--serif` (it has no glyphs for those scripts) and use a native serif, so digits and script match. The brand always stays Fraunces.
+- Below 420px the language button shows the flag only.
+- Article section headings (`h2.rel`: related articles, photos, meetings) use the h2 serif style.
 
 ## Shape and spacing
 - Radii: 10px thumbs, 12px cards, inputs and photo tiles, 14px hero and gallery tiles, 999px all buttons, chips, nav and brand controls.
@@ -43,17 +46,21 @@ Other fixed values: scrim `rgba(16,36,26,.3)`; photo caption gradient `transpare
 ## Elevation and glass
 - Header: `--glass`, blur 18px, saturate 1.5, 1px `--line` bottom border, sticky.
 - Floating nav pill: bottom center, 400px max, `--glass`, blur 20px, shadow `0 8px 28px rgba(16,60,36,.12)`.
-- Drawer and language menu: `--glass2`, blur 18-22px; menu shadow `0 12px 32px rgba(16,60,36,.12)`.
+- Drawer: solid `--bg` (no see-through). Language menu: `--glass2`, blur 18px, shadow `0 12px 32px rgba(16,60,36,.12)`.
 - Cards are flat: 1px border, no shadow.
 
 ## Components
 - **Button `.btn`:** pill, glass fill, 1px line, 600 weight. Variants: `.icon` (48px circle), `.solid` (full-width accent, 12px radius), `.ghost` (full-width, accent text).
-- **Chip `.chip`:** pill, glass, `.on` fills accent with white text (plus `aria-current`). Used for categories, admin tabs. A chip row filters or jumps within the page it sits on: Photos chips filter the gallery (`#photos/<cat>`), Search chips filter results, Wiki chips scroll to a section. Chips never navigate to a different kind of page.
+- **Chip `.chip`:** pill, glass, `.on` fills accent with white text (plus `aria-current`). Used for categories, admin tabs. A chip row filters or jumps within the page it sits on: Photos chips filter the gallery (`#photos/<cat>`), Search chips filter results, Wiki chips scroll to a section. Chips never navigate to a different kind of page. Wiki jump chips (`.chip.jump`) have a dashed outline, accent text and an arrow-down icon, so they don't read as filters.
 - **Tag `.tag`:** small pill on tile. Static tags are 32px; tappable tags (`a.tag`, `button.tag`) are 48px.
 - **Card `.card`:** thumb plus text. Variants:
   - `.media` image on top at 16:10, text below.
   - `.lead` larger title, no thumb (Council meeting).
   - `.sm` compact, no thumb ("Discussed at" meeting links on wiki articles).
+- **View switch `.vsw`:** icon-only Grid/Map pair (labels in `aria-label`), at the right end of the filter bar `.fbar` beside the chips on Photos and Map.
+- **Page header `.th`:** h1 plus one labeled action (Photos: "Add photo"); wraps below the h1 when narrow.
+- **Accessibility hint `#axHint`:** one compact row (text, Adjust, close icon) under the header, shown only on the first page of a first visit; navigating away dismisses it for good.
+- **Photo picker `.drop`:** dashed `--lane` box with a camera icon that becomes a preview once a photo is chosen.
 - **Thumb `.thumb`:** tile-colored box with centered Phosphor icon, or an image. Falls back to the category icon when no image.
 - **Photo tile `.shot`:** square, cover image, bottom gradient caption.
 - **Row `.row`:** horizontal snap scroller on phones, 3-column grid from 900px.

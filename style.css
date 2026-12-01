@@ -418,3 +418,33 @@ figure.inl figcaption{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--mu
 @media (hover:hover){.vsw a:not([aria-current]):hover{background:var(--tile)}}
 html[data-contrast=high] .vsw{border-width:2px}
 html[data-marks] .vsw a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+
+#brand span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#brand i{flex:none}
+#brand{font-family:"Fraunces","Iowan Old Style","Charter","Georgia",serif}
+@media(max-width:420px){#lcode{display:none}}
+html:lang(hi){--serif:"Kohinoor Devanagari","Devanagari Sangam MN","Noto Serif Devanagari",serif}
+html:lang(ko){--serif:"AppleMyungjo","Noto Serif KR","Apple SD Gothic Neo",serif}
+html:lang(zh){--serif:"Songti SC","Noto Serif SC","PingFang SC",serif}
+#axHint{flex-wrap:nowrap;gap:8px;padding:4px 4px 4px 12px}
+#axHint>i{flex:none;color:var(--accent)}
+@media(max-width:420px){#axHint>i{display:none}}
+#axHint p{flex:1;min-width:0;line-height:1.3}
+#axHint #axHintGo{flex:none}
+#axHint #axHintNo{flex:none;border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.th{flex-wrap:wrap;align-items:center}
+.th>.btn{color:var(--accent)}
+.fbar{display:flex;align-items:flex-start;gap:8px}
+.fbar .chips{flex:1;min-width:0}
+.fbar .vsw{flex:none;margin:0 0 0 auto}
+.fbar>.vsw:only-child{margin-bottom:var(--s3)}
+.vsw a{width:48px;padding:0}
+.chip.jump{gap:6px;border-style:dashed;background:transparent;color:var(--accent)}
+.chip.jump i.ph{font-size:1rem}
+.wiki-article h2.rel{font-family:var(--serif);font-size:var(--fs-h2);font-weight:600;color:var(--fg);margin:var(--s6) 0 var(--s3)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:140px;justify-content:center;margin:8px 0 12px;padding:16px;border:2px dashed var(--lane);border-radius:12px;background:var(--card);cursor:pointer}
+.drop>i.ph{font-size:2.5rem;color:var(--accent)}
+.drop:has(#pprev:not([hidden]))>i.ph{display:none}
+.drop img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:8px}
+.field .drop input[type=file]{width:auto;max-width:100%;min-height:48px;margin:0;padding:0;border:0;background:transparent}
+#drawer{background:var(--bg)}

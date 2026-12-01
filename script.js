@@ -214,6 +214,12 @@ Object.assign(A.hi,{share:'साझा करें',copied:'लिंक क�
 Object.assign(A.tl,{share:'Ibahagi',copied:'Nakopya ang link',topicF:'Paksa',big:'Dapat larawan na wala pang 5 MB.'});
 Object.assign(A.ko,{share:'공유',copied:'링크 복사됨',topicF:'주제',big:'5MB 미만의 이미지여야 합니다.'});
 Object.assign(A.zh,{share:'分享',copied:'链接已复制',topicF:'主题',big:'照片必须是小于 5 MB 的图片。'});
+Object.assign(A.en,{addPhoto:'Add photo',jumpTo:'Jump to {x}'});
+Object.assign(A.es,{addPhoto:'Añadir foto',jumpTo:'Ir a {x}'});
+Object.assign(A.hi,{addPhoto:'फ़ोटो जोड़ें',jumpTo:'{x} पर जाएँ'});
+Object.assign(A.tl,{addPhoto:'Magdagdag ng larawan',jumpTo:'Pumunta sa {x}'});
+Object.assign(A.ko,{addPhoto:'사진 추가',jumpTo:'{x}(으)로 이동'});
+Object.assign(A.zh,{addPhoto:'添加照片',jumpTo:'跳到{x}'});
 const ICON={council:'bank',photos:'camera',wiki:'book-open'};
 const PICON={account:'user',contribute:'upload-simple',admin:'shield-check',access:'eye',about:'info',faq:'question'};
 const SECTIONS=['council','photos','wiki'];
@@ -389,12 +395,15 @@ hintOn=false;
 axHint.hidden=true;
 try{localStorage.setItem('axSeen','1')}catch(e){}
 }
+let hintAt=null;
 function renderHint(){
 const t=T();
+if(hintOn&&hintAt===null)hintAt=location.hash;
+else if(hintOn&&location.hash!==hintAt)hideHint();
 axHint.hidden=!hintOn||page==='access';
 $('axHintTxt').textContent=t.aHint;
 $('axHintGo').textContent=t.aAdjust;
-$('axHintNo').textContent=t.aNo;
+$('axHintNo').setAttribute('aria-label',t.aNo);$('axHintNo').title=t.aNo;
 axHint.setAttribute('aria-label',t.access);
 }
 $('axHintGo').addEventListener('click',()=>{hideHint();location.hash='#access'});
@@ -428,7 +437,7 @@ const useMap=()=>load('lib/leaflet.js?v=1','lib/leaflet.css?v=1');
 const validLL=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180;
 const hasLoc=p=>p&&validLL(p.lat,p.lng);
 const mapHref=ps=>{const l=ps.filter(hasLoc);if(!l.length)return '';const f=x=>x.toFixed(4),la=l.map(p=>+p.lat),ln=l.map(p=>+p.lng),b=[Math.min(...la),Math.min(...ln),Math.max(...la),Math.max(...ln)];return '#map/'+(b[0]===b[2]&&b[1]===b[3]?b.slice(0,2):b).map(f).join(',')};
-const viewSw=on=>PUB.some(hasLoc)?`<div class="vsw">`+[['photos','squares-four',T().gridView],['map','map-trifold',T().mapView]].map(([h,i,l])=>`<a href="#${h}"${h===on?' aria-current="page"':''}>${ic(i)}${l}</a>`).join('')+`</div>`:'';
+const viewSw=on=>PUB.some(hasLoc)?`<div class="vsw">`+[['photos','squares-four',T().gridView],['map','map-trifold',T().mapView]].map(([h,i,l])=>`<a href="#${h}"${h===on?' aria-current="page"':''} aria-label="${esc(l)}" title="${esc(l)}">${ic(i)}</a>`).join('')+`</div>`:'';
 const CITY=window.CITY||null;
 let curMap=null;
 const newMap=id=>{const t=T(),q=calm(),m=window.L.map(id,{zoomControl:false,zoomAnimation:!q,fadeAnimation:!q,markerZoomAnimation:!q});window.L.control.zoom({zoomInTitle:t.zIn,zoomOutTitle:t.zOut}).addTo(m);let bad=0,shown=false;window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on('tileerror',()=>{if(++bad>=4&&!shown){shown=true;m.getContainer().insertAdjacentHTML('beforeend',`<p class="mapmsg" role="status">${esc(t.tilesErr)}</p>`)}}).on('tileload',()=>{bad=0}).addTo(m);return m};
@@ -523,7 +532,7 @@ const com=PUB.map(mkCom);
 const wk=WIKI.filter(w=>w.img).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:[],cat:w.cat,h:'#wiki/'+w.id}));
 const all=(tag?com.filter(p=>(p.tags||[]).includes(tag)):[...com,...wk].filter(p=>cat==='all'||p.cat===cat)).sort(byT);
 const on=id=>!tag&&id===cat;
-app.innerHTML=`<div class="th"><h1>${t.photos}</h1><div class="thb"><a class="btn icon" href="#contribute" aria-label="${esc(t.contribute)}" title="${esc(t.contribute)}">${ic('upload-simple')}</a></div></div>${viewSw('photos')}<div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',TX(tag)))}">${ic('tag')}${esc(TX(tag))}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
+app.innerHTML=`<div class="th"><h1>${t.photos}</h1><a class="btn" href="#contribute">${ic('plus')}${t.addPhoto}</a></div><div class="fbar"><div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',TX(tag)))}">${ic('tag')}${esc(TX(tag))}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>${viewSw('photos')}</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
 const sel=$('tsel')||$('pch').querySelector('.on');if(sel)$('pch').scrollLeft=sel.offsetLeft-$('pch').offsetLeft-16;
 const mt=$('mt');if(mt)mt.addEventListener('click',()=>tagPicker(tag));
 const g=$('gal');
@@ -536,7 +545,7 @@ await prep(PUB.flatMap(p=>[p.t,p.b,...p.tags]));
 if(tok!==tokn)return;
 document.title=t.mapT+' · Our Streets Trenton';
 const pts=PUB.filter(hasLoc).map(mkCom);
-app.innerHTML=`<div class="th"><h1>${t.mapT}</h1></div>${viewSw('map')}`+(pts.length?`<div class="pmap" id="pmap" role="region" aria-label="${esc(t.mapLbl)}"></div>`:`<div class="none"><p>${t.noMap}</p><a class="btn" href="#photos">${ic('squares-four')}${t.gridView}</a></div>`);
+app.innerHTML=`<div class="th"><h1>${t.mapT}</h1></div><div class="fbar">${viewSw('map')}</div>`+(pts.length?`<div class="pmap" id="pmap" role="region" aria-label="${esc(t.mapLbl)}"></div>`:`<div class="none"><p>${t.noMap}</p><a class="btn" href="#photos">${ic('squares-four')}${t.gridView}</a></div>`);
 if(!pts.length)return;
 try{await useMap()}catch(e){$('pmap').textContent=t.err;return}
 if(tok!==tokn)return;
@@ -549,7 +558,7 @@ const t=T(),tok=tokn;
 await prep(WIKI.flatMap(w=>[w.title,w.short]));
 if(tok!==tokn)return;
 const cs=CATS.filter(c=>WIKI.some(w=>w.cat===c.id));
-app.innerHTML=`<h1>${t.guide}</h1><div class="chips">`+cs.map(c=>`<button class="chip" type="button" data-j="${c.id}">${nameOf(c.id)}</button>`).join('')+`</div>`+cs.map(c=>
+app.innerHTML=`<h1>${t.guide}</h1><div class="chips">`+cs.map(c=>`<button class="chip jump" type="button" data-j="${c.id}" aria-label="${esc(t.jumpTo.replace('{x}',nameOf(c.id)))}">${nameOf(c.id)}${ic('arrow-down')}</button>`).join('')+`</div>`+cs.map(c=>
 `<section id="cat-${c.id}" data-c="${c.id}"><div class="sh"><h2>${nameOf(c.id)}</h2><a class="more" href="#search-${c.id}">${t.more}${ic('caret-right')}</a></div><div class="row">`+
 WIKI.filter(w=>w.cat===c.id).map(w=>card(c.i,TX(w.title),'',TX(w.short),'#wiki/'+w.id,w.img?.src,'media')).join('')+`</div></section>`).join('');
 app.querySelector('.chips').addEventListener('click',e=>{
@@ -621,7 +630,7 @@ async contribute(){
 const t=T(),tok=tokn;
 await prep([...WIKI.map(w=>w.short),...PUB.flatMap(p=>p.tags)]);
 if(tok!==tokn)return;
-app.innerHTML=`<div class="page"><h1>${t.contribute}</h1><p>${t.contribBody}</p><form id="f"><label class="field">${t.photoF}<input type="file" accept="image/*" required><small class="hint">${t.photoHint}</small></label><label class="field">${t.topicF}<select id="pc">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="ptitle" required maxlength="120" aria-describedby="ptc" placeholder="${esc(t.titleEx)}"><small class="hint" id="ptc"></small></label><label class="field">${t.capF}<input type="text" id="pcap" maxlength="300" aria-describedby="pcc" placeholder="${esc(t.capEx)}"><small class="hint" id="pcc"></small></label><div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh">${t.relHint}</small></fieldset><div class="field"><span id="plocL">${t.locF}</span><small class="hint" id="ploc" role="status">${t.locNone}</small><div class="locb" role="group" aria-labelledby="plocL"><button class="btn" type="button" id="plme">${ic('crosshair')}${t.locMe}</button><button class="btn" type="button" id="plpick">${ic('map-pin')}${t.locPick}</button><button class="btn icon" type="button" id="plx" hidden aria-label="${esc(t.locRm)}">${ic('x')}</button></div></div><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
+app.innerHTML=`<div class="page"><h1>${t.contribute}</h1><p>${t.contribBody}</p><form id="f"><label class="field">${t.photoF}<span class="drop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" accept="image/*" required></span><small class="hint">${t.photoHint}</small></label><label class="field">${t.topicF}<select id="pc">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="ptitle" required maxlength="120" aria-describedby="ptc" placeholder="${esc(t.titleEx)}"><small class="hint" id="ptc"></small></label><label class="field">${t.capF}<input type="text" id="pcap" maxlength="300" aria-describedby="pcc" placeholder="${esc(t.capEx)}"><small class="hint" id="pcc"></small></label><div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh">${t.relHint}</small></fieldset><div class="field"><span id="plocL">${t.locF}</span><small class="hint" id="ploc" role="status">${t.locNone}</small><div class="locb" role="group" aria-labelledby="plocL"><button class="btn" type="button" id="plme">${ic('crosshair')}${t.locMe}</button><button class="btn" type="button" id="plpick">${ic('map-pin')}${t.locPick}</button><button class="btn icon" type="button" id="plx" hidden aria-label="${esc(t.locRm)}">${ic('x')}</button></div></div><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
 const counter=(i,o,n)=>{const u=()=>{const l=i.value.length;o.textContent=t.maxC.replace('{n}',n)+' · '+l+'/'+n;o.classList.toggle('warn',l>=n)};i.addEventListener('input',u);u()};
 counter($('ptitle'),$('ptc'),120);
 counter($('pcap'),$('pcc'),300);
@@ -692,6 +701,7 @@ const v=lver;
 pend=loc?null:exifLoc(fl).then(g=>{if(g&&!loc&&live(v)&&e.target.files[0]===fl)setLoc(g.latitude,g.longitude,'photo')});
 const file=e.target.files[0];
 if(file&&!file.type.startsWith('image/')){e.target.value='';$('ok').textContent=t.fmt}else $('ok').textContent='';
+const pv=$('pprev');URL.revokeObjectURL(pv.src);const okImg=file&&file.type.startsWith('image/');pv.hidden=!okImg;pv.src=okImg?URL.createObjectURL(file):'';
 });
 $('f').addEventListener('submit',async e=>{
 e.preventDefault();
@@ -715,7 +725,7 @@ if(up.error){const m=up.error.message||'';ok.textContent=/row-level|security|pol
 const r=await sb.from('submissions').insert({title,caption:caption||null,cat:$('pc').value,photo_path:path,...(loc?{lat:+loc.lat.toFixed(4),lng:+loc.lng.toFixed(4)}:{}),...(tags.length?{tags}:{}),...(rel.size?{related:[...rel]}:{})});
 if(r.error){await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;return}
 ok.textContent=t.thanks;
-f.reset();tags=[];rel=new Set();tl();rl();setLoc(null);
+f.reset();tags=[];rel=new Set();tl();rl();setLoc(null);$('pprev').hidden=true;
 }catch(x){ok.textContent=t.err}
 finally{busy=false;sub.disabled=false}
 });
@@ -1182,6 +1192,7 @@ if(!langMenu.hidden){setLang(false);langBtn.focus()}
 else if(drawer.classList.contains('open'))setDrawer(false);
 });
 addEventListener('hashchange',route);
+nav();renderLang();
 let wikiReady=loadWiki();
 
 if(sb)sb.auth.onAuthStateChange((_e,s)=>{
