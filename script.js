@@ -74,12 +74,12 @@ Object.assign(A.hi,{undo:'पूर्ववत करें',axDone:'सेट�
 Object.assign(A.tl,{undo:'I-undo',axDone:'Na-reset ang mga setting.'});
 Object.assign(A.ko,{undo:'실행 취소',axDone:'설정을 초기화했습니다.'});
 Object.assign(A.zh,{undo:'撤销',axDone:'设置已重置。'});
-Object.assign(A.en,{ad:{admin:'Admin',adminOnly:'Admins only.',mtgs:'Meetings',subs:'Submissions',wikiT:'Wiki',councilMtg:'Council meeting',mDate:'Meeting date',title:'Title',outcomeF:'Outcome (optional, shown on the meeting card)',summary:'Summary',relA:'Related articles',saveM:'Save meeting',cancelEd:'Cancel edit',filter:'Filter',wikiArt:'Wiki article',idUrl:'ID (used in the URL)',topic:'Topic',shortS:'Short summary',bodyF:'Body (blank line between paragraphs)',imgUrl:'Image URL',imgCr:'Image credit',imgAlt:'Image alt text (describes the photo for screen readers)',saveW:'Save wiki article',photoSubs:'Photo submissions',caption:'Caption',tagsCsv:'Tags (comma-separated, max 5)',saveS:'Save submission',showRev:'Show reviewed',noArts:'No articles yet.',noSubs:'No submissions.',noPend:'No pending submissions.',viewPhoto:'View photo',edit:'Edit',approve:'Approve',reject:'Reject',del:'Delete',saved:'Saved.',couldNot:'Could not save: ',failed:'Failed: ',mDel:'Meeting deleted.',wDel:'Wiki article deleted. It was also removed from any meetings.',sDel:'Submission deleted.',sApp:'Submission approved.',sRej:'Submission rejected.',status:'Status: ',topicL:'Topic: ',submitted:'Submitted: ',pending:'pending',approved:'approved',rejected:'rejected'}});
-Object.assign(A.es,{ad:{admin:'Administración',adminOnly:'Solo para administradores.',mtgs:'Reuniones',subs:'Envíos',wikiT:'Wiki',councilMtg:'Reunión del concejo',mDate:'Fecha de la reunión',title:'Título',outcomeF:'Resultado (opcional, se muestra en la tarjeta de la reunión)',summary:'Resumen',relA:'Artículos relacionados',saveM:'Guardar reunión',cancelEd:'Cancelar edición',filter:'Filtrar',wikiArt:'Artículo de la wiki',idUrl:'ID (se usa en la URL)',topic:'Tema',shortS:'Resumen corto',bodyF:'Texto (deja una línea en blanco entre párrafos)',imgUrl:'URL de la imagen',imgCr:'Crédito de la imagen',imgAlt:'Texto alternativo (describe la foto para lectores de pantalla)',saveW:'Guardar artículo',photoSubs:'Fotos enviadas',caption:'Pie de foto',tagsCsv:'Etiquetas (separadas por comas, máx. 5)',saveS:'Guardar envío',showRev:'Mostrar revisados',noArts:'Aún no hay artículos.',noSubs:'No hay envíos.',noPend:'No hay envíos pendientes.',viewPhoto:'Ver foto',edit:'Editar',approve:'Aprobar',reject:'Rechazar',del:'Eliminar',saved:'Guardado.',couldNot:'No se pudo guardar: ',failed:'Error: ',mDel:'Reunión eliminada.',wDel:'Artículo eliminado. También se quitó de las reuniones.',sDel:'Envío eliminado.',sApp:'Envío aprobado.',sRej:'Envío rechazado.',status:'Estado: ',topicL:'Tema: ',submitted:'Enviado: ',pending:'pendiente',approved:'aprobado',rejected:'rechazado'}});
-Object.assign(A.zh,{ad:{admin:'管理',adminOnly:'仅限管理员。',mtgs:'会议',subs:'投稿',wikiT:'百科',councilMtg:'市议会会议',mDate:'会议日期',title:'标题',outcomeF:'结果（可选，显示在会议卡片上）',summary:'摘要',relA:'相关文章',saveM:'保存会议',cancelEd:'取消编辑',filter:'筛选',wikiArt:'百科文章',idUrl:'ID（用于网址）',topic:'主题',shortS:'简短摘要',bodyF:'正文（段落之间空一行）',imgUrl:'图片网址',imgCr:'图片来源',imgAlt:'图片替代文字（为读屏软件描述照片）',saveW:'保存百科文章',photoSubs:'照片投稿',caption:'说明',tagsCsv:'标签（用逗号分隔，最多 5 个）',saveS:'保存投稿',showRev:'显示已审核',noArts:'还没有文章。',noSubs:'没有投稿。',noPend:'没有待审核的投稿。',viewPhoto:'查看照片',edit:'编辑',approve:'通过',reject:'拒绝',del:'删除',saved:'已保存。',couldNot:'无法保存：',failed:'失败：',mDel:'会议已删除。',wDel:'百科文章已删除，并已从相关会议中移除。',sDel:'投稿已删除。',sApp:'投稿已通过。',sRej:'投稿已拒绝。',status:'状态：',topicL:'主题：',submitted:'提交时间：',pending:'待审核',approved:'已通过',rejected:'已拒绝'}});
-Object.assign(A.tl,{ad:{admin:'Admin',adminOnly:'Para sa admin lamang.',mtgs:'Mga pulong',subs:'Mga isinumite',wikiT:'Wiki',councilMtg:'Pulong ng konseho',mDate:'Petsa ng pulong',title:'Pamagat',outcomeF:'Resulta (opsyonal, makikita sa card ng pulong)',summary:'Buod',relA:'Mga kaugnay na artikulo',saveM:'I-save ang pulong',cancelEd:'Kanselahin ang pag-edit',filter:'Salain',wikiArt:'Artikulo ng wiki',idUrl:'ID (ginagamit sa URL)',topic:'Paksa',shortS:'Maikling buod',bodyF:'Nilalaman (blangkong linya sa pagitan ng mga talata)',imgUrl:'URL ng larawan',imgCr:'Kredito ng larawan',imgAlt:'Alt text ng larawan (inilalarawan ang larawan para sa screen reader)',saveW:'I-save ang artikulo',photoSubs:'Mga isinumiteng larawan',caption:'Paglalarawan',tagsCsv:'Mga tag (hiwalay sa kuwit, hanggang 5)',saveS:'I-save ang isinumite',showRev:'Ipakita ang nasuri na',noArts:'Wala pang artikulo.',noSubs:'Walang isinumite.',noPend:'Walang naghihintay na isinumite.',viewPhoto:'Tingnan ang larawan',edit:'I-edit',approve:'Aprubahan',reject:'Tanggihan',del:'Burahin',saved:'Na-save.',couldNot:'Hindi ma-save: ',failed:'Nabigo: ',mDel:'Nabura ang pulong.',wDel:'Nabura ang artikulo. Inalis din ito sa mga pulong.',sDel:'Nabura ang isinumite.',sApp:'Naaprubahan ang isinumite.',sRej:'Tinanggihan ang isinumite.',status:'Katayuan: ',topicL:'Paksa: ',submitted:'Isinumite: ',pending:'naghihintay',approved:'aprubado',rejected:'tinanggihan'}});
-Object.assign(A.ko,{ad:{admin:'관리자',adminOnly:'관리자 전용입니다.',mtgs:'회의',subs:'제출물',wikiT:'위키',councilMtg:'시의회 회의',mDate:'회의 날짜',title:'제목',outcomeF:'결과 (선택, 회의 카드에 표시)',summary:'요약',relA:'관련 글',saveM:'회의 저장',cancelEd:'편집 취소',filter:'필터',wikiArt:'위키 글',idUrl:'ID (URL에 사용)',topic:'주제',shortS:'짧은 요약',bodyF:'본문 (문단 사이에 빈 줄)',imgUrl:'이미지 URL',imgCr:'이미지 출처',imgAlt:'이미지 대체 텍스트 (화면 낭독기용 사진 설명)',saveW:'위키 글 저장',photoSubs:'사진 제출물',caption:'설명',tagsCsv:'태그 (쉼표로 구분, 최대 5개)',saveS:'제출물 저장',showRev:'검토한 항목 보기',noArts:'아직 글이 없습니다.',noSubs:'제출물이 없습니다.',noPend:'대기 중인 제출물이 없습니다.',viewPhoto:'사진 보기',edit:'편집',approve:'승인',reject:'거절',del:'삭제',saved:'저장했습니다.',couldNot:'저장할 수 없습니다: ',failed:'실패: ',mDel:'회의를 삭제했습니다.',wDel:'위키 글을 삭제했습니다. 관련 회의에서도 제거되었습니다.',sDel:'제출물을 삭제했습니다.',sApp:'제출물을 승인했습니다.',sRej:'제출물을 거절했습니다.',status:'상태: ',topicL:'주제: ',submitted:'제출일: ',pending:'대기 중',approved:'승인됨',rejected:'거절됨'}});
-Object.assign(A.hi,{ad:{admin:'एडमिन',adminOnly:'केवल एडमिन के लिए।',mtgs:'बैठकें',subs:'सबमिशन',wikiT:'विकी',councilMtg:'परिषद की बैठक',mDate:'बैठक की तारीख',title:'शीर्षक',outcomeF:'परिणाम (वैकल्पिक, बैठक कार्ड पर दिखता है)',summary:'सारांश',relA:'संबंधित लेख',saveM:'बैठक सहेजें',cancelEd:'संपादन रद्द करें',filter:'फ़िल्टर',wikiArt:'विकी लेख',idUrl:'ID (URL में उपयोग होता है)',topic:'विषय',shortS:'छोटा सारांश',bodyF:'मुख्य पाठ (अनुच्छेदों के बीच खाली पंक्ति)',imgUrl:'इमेज URL',imgCr:'इमेज का श्रेय',imgAlt:'इमेज का वैकल्पिक पाठ (स्क्रीन रीडर के लिए फ़ोटो का विवरण)',saveW:'विकी लेख सहेजें',photoSubs:'फ़ोटो सबमिशन',caption:'कैप्शन',tagsCsv:'टैग (कॉमा से अलग, अधिकतम 5)',saveS:'सबमिशन सहेजें',showRev:'समीक्षा किए गए दिखाएँ',noArts:'अभी कोई लेख नहीं।',noSubs:'कोई सबमिशन नहीं।',noPend:'कोई लंबित सबमिशन नहीं।',viewPhoto:'फ़ोटो देखें',edit:'संपादित करें',approve:'स्वीकृत करें',reject:'अस्वीकार करें',del:'हटाएँ',saved:'सहेजा गया।',couldNot:'सहेजा नहीं जा सका: ',failed:'विफल: ',mDel:'बैठक हटाई गई।',wDel:'विकी लेख हटाया गया। इसे बैठकों से भी हटा दिया गया।',sDel:'सबमिशन हटाया गया।',sApp:'सबमिशन स्वीकृत।',sRej:'सबमिशन अस्वीकृत।',status:'स्थिति: ',topicL:'विषय: ',submitted:'सबमिट किया गया: ',pending:'लंबित',approved:'स्वीकृत',rejected:'अस्वीकृत'}});
+Object.assign(A.en,{ad:{admin:'Admin',adminOnly:'Admins only.',mtgs:'Meetings',subs:'Submissions',wikiT:'Wiki',mDate:'Meeting date',title:'Title',outcomeF:'Outcome (optional, shown on the meeting card)',summary:'Summary',relA:'Related articles',saveM:'Save meeting',cancelEd:'Cancel edit',filter:'Filter',topic:'Topic',shortS:'Short summary',bodyF:'Body (blank line between paragraphs)',imgUrl:'Image URL',imgCr:'Image credit',imgAlt:'Image alt text (describes the photo for screen readers)',saveW:'Save wiki article',caption:'Caption',tagsCsv:'Tags (comma-separated, max 5)',saveS:'Save submission',showRev:'Show reviewed',noSubs:'No submissions.',noPend:'No pending submissions.',viewPhoto:'View photo',edit:'Edit',approve:'Approve',reject:'Reject',del:'Delete',saved:'Saved.',couldNot:'Could not save: ',failed:'Failed: ',mDel:'Meeting deleted.',wDel:'Wiki article deleted. It was also removed from any meetings.',sDel:'Submission deleted.',sApp:'Submission approved.',sRej:'Submission rejected.',status:'Status: ',topicL:'Topic: ',submitted:'Submitted: ',pending:'pending',approved:'approved',rejected:'rejected'}});
+Object.assign(A.es,{ad:{admin:'Administración',adminOnly:'Solo para administradores.',mtgs:'Reuniones',subs:'Envíos',wikiT:'Wiki',mDate:'Fecha de la reunión',title:'Título',outcomeF:'Resultado (opcional, se muestra en la tarjeta de la reunión)',summary:'Resumen',relA:'Artículos relacionados',saveM:'Guardar reunión',cancelEd:'Cancelar edición',filter:'Filtrar',topic:'Tema',shortS:'Resumen corto',bodyF:'Texto (deja una línea en blanco entre párrafos)',imgUrl:'URL de la imagen',imgCr:'Crédito de la imagen',imgAlt:'Texto alternativo (describe la foto para lectores de pantalla)',saveW:'Guardar artículo',caption:'Pie de foto',tagsCsv:'Etiquetas (separadas por comas, máx. 5)',saveS:'Guardar envío',showRev:'Mostrar revisados',noSubs:'No hay envíos.',noPend:'No hay envíos pendientes.',viewPhoto:'Ver foto',edit:'Editar',approve:'Aprobar',reject:'Rechazar',del:'Eliminar',saved:'Guardado.',couldNot:'No se pudo guardar: ',failed:'Error: ',mDel:'Reunión eliminada.',wDel:'Artículo eliminado. También se quitó de las reuniones.',sDel:'Envío eliminado.',sApp:'Envío aprobado.',sRej:'Envío rechazado.',status:'Estado: ',topicL:'Tema: ',submitted:'Enviado: ',pending:'pendiente',approved:'aprobado',rejected:'rechazado'}});
+Object.assign(A.zh,{ad:{admin:'管理',adminOnly:'仅限管理员。',mtgs:'会议',subs:'投稿',wikiT:'百科',mDate:'会议日期',title:'标题',outcomeF:'结果（可选，显示在会议卡片上）',summary:'摘要',relA:'相关文章',saveM:'保存会议',cancelEd:'取消编辑',filter:'筛选',topic:'主题',shortS:'简短摘要',bodyF:'正文（段落之间空一行）',imgUrl:'图片网址',imgCr:'图片来源',imgAlt:'图片替代文字（为读屏软件描述照片）',saveW:'保存百科文章',caption:'说明',tagsCsv:'标签（用逗号分隔，最多 5 个）',saveS:'保存投稿',showRev:'显示已审核',noSubs:'没有投稿。',noPend:'没有待审核的投稿。',viewPhoto:'查看照片',edit:'编辑',approve:'通过',reject:'拒绝',del:'删除',saved:'已保存。',couldNot:'无法保存：',failed:'失败：',mDel:'会议已删除。',wDel:'百科文章已删除，并已从相关会议中移除。',sDel:'投稿已删除。',sApp:'投稿已通过。',sRej:'投稿已拒绝。',status:'状态：',topicL:'主题：',submitted:'提交时间：',pending:'待审核',approved:'已通过',rejected:'已拒绝'}});
+Object.assign(A.tl,{ad:{admin:'Admin',adminOnly:'Para sa admin lamang.',mtgs:'Mga pulong',subs:'Mga isinumite',wikiT:'Wiki',mDate:'Petsa ng pulong',title:'Pamagat',outcomeF:'Resulta (opsyonal, makikita sa card ng pulong)',summary:'Buod',relA:'Mga kaugnay na artikulo',saveM:'I-save ang pulong',cancelEd:'Kanselahin ang pag-edit',filter:'Salain',topic:'Paksa',shortS:'Maikling buod',bodyF:'Nilalaman (blangkong linya sa pagitan ng mga talata)',imgUrl:'URL ng larawan',imgCr:'Kredito ng larawan',imgAlt:'Alt text ng larawan (inilalarawan ang larawan para sa screen reader)',saveW:'I-save ang artikulo',caption:'Paglalarawan',tagsCsv:'Mga tag (hiwalay sa kuwit, hanggang 5)',saveS:'I-save ang isinumite',showRev:'Ipakita ang nasuri na',noSubs:'Walang isinumite.',noPend:'Walang naghihintay na isinumite.',viewPhoto:'Tingnan ang larawan',edit:'I-edit',approve:'Aprubahan',reject:'Tanggihan',del:'Burahin',saved:'Na-save.',couldNot:'Hindi ma-save: ',failed:'Nabigo: ',mDel:'Nabura ang pulong.',wDel:'Nabura ang artikulo. Inalis din ito sa mga pulong.',sDel:'Nabura ang isinumite.',sApp:'Naaprubahan ang isinumite.',sRej:'Tinanggihan ang isinumite.',status:'Katayuan: ',topicL:'Paksa: ',submitted:'Isinumite: ',pending:'naghihintay',approved:'aprubado',rejected:'tinanggihan'}});
+Object.assign(A.ko,{ad:{admin:'관리자',adminOnly:'관리자 전용입니다.',mtgs:'회의',subs:'제출물',wikiT:'위키',mDate:'회의 날짜',title:'제목',outcomeF:'결과 (선택, 회의 카드에 표시)',summary:'요약',relA:'관련 글',saveM:'회의 저장',cancelEd:'편집 취소',filter:'필터',topic:'주제',shortS:'짧은 요약',bodyF:'본문 (문단 사이에 빈 줄)',imgUrl:'이미지 URL',imgCr:'이미지 출처',imgAlt:'이미지 대체 텍스트 (화면 낭독기용 사진 설명)',saveW:'위키 글 저장',caption:'설명',tagsCsv:'태그 (쉼표로 구분, 최대 5개)',saveS:'제출물 저장',showRev:'검토한 항목 보기',noSubs:'제출물이 없습니다.',noPend:'대기 중인 제출물이 없습니다.',viewPhoto:'사진 보기',edit:'편집',approve:'승인',reject:'거절',del:'삭제',saved:'저장했습니다.',couldNot:'저장할 수 없습니다: ',failed:'실패: ',mDel:'회의를 삭제했습니다.',wDel:'위키 글을 삭제했습니다. 관련 회의에서도 제거되었습니다.',sDel:'제출물을 삭제했습니다.',sApp:'제출물을 승인했습니다.',sRej:'제출물을 거절했습니다.',status:'상태: ',topicL:'주제: ',submitted:'제출일: ',pending:'대기 중',approved:'승인됨',rejected:'거절됨'}});
+Object.assign(A.hi,{ad:{admin:'एडमिन',adminOnly:'केवल एडमिन के लिए।',mtgs:'बैठकें',subs:'सबमिशन',wikiT:'विकी',mDate:'बैठक की तारीख',title:'शीर्षक',outcomeF:'परिणाम (वैकल्पिक, बैठक कार्ड पर दिखता है)',summary:'सारांश',relA:'संबंधित लेख',saveM:'बैठक सहेजें',cancelEd:'संपादन रद्द करें',filter:'फ़िल्टर',topic:'विषय',shortS:'छोटा सारांश',bodyF:'मुख्य पाठ (अनुच्छेदों के बीच खाली पंक्ति)',imgUrl:'इमेज URL',imgCr:'इमेज का श्रेय',imgAlt:'इमेज का वैकल्पिक पाठ (स्क्रीन रीडर के लिए फ़ोटो का विवरण)',saveW:'विकी लेख सहेजें',caption:'कैप्शन',tagsCsv:'टैग (कॉमा से अलग, अधिकतम 5)',saveS:'सबमिशन सहेजें',showRev:'समीक्षा किए गए दिखाएँ',noSubs:'कोई सबमिशन नहीं।',noPend:'कोई लंबित सबमिशन नहीं।',viewPhoto:'फ़ोटो देखें',edit:'संपादित करें',approve:'स्वीकृत करें',reject:'अस्वीकार करें',del:'हटाएँ',saved:'सहेजा गया।',couldNot:'सहेजा नहीं जा सका: ',failed:'विफल: ',mDel:'बैठक हटाई गई।',wDel:'विकी लेख हटाया गया। इसे बैठकों से भी हटा दिया गया।',sDel:'सबमिशन हटाया गया।',sApp:'सबमिशन स्वीकृत।',sRej:'सबमिशन अस्वीकृत।',status:'स्थिति: ',topicL:'विषय: ',submitted:'सबमिट किया गया: ',pending:'लंबित',approved:'स्वीकृत',rejected:'अस्वीकृत'}});
 Object.assign(A.en,{meeting:'Meeting',discussed:'Discussed at council meetings'});
 Object.assign(A.es,{meeting:'Reunión',discussed:'Tratado en reuniones del concejo'});
 Object.assign(A.zh,{meeting:'会议',discussed:'在市议会会议中讨论过'});
@@ -214,25 +214,6 @@ Object.assign(A.hi,{share:'साझा करें',copied:'लिंक क�
 Object.assign(A.tl,{share:'Ibahagi',copied:'Nakopya ang link',topicF:'Paksa',big:'Dapat larawan na wala pang 5 MB.'});
 Object.assign(A.ko,{share:'공유',copied:'링크 복사됨',topicF:'주제',big:'5MB 미만의 이미지여야 합니다.'});
 Object.assign(A.zh,{share:'分享',copied:'链接已复制',topicF:'主题',big:'照片必须是小于 5 MB 的图片。'});
-const PHOTOS=[
-['roads','Protected bike lane'],['roads','Roundabout'],['roads','Speed table'],
-['bridges','Pedestrian footbridge'],['bridges','Bascule bridge'],
-['structures','Mixed-use building'],['structures','Parking garage'],
-['transit','Bus rapid transit stop'],['transit','Light rail platform'],
-['parks','Pocket park'],['parks','Community garden'],
-['zoning','Duplex row'],['zoning','Setback diagram']
-];
-
-const SAMPLE={
-meetings:[
-{id:'m1',meeting_date:'2026-11-12',outcome:'Approved 5–2',title:'Protected bike lanes approved for Main Street',body:'The council voted 5 to 2 to add protected bike lanes along Main Street. Construction is expected to start next spring, pending a final budget review.'},
-{id:'m2',meeting_date:'2026-11-05',outcome:'Scheduled',title:'Canal Street bridge repairs scheduled',body:'Public works shared a repair timeline for the Canal Street bridge, including detour maps and closure windows for nearby residents.'},
-{id:'m3',meeting_date:'2026-10-29',outcome:'Funded',title:'Eastside bus shelters funded',body:'Twelve new bus shelters with seating and lighting were funded. Residents can suggest stop locations at the next open session.'},
-{id:'m4',meeting_date:'2026-10-22',outcome:'Open for comment',title:'Oak Avenue zoning hearing',body:'A hearing was held on allowing small apartment buildings near Oak Avenue. Public comment stays open for two more weeks.'}
-],
-links:[{meeting_id:'m1',article_id:'complete-streets'},{meeting_id:'m1',article_id:'road-diet'},{meeting_id:'m2',article_id:'load-rating'},{meeting_id:'m3',article_id:'headway'},{meeting_id:'m4',article_id:'zoning'},{meeting_id:'m4',article_id:'variance'}]
-};
-
 const ICON={council:'bank',photos:'camera',wiki:'book-open'};
 const PICON={account:'user',contribute:'upload-simple',admin:'shield-check',access:'eye',about:'info',faq:'question'};
 const SECTIONS=['council','photos','wiki'];
@@ -255,7 +236,6 @@ let authMode='in';
 let tokn=0;
 let hNow='',hPrev='';
 let first=true;
-app.tabIndex=-1;
 try{lang=localStorage.getItem('lang')||'en'}catch(e){}
 if(!L[lang])lang='en';
 
@@ -269,9 +249,9 @@ const m=String(u).match(/^https:\/\/(?:thumb|upload)\.wikimedia\.org\/wikipedia\
 return m?`https://upload.wikimedia.org/wikipedia/commons/thumb/${m[1]}/${w}px-${m[1].split('/')[2]}`:u;
 };
 const pic=(u,w,alt,extra)=>`<img src="${esc(thumbUrl(u,w))}" data-o="${esc(u)}" onload="this.classList.add('in')" onerror="this.onerror=null;this.src=this.dataset.o" alt="${esc(alt)}"${extra||''}>`;
-const card=(i,t,s,b,full,href,src,cls,attr)=>{
+const card=(i,t,s,b,href,src,cls,attr)=>{
 const hl=cls&&cls.includes('h3')?'h3':cls&&cls.includes('res')?'h2':'h3';
-const inner=`<div class="thumb">${src?pic(src,500,'',' loading="lazy"'):ic(i)}</div><div class="txt"><${hl}>${esc(t)}</${hl}>${s?`<small>${esc(s)}</small>`:''}${b?`<p${full?' class="full"':''}>${esc(b)}</p>`:''}</div>`;
+const inner=`<div class="thumb">${src?pic(src,500,'',' loading="lazy"'):ic(i)}</div><div class="txt"><${hl}>${esc(t)}</${hl}>${s?`<small>${esc(s)}</small>`:''}${b?`<p>${esc(b)}</p>`:''}</div>`;
 const c='card'+(cls?' '+cls:'');
 const cc=CATS.find(x=>x.i===i);
 const dc=cc?` data-c="${cc.id}"`:'';
@@ -320,7 +300,7 @@ localStorage.setItem('tc',s);
 const fmt=d=>{const[y,m,x]=d.split('-').map(Number);return new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',day:'numeric'}).format(new Date(y,m-1,x))};
 
 async function getData(force){
-if(!sb)return SAMPLE;
+if(!sb)return{meetings:[],links:[],err:true};
 if(store&&!force)return store;
 const[m,l]=await Promise.all([
 sb.from('meetings').select('*').order('meeting_date',{ascending:false}),
@@ -531,7 +511,7 @@ if(d.err){app.innerHTML=`<h1>${t.recent}</h1><div class="none" role="alert"><p>$
 await prep(d.meetings.flatMap(m=>[m.title,plain(m.body),m.outcome]));
 if(tok!==tokn)return;
 const days=d.meetings.reduce((g,m)=>g.set(m.meeting_date,[...(g.get(m.meeting_date)||[]),m]),new Map());
-app.innerHTML=`<h1>${t.recent}</h1>`+(d.meetings.length?[...days].map(([day,ms])=>`<section><h2 class="date">${fmt(day)}</h2>`+ms.map(m=>card('bank',TX(m.title),m.outcome?TX(m.outcome):'',TX(plain(m.body)),false,'#council/'+m.id,null,'lead',m.outcome?` data-out="${outK(m.outcome)}"`:'')).join('')+`</section>`).join(''):`<div class="none"><p>${t.empty}</p><p>${t.emptyHint}</p><a class="btn" href="#wiki">${ic('book-open')}${t.wiki}</a></div>`);
+app.innerHTML=`<h1>${t.recent}</h1>`+(d.meetings.length?[...days].map(([day,ms])=>`<section><h2 class="date">${fmt(day)}</h2>`+ms.map(m=>card('bank',TX(m.title),m.outcome?TX(m.outcome):'',TX(plain(m.body)),'#council/'+m.id,null,'lead',m.outcome?` data-out="${outK(m.outcome)}"`:'')).join('')+`</section>`).join(''):`<div class="none"><p>${t.empty}</p><p>${t.emptyHint}</p><a class="btn" href="#wiki">${ic('book-open')}${t.wiki}</a></div>`);
 reveal(app.querySelectorAll('section .card,section .rel'));
 },
 async photos(tag,cat){
@@ -570,11 +550,11 @@ await prep(WIKI.flatMap(w=>[w.title,w.short]));
 if(tok!==tokn)return;
 const cs=CATS.filter(c=>WIKI.some(w=>w.cat===c.id));
 app.innerHTML=`<h1>${t.guide}</h1><div class="chips">`+cs.map(c=>`<button class="chip" type="button" data-j="${c.id}">${nameOf(c.id)}</button>`).join('')+`</div>`+cs.map(c=>
-`<section id="cat-${c.id}" data-c="${c.id}"><div class="sh"><h2>${nameOf(c.id)}</h2><a class="more" href="#search-${c.id}">${t.more}</a></div><div class="row">`+
-WIKI.filter(w=>w.cat===c.id).map(w=>card(c.i,TX(w.title),'',TX(w.short),false,'#wiki/'+w.id,w.img?.src,'media')).join('')+`</div></section>`).join('');
+`<section id="cat-${c.id}" data-c="${c.id}"><div class="sh"><h2>${nameOf(c.id)}</h2><a class="more" href="#search-${c.id}">${t.more}${ic('caret-right')}</a></div><div class="row">`+
+WIKI.filter(w=>w.cat===c.id).map(w=>card(c.i,TX(w.title),'',TX(w.short),'#wiki/'+w.id,w.img?.src,'media')).join('')+`</div></section>`).join('');
 app.querySelector('.chips').addEventListener('click',e=>{
 const b=e.target.closest('button');
-if(b)$('cat-'+b.dataset.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+if(b)$('cat-'+b.dataset.j).scrollIntoView({behavior:calm()?'auto':'smooth'});
 });
 }
 };
@@ -590,7 +570,7 @@ await prep([m.title,m.outcome,...bodyText(m.body),...rel.flatMap(w=>[w.title,w.s
 if(tok!==tokn)return;
 document.title=TX(m.title)+' · Our Streets Trenton';
 const mh=mapHref(PUB.filter(p=>(p.rel||[]).some(id=>rel.some(w=>w.id===id))));
-app.innerHTML=`<article class="wiki-article mtg"><p class="kick">${ic('bank')}<span>${fmt(m.meeting_date)}</span></p><h1>${esc(TX(m.title))}</h1>`+(m.outcome?`<p class="pill" data-out="${outK(m.outcome)}">${esc(TX(m.outcome))}</p>`:'')+`<div class="actions">${mh?`<a class="btn" href="${mh}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(m.body)+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(w=>card(iconOf(w.cat),TX(w.title),nameOf(w.cat),TX(w.short),false,'#wiki/'+w.id,w.img?.src,'res h3')).join(''):'')+`</article>`;
+app.innerHTML=`<article class="wiki-article mtg"><p class="kick">${ic('bank')}<span>${fmt(m.meeting_date)}</span></p><h1>${esc(TX(m.title))}</h1>`+(m.outcome?`<p class="pill" data-out="${outK(m.outcome)}">${esc(TX(m.outcome))}</p>`:'')+`<div class="actions">${mh?`<a class="btn" href="${mh}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(m.body)+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(w=>card(iconOf(w.cat),TX(w.title),nameOf(w.cat),TX(w.short),'#wiki/'+w.id,w.img?.src,'res h3')).join(''):'')+`</article>`;
 bindInl(app.querySelector('article'));
 $('shr').addEventListener('click',async()=>{
 const u=location.href;
@@ -610,8 +590,9 @@ if(tok!==tokn)return;
 const mt=dd.err?[]:dd.meetings.filter(m=>dd.links.some(l=>l.meeting_id===m.id&&l.article_id===w.id));
 await prep([w.title,w.short,w.img?.alt,...bodyText(w.body),...rel.flatMap(x=>[x.title,x.short]),...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...mt.map(m=>m.title)]);
 if(tok!==tokn)return;
-app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),false,'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
-if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'',false,'#council/'+m.id,null,'sm')).join(''));
+document.title=TX(w.title)+' · Our Streets Trenton';
+app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
+if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'','#council/'+m.id,null,'sm')).join(''));
 if(ph.length)bindGal($('ag'),ph);
 bindInl(app.querySelector('article'));
 $('shr').addEventListener('click',async()=>{
@@ -896,6 +877,7 @@ const draw=async()=>{
 D=await getData(true);
 if(tok!==tokn)return;
 const{data:subs}=await sb.from('submissions').select('*').order('created_at',{ascending:false});
+if(tok!==tokn)return;
 S=subs||[];
 $('wl').innerHTML=WIKI.filter(w=>!gone.has(w.id)).map(w=>`<div class="arow"><div><b>${esc(w.title)}</b><small>${esc(w.id)}</small></div><button class="btn icon" data-we="${w.id}" aria-label="${a.edit}">${ic('pencil-simple')}</button><button class="btn icon" data-wd="${w.id}" aria-label="${a.del}">${ic('trash')}</button></div>`).join('');
 drawS();
@@ -953,7 +935,7 @@ const b=e.target.closest('button');
 if(!b)return;
 if(b.dataset.we){
 const w=WIKI.find(x=>x.id===b.dataset.we);
-$('wkey').value=w.id;$('wc').value=w.cat;$('wt').value=w.title;$('ws').value=w.short;$('wbd').value=w.body.join('\n\n');$('wimg').value=w.img?.src||'';$('wcr').value=w.img?.credit||'';$('wal').value=w.img?.alt||'';wu();
+$('wkey').value=w.id;$('wc').value=w.cat;$('wt').value=w.title;$('ws').value=w.short;$('wbd').value=paras(w.body).join('\n\n');$('wimg').value=w.img?.src||'';$('wcr').value=w.img?.credit||'';$('wal').value=w.img?.alt||'';wu();
 $('wx').hidden=false;$('wok').textContent='';$('wfh').textContent=a.editW;
 window.scrollTo(0,0);
 }else if(b.dataset.wd){
@@ -1029,8 +1011,9 @@ d.showModal();
 async function search(cat){
 const t=T(),tok=tokn;
 const dd=await getData();
+if(tok!==tokn)return;
 const MT=dd.err?[]:dd.meetings;
-await prep([...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...PHOTOS.map(p=>p[1]),...WIKI.flatMap(w=>[w.title,w.short]),...MT.flatMap(m=>[m.title,plain(m.body)])]);
+await prep([...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...WIKI.flatMap(w=>[w.title,w.short]),...MT.flatMap(m=>[m.title,plain(m.body)])]);
 if(tok!==tokn)return;
 app.innerHTML=`<h1>${cat==='all'?t.search:nameOf(cat)}</h1><input id="q" type="search" aria-label="${t.ph}" placeholder="${t.ph}" autocomplete="off"><div class="chips">`+
 ['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip ${id===cat?'on':''}" href="#search-${id}">${nameOf(id)}</a>`).join('')+`</div><div id="tg" class="chips"></div><div id="res"></div>`;
@@ -1038,7 +1021,6 @@ const q=$('q');
 const res=$('res');
 const items=[
 ...PUB.map(p=>({cat:p.cat,t:TX(p.t),k:t.photo,b:p.b?TX(p.b):'',h:null,s:p.s,user:true,tags:p.tags,rel:relOf(p.rel)})),
-...PHOTOS.map(p=>({cat:p[0],t:TX(p[1]),k:t.photo,b:'',h:null})),
 ...WIKI.map(w=>({cat:w.cat,t:TX(w.title),k:t.article,b:TX(w.short),h:'#wiki/'+w.id,s:w.img?.src})),
 ...MT.map(m=>({cats:dd.links.filter(l=>l.meeting_id===m.id).map(l=>(WIKI.find(w=>w.id===l.article_id)||{}).cat),t:TX(m.title),k:t.meeting+' · '+fmt(m.meeting_date),b:TX(plain(m.body)),h:'#council/'+m.id,ic:'bank'}))
 ].sort(byT);
@@ -1050,7 +1032,7 @@ const draw=()=>{
 const s=q.value.trim().toLowerCase();
 drawTags(s);
 const out=items.filter(i=>(cat==='all'||i.cat===cat||(i.cats||[]).includes(cat))&&(!s||(i.t+' '+i.b+' '+(i.tags||[]).map(x=>x+' '+TX(x)).join(' ')).toLowerCase().includes(s)));
-res.innerHTML=out.length?out.map(i=>card(i.ic||iconOf(i.cat),i.t,i.k,i.b,false,i.h,i.s,'res',i.user?` role="button" tabindex="0" data-k="${items.indexOf(i)}"`:'')).join(''):`<div class="none"><p>${t.none}</p><p>${t.noneHint}</p></div>`;
+res.innerHTML=out.length?out.map(i=>card(i.ic||iconOf(i.cat),i.t,i.k,i.b,i.h,i.s,'res',i.user?` role="button" tabindex="0" data-k="${items.indexOf(i)}"`:'')).join(''):`<div class="none"><p>${t.none}</p><p>${t.noneHint}</p></div>`;
 };
 q.addEventListener('input',draw);
 const open=e=>{const c=e.target.closest('[data-k]');if(c)showPhoto(items[+c.dataset.k])};
@@ -1091,7 +1073,7 @@ langBtn.setAttribute('aria-expanded',open);
 
 function renderLang(){
 const cl=LANGS.find(l=>l[0]===lang);
-flag.textContent=cl[1];
+flag.textContent=cl[1];$('lcode').textContent=cl[0].toUpperCase();
 langBtn.setAttribute('aria-label',cl[2]);
 langMenu.innerHTML=LANGS.map(l=>`<li><button data-l="${l[0]}"${l[0]===lang?' aria-current="true"':''}><span class="f">${l[1]}</span>${l[2]}${l[0]===lang?`<span class="ck">${ic('check')}</span>`:''}</button></li>`).join('');
 }
