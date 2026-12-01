@@ -284,7 +284,6 @@ html[data-contrast=high] #tabs{background:var(--bg)}
 input[type=file]{padding:0 8px 0 0;color:var(--mut);font-size:1rem}
 input[type=file]::file-selector-button{min-height:40px;margin:8px 12px 8px 8px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--tile);color:var(--accent);font:600 1rem var(--sans);cursor:pointer}
 
-/* Motion: scroll reveals, hover lift. All off under reduced motion. */
 @keyframes dash{from{transform:scaleX(0)}}
 #app>h1::after,.page h1::after,.th h1::after{transform-origin:left;animation:dash .5s .2s cubic-bezier(.2,.8,.2,1) both}
 .card.rv,.shot.rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease var(--d,0ms),transform .45s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
@@ -295,13 +294,11 @@ h3.rel.rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease var(
 html[data-motion=reduce] .card.rv,html[data-motion=reduce] .shot.rv,html[data-motion=reduce] h3.rel.rv{opacity:1;transform:none}
 html[data-motion=reduce] a.card:hover,html[data-motion=reduce] .shot:hover{transform:none}
 
-/* Tappable category tag on articles */
 .wiki-article a.cat{text-decoration:none;transition:filter .15s,transform .1s}
 .wiki-article a.cat .ph-caret-right{font-size:1rem;transition:transform .15s}
 .wiki-article a.cat:active{transform:scale(.97)}
 .wiki-article a.cat:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (hover:hover){.wiki-article a.cat:hover{filter:brightness(.96)}.wiki-article a.cat:hover .ph-caret-right{transform:translateX(3px)}}
-/* Language and accessibility menus */
 @keyframes menupop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 @keyframes slidein{from{opacity:0;transform:translateX(-6px)}}
 @keyframes tick{from{opacity:0;transform:scale(.6)}}
@@ -405,7 +402,6 @@ figure.inl figcaption{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--mu
 .imgpick button{aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--tile);cursor:pointer}
 .imgpick button img{width:100%;height:100%;object-fit:cover;display:block}
 .imgpick button[aria-pressed=true]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
-/* outcome pills: green yes, warm no, neutral pending; icon so meaning is not color alone */
 .card.lead small{display:inline-flex;align-items:center;gap:8px}
 :is(.card[data-out] small,.mtg .pill[data-out])::before{font:1rem/1 "Phosphor"}
 :is(.card[data-out=yes] small,.mtg .pill[data-out=yes])::before{content:"\e184"}
@@ -414,7 +410,6 @@ figure.inl figcaption{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--mu
 :is(.card[data-out=wait] small,.mtg .pill[data-out=wait]){background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
 :is(.card[data-out=wait] small,.mtg .pill[data-out=wait])::before{content:"\e19a"}
 .pmap .leaflet-control-zoom.leaflet-bar a{width:48px;height:48px;line-height:48px;font-size:24px}
-/* Grid / Map view switch on Photos and Map */
 .vsw{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;width:max-content;max-width:100%;margin:0 0 var(--s3);padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .vsw a{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:999px;color:var(--fg);font-weight:600;text-decoration:none;text-align:center;transition:background-color .15s,color .15s}
 .vsw a i{font-size:1.25rem;color:var(--accent)}

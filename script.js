@@ -277,7 +277,6 @@ const cc=CATS.find(x=>x.i===i);
 const dc=cc?` data-c="${cc.id}"`:'';
 return href?`<a class="${c}"${dc}${attr||''} href="${href}">${inner}</a>`:`<article class="${c}"${dc}${attr||''}>${inner}</article>`;
 };
-// outcome is free text from admins; keyword match on the English original
 const outK=o=>/\bnot\b|defund|den(y|ied)|reject|fail|vote[sd]? down/i.test(o)?'no':/\b(approv|funded|pass|adopt)/i.test(o)?'yes':'wait';
 console.assert(outK('Not approved')==='no'&&outK('Defunded')==='no'&&outK('Approved 5-2')==='yes'&&outK('Tabled pending funding')==='wait'&&outK('Bypassed')==='wait','outK');
 const TL={en:'en',es:'es',hi:'hi',tl:'tl',ko:'ko',zh:'zh-CN'};
@@ -305,7 +304,6 @@ if(t)TC[k]=t;
 }
 async function prep(list){
 const l=lang;
-// site content is written in English; in English mode only user submissions can be in another language
 const all=l==='en'?list.filter(s=>USR.has(s)):[...list,...WIKI.map(w=>w.title)];
 const todo=[...new Set(all.filter(s=>s&&!TC[l+'|'+s]))];
 if(!todo.length)return;
@@ -449,7 +447,6 @@ const load=(src,css)=>libs[src]||(libs[src]=new Promise((ok,no)=>{if(css){const 
 const useMap=()=>load('lib/leaflet.js?v=1','lib/leaflet.css?v=1');
 const validLL=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180;
 const hasLoc=p=>p&&validLL(p.lat,p.lng);
-// '#map/lat,lng' for one spot, '#map/s,w,n,e' bounds for several; '' when none have a location
 const mapHref=ps=>{const l=ps.filter(hasLoc);if(!l.length)return '';const f=x=>x.toFixed(4),la=l.map(p=>+p.lat),ln=l.map(p=>+p.lng),b=[Math.min(...la),Math.min(...ln),Math.max(...la),Math.max(...ln)];return '#map/'+(b[0]===b[2]&&b[1]===b[3]?b.slice(0,2):b).map(f).join(',')};
 const viewSw=on=>PUB.some(hasLoc)?`<div class="vsw">`+[['photos','squares-four',T().gridView],['map','map-trifold',T().mapView]].map(([h,i,l])=>`<a href="#${h}"${h===on?' aria-current="page"':''}>${ic(i)}${l}</a>`).join('')+`</div>`:'';
 const CITY=window.CITY||null;
@@ -493,9 +490,7 @@ d.querySelector('.lbx').addEventListener('click',()=>d.close());
 d.showModal();
 }
 
-// Decorative skyline banner (parallax) and light scroll reveals for the main page.
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.motion==='reduce';
-// Fade-and-rise items in as they scroll into view. Items already on screen are left alone.
 function reveal(list){
 if(calm()||!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,j)=>{
@@ -698,7 +693,6 @@ let busy=false;
 let loc=null,lver=0,pend=null;
 const st=$('ploc');
 const locTxt=()=>loc?(loc.src==='photo'?t.locPhoto:t.locSet)+' '+loc.lat.toFixed(4)+', '+loc.lng.toFixed(4):t.locNone;
-// every change bumps lver, so a slower photo read or GPS answer can't overwrite a newer choice
 const setLoc=(lat,lng,src)=>{lver++;loc=lat==null?null:{lat:+lat,lng:+lng,src};st.textContent=locTxt();$('plx').hidden=!loc;$('plpick').lastChild.textContent=loc?t.locAdj:t.locPick};
 const live=v=>v===lver&&st.isConnected;
 $('plx').addEventListener('click',()=>setLoc(null));
@@ -1118,7 +1112,7 @@ page='';
 if(h.startsWith('search-')){
 let c=h.slice(7);
 if(c!=='all'&&!CATS.some(x=>x.id===c))c='all';
-page='search';// mixes photos, articles and meetings, so no bottom tab owns it
+page='search';
 back.hidden=false;brand.hidden=true;
 back.href='#'+cur;
 back.innerHTML=ic('arrow-left')+T().back;
@@ -1184,7 +1178,6 @@ first=false;
 
 $('skip').textContent=T().skip;
 $('skip').addEventListener('click',()=>app.focus());
-// focus the search field only when opened from the header button, not from category chips
 let wantQ=false;
 $('searchBtn').addEventListener('click',()=>{if(location.hash==='#search-all'&&$('q'))$('q').focus();else wantQ=true});
 menuBtn.addEventListener('click',()=>setDrawer(!drawer.classList.contains('open')));
