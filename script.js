@@ -341,11 +341,7 @@ async function loadWiki(){
 if(!sb)return;
 const{data,error}=await sb.from('wiki_articles').select('*').order('title');
 if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,related:r.related||[],photos:r.photos||[],body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
-let ph;
-for(const cols of ['title,caption,cat,photo_path,tags,related,lat,lng','title,caption,cat,photo_path,tags,related','title,caption,cat,photo_path,tags','title,caption,cat,photo_path']){
-ph=await sb.from('submissions').select(cols).eq('status','approved').order('created_at',{ascending:false});
-if(!ph.error)break;
-}
+const ph=await sb.from('submissions').select('title,caption,cat,photo_path,tags,related,lat,lng').eq('status','approved').order('created_at',{ascending:false});
 const rows=ph.data||[];
 const su=rows.length?await sb.storage.from('submissions').createSignedUrls(rows.map(r=>r.photo_path),3600):{data:[]};
 const urls=new Map((su.data||[]).map(u=>[u.path,u.signedUrl]));
@@ -880,7 +876,7 @@ const t=T(),a=t.ad;
 if(!sb||!ready){app.innerHTML=`<div class="page"><h1>${a.admin}</h1><div class="none">${!sb?t.notReady:t.loading}</div></div>`;return}
 if(!isAdmin){app.innerHTML=`<div class="page"><h1>${a.admin}</h1><div class="none">${a.adminOnly}</div></div>`;return}
 const tok=tokn;
-const topics=CATS.map((c,i)=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('');
+const topics=CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('');
 app.innerHTML=`<div class="page"><h1>${a.admin}</h1>
 <div class="ok" id="aerr" role="alert"></div>
 <nav class="chips" id="atabs" role="tablist"><button class="chip on" data-p="m" id="tab-m" aria-controls="pane-m" type="button" role="tab" aria-selected="true">${ic('bank')}${a.mtgs}<span class="cnt" id="cm"></span></button><button class="chip" data-p="w" id="tab-w" aria-controls="pane-w" type="button" role="tab" aria-selected="false">${ic('book-open')}${a.wikiT}<span class="cnt" id="cw"></span></button><button class="chip" data-p="s" id="tab-s" aria-controls="pane-s" type="button" role="tab" aria-selected="false">${ic('camera')}${a.subs}<span class="cnt" id="cs"></span></button><button class="chip" data-p="a" id="tab-a" aria-controls="pane-a" type="button" role="tab" aria-selected="false">${ic('article')}${a.artsT}<span class="cnt" id="ca"></span></button></nav>
@@ -1160,9 +1156,7 @@ src=sb.storage.from('media').getPublicUrl(mp).data.publicUrl;
 }
 const xs=(s.extra||[]).filter(u=>/^(photo:|https:\/\/)/.test(u));
 const row={id:wid,cat:s.cat,title:s.title,short:s.short,body:paras(s.body),...(xs.length?{photos:xs}:{}),img_src:src,img_credit:s.img_kind==='url'?((WIKI.find(w=>w.img&&w.img.src===src)||{}).img||{}).credit||null:null,img_alt:s.title,related:s.related||[]};
-let r=await sb.from('wiki_articles').insert(row);
-if(r.error&&/photos/i.test(r.error.message||'')&&row.photos){row.body=[...row.body,...row.photos.map(u=>`![${s.title.replace(/[\[\]]/g,'')}](${u})`)];delete row.photos;r=await sb.from('wiki_articles').insert(row)}
-if(r.error&&/related/i.test(r.error.message||'')){delete row.related;r=await sb.from('wiki_articles').insert(row)}
+const r=await sb.from('wiki_articles').insert(row);
 if(r.error){if(mp)await sb.storage.from('media').remove([mp]);b.disabled=false;fail(r);return}
 if(fail(await sb.from('article_submissions').update({status:'approved'}).eq('id',s.id))){b.disabled=false;return}
 wikiReady=loadWiki();await wikiReady;
