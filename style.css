@@ -377,8 +377,8 @@ figure.inl figcaption{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--mu
 #imd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);overflow:auto}
 #imd::backdrop{background:rgba(0,0,0,.55)}
 .imgpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:36dvh;overflow:auto;margin:8px 0 16px}
-.imgpick button{aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--tile);cursor:pointer}
-.imgpick button img{width:100%;height:100%;object-fit:cover;display:block}
+.imgpick button{position:relative;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--tile);cursor:pointer}
+.imgpick button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .imgpick button[aria-pressed=true]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 .card.lead small{display:inline-flex;align-items:center;gap:8px}
 :is(.card[data-out] small,.mtg .pill[data-out])::before{font:1rem/1 "Phosphor"}
@@ -433,7 +433,7 @@ html:lang(zh){--serif:"Songti SC","Noto Serif SC","PingFang SC",serif}
 .pbg{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;padding:8px 16px 16px}
 @media(min-width:600px){.pbg{grid-template-columns:repeat(4,1fr)}}
 .pbt{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--tile);cursor:pointer}
-.pbt img{width:100%;height:100%;object-fit:cover;display:block}
+.pbt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pbt::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .15s;pointer-events:none}
 .pbt[aria-pressed=true]::after{opacity:1}
 .pbt .ck{position:absolute;top:6px;right:6px;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:1rem;transform:scale(0);transition:transform .15s}
