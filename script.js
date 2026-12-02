@@ -196,12 +196,6 @@ Object.assign(A.hi,{skip:'सामग्री पर जाएँ',offline:'�
 Object.assign(A.tl,{skip:'Lumaktaw sa nilalaman',offline:'Mukhang offline ka. Subukan muli kapag nakakonekta.',limit:'Masyadong maraming nakabinbing ambag. Subukan muli mamaya.'});
 Object.assign(A.ko,{skip:'본문으로 건너뛰기',offline:'오프라인 상태인 것 같습니다. 연결된 후 다시 시도하세요.',limit:'검토 대기 중인 제출이 너무 많습니다. 나중에 다시 시도하세요.'});
 Object.assign(A.zh,{skip:'跳到内容',offline:'你似乎已离线。联网后请重试。',limit:'待审核的投稿过多，请稍后再试。'});
-Object.assign(A.en,{community:'Community photos',fromWiki:'From the wiki'});
-Object.assign(A.es,{community:'Fotos de la comunidad',fromWiki:'De la wiki'});
-Object.assign(A.hi,{community:'समुदाय की तस्वीरें',fromWiki:'विकी से'});
-Object.assign(A.tl,{community:'Mga larawan ng komunidad',fromWiki:'Mula sa wiki'});
-Object.assign(A.ko,{community:'커뮤니티 사진',fromWiki:'위키에서'});
-Object.assign(A.zh,{community:'社区图片',fromWiki:'来自百科'});
 Object.assign(A.en,{photoHint:'Large photos are resized automatically. Photos are reviewed before they appear.',titleEx:'Example: Main Street bike lane',capEx:'Where was it taken? What stands out?',emptyHint:'Meeting summaries show up here once they are posted. In the meantime, learn the terms in the Wiki.',noneHint:'Try a different word or switch to All.',firstPhoto:'No photos yet. Be the first to share one.'});
 Object.assign(A.es,{photoHint:'Las fotos grandes se reducen automáticamente. Las fotos se revisan antes de publicarse.',titleEx:'Ejemplo: Ciclovía de Main Street',capEx:'¿Dónde se tomó? ¿Qué destaca?',emptyHint:'Los resúmenes de las reuniones aparecerán aquí cuando se publiquen. Mientras tanto, aprende los términos en la Wiki.',noneHint:'Prueba con otra palabra o elige Todo.',firstPhoto:'Aún no hay fotos. Sé el primero en compartir una.'});
 Object.assign(A.hi,{photoHint:'बड़ी तस्वीरें अपने-आप छोटी कर दी जाती हैं। प्रकाशित होने से पहले तस्वीरों की समीक्षा की जाती है।',titleEx:'उदाहरण: मेन स्ट्रीट की बाइक लेन',capEx:'कहाँ ली गई? क्या खास है?',emptyHint:'बैठकों के सारांश पोस्ट होने पर यहाँ दिखेंगे। तब तक विकी में शब्द सीखें।',noneHint:'दूसरा शब्द आज़माएँ या "सभी" चुनें।',firstPhoto:'अभी कोई तस्वीर नहीं। पहली तस्वीर आप साझा करें।'});
@@ -220,17 +214,17 @@ Object.assign(A.hi,{addPhoto:'फ़ोटो जोड़ें',jumpTo:'{x} �
 Object.assign(A.tl,{addPhoto:'Magdagdag ng larawan',jumpTo:'Pumunta sa {x}'});
 Object.assign(A.ko,{addPhoto:'사진 추가',jumpTo:'{x}(으)로 이동'});
 Object.assign(A.zh,{addPhoto:'添加照片',jumpTo:'跳到{x}'});
-Object.assign(A.en,{'contribute-articles':"Contribute articles",artBody:"Write a short article about a street, bridge, stop, park, or planning idea. An admin reviews it before it appears in the wiki.",shortF:"Short description",shortEx:"One or two sentences that sum up the article",artBodyF:"Article text",heroF:"Hero image",heroHint:"Upload one image or pick an existing photo. Large images are resized automatically.",heroBank:"Or pick an existing photo:",heroNeed:"Add a hero image: upload one or pick an existing photo.",artThanks:"Thank you. We received your article. It will appear once it has been reviewed.",artRelHint:"Pick up to 3 articles readers might want to read next."});
+Object.assign(A.en,{'contribute-articles':"Contribute articles",artBody:"Write a short article about a street, bridge, stop, park, or planning idea. An admin reviews it before it appears in the wiki.",shortF:"Short description",shortEx:"One or two sentences that sum up the article",artBodyF:"Article text",heroF:"Hero image",heroHint:"Upload one image or pick an existing photo. Large images are resized automatically.",heroNeed:"Add a hero image: upload one or pick an existing photo.",artThanks:"Thank you. We received your article. It will appear once it has been reviewed.",artRelHint:"Pick up to 3 articles readers might want to read next."});
 Object.assign(A.en.ad,{artsT:"Articles",descA:"Articles submitted by neighbors. Approving one publishes it to the wiki.",viewArt:"View article"});
-Object.assign(A.es,{'contribute-articles':"Aportar artículos",artBody:"Escribe un artículo corto sobre una calle, un puente, una parada, un parque o una idea de planificación. Un administrador lo revisa antes de que aparezca en la wiki.",shortF:"Descripción corta",shortEx:"Una o dos frases que resuman el artículo",artBodyF:"Texto del artículo",heroF:"Imagen principal",heroHint:"Sube una imagen o elige una foto existente. Las imágenes grandes se reducen automáticamente.",heroBank:"O elige una foto existente:",heroNeed:"Añade una imagen principal: sube una o elige una foto existente.",artThanks:"Gracias. Recibimos tu artículo. Aparecerá cuando sea revisado.",artRelHint:"Elige hasta 3 artículos que los lectores podrían querer leer después."});
+Object.assign(A.es,{'contribute-articles':"Aportar artículos",artBody:"Escribe un artículo corto sobre una calle, un puente, una parada, un parque o una idea de planificación. Un administrador lo revisa antes de que aparezca en la wiki.",shortF:"Descripción corta",shortEx:"Una o dos frases que resuman el artículo",artBodyF:"Texto del artículo",heroF:"Imagen principal",heroHint:"Sube una imagen o elige una foto existente. Las imágenes grandes se reducen automáticamente.",heroNeed:"Añade una imagen principal: sube una o elige una foto existente.",artThanks:"Gracias. Recibimos tu artículo. Aparecerá cuando sea revisado.",artRelHint:"Elige hasta 3 artículos que los lectores podrían querer leer después."});
 Object.assign(A.es.ad,{artsT:"Artículos",descA:"Artículos enviados por vecinos. Al aprobar uno, se publica en la wiki.",viewArt:"Ver artículo"});
-Object.assign(A.hi,{'contribute-articles':"लेख जोड़ें",artBody:"किसी सड़क, पुल, स्टॉप, पार्क या योजना के विचार पर एक छोटा लेख लिखें। विकी में दिखने से पहले एडमिन उसकी समीक्षा करते हैं।",shortF:"संक्षिप्त विवरण",shortEx:"लेख का सार बताने वाले एक या दो वाक्य",artBodyF:"लेख का पाठ",heroF:"मुख्य इमेज",heroHint:"एक इमेज अपलोड करें या मौजूदा फ़ोटो चुनें। बड़ी इमेज अपने आप छोटी हो जाती हैं।",heroBank:"या कोई मौजूदा फ़ोटो चुनें:",heroNeed:"मुख्य इमेज जोड़ें: अपलोड करें या मौजूदा फ़ोटो चुनें।",artThanks:"धन्यवाद। हमें आपका लेख मिल गया। समीक्षा के बाद वह दिखाई देगा।",artRelHint:"अधिकतम 3 ऐसे लेख चुनें जो पाठक आगे पढ़ना चाहें।"});
+Object.assign(A.hi,{'contribute-articles':"लेख जोड़ें",artBody:"किसी सड़क, पुल, स्टॉप, पार्क या योजना के विचार पर एक छोटा लेख लिखें। विकी में दिखने से पहले एडमिन उसकी समीक्षा करते हैं।",shortF:"संक्षिप्त विवरण",shortEx:"लेख का सार बताने वाले एक या दो वाक्य",artBodyF:"लेख का पाठ",heroF:"मुख्य इमेज",heroHint:"एक इमेज अपलोड करें या मौजूदा फ़ोटो चुनें। बड़ी इमेज अपने आप छोटी हो जाती हैं।",heroNeed:"मुख्य इमेज जोड़ें: अपलोड करें या मौजूदा फ़ोटो चुनें।",artThanks:"धन्यवाद। हमें आपका लेख मिल गया। समीक्षा के बाद वह दिखाई देगा।",artRelHint:"अधिकतम 3 ऐसे लेख चुनें जो पाठक आगे पढ़ना चाहें।"});
 Object.assign(A.hi.ad,{artsT:"लेख",descA:"पड़ोसियों के भेजे लेख। मंज़ूर करने पर वह विकी में प्रकाशित हो जाता है।",viewArt:"लेख देखें"});
-Object.assign(A.tl,{'contribute-articles':"Mag-ambag ng artikulo",artBody:"Sumulat ng maikling artikulo tungkol sa kalye, tulay, hintuan, parke, o ideya sa pagpaplano. Rerepasuhin ito ng admin bago lumabas sa wiki.",shortF:"Maikling paglalarawan",shortEx:"Isa o dalawang pangungusap na naglalagom ng artikulo",artBodyF:"Teksto ng artikulo",heroF:"Pangunahing larawan",heroHint:"Mag-upload ng isang larawan o pumili ng umiiral na larawan. Awtomatikong nirereduce ang malalaking larawan.",heroBank:"O pumili ng umiiral na larawan:",heroNeed:"Magdagdag ng pangunahing larawan: mag-upload o pumili ng umiiral na larawan.",artThanks:"Salamat. Natanggap namin ang iyong artikulo. Lalabas ito kapag nasuri na.",artRelHint:"Pumili ng hanggang 3 artikulong maaaring basahin ng mga mambabasa pagkatapos."});
+Object.assign(A.tl,{'contribute-articles':"Mag-ambag ng artikulo",artBody:"Sumulat ng maikling artikulo tungkol sa kalye, tulay, hintuan, parke, o ideya sa pagpaplano. Rerepasuhin ito ng admin bago lumabas sa wiki.",shortF:"Maikling paglalarawan",shortEx:"Isa o dalawang pangungusap na naglalagom ng artikulo",artBodyF:"Teksto ng artikulo",heroF:"Pangunahing larawan",heroHint:"Mag-upload ng isang larawan o pumili ng umiiral na larawan. Awtomatikong nirereduce ang malalaking larawan.",heroNeed:"Magdagdag ng pangunahing larawan: mag-upload o pumili ng umiiral na larawan.",artThanks:"Salamat. Natanggap namin ang iyong artikulo. Lalabas ito kapag nasuri na.",artRelHint:"Pumili ng hanggang 3 artikulong maaaring basahin ng mga mambabasa pagkatapos."});
 Object.assign(A.tl.ad,{artsT:"Mga artikulo",descA:"Mga artikulong isinumite ng mga kapitbahay. Kapag inaprubahan, ilalathala ito sa wiki.",viewArt:"Tingnan ang artikulo"});
-Object.assign(A.ko,{'contribute-articles':"글 기고하기",artBody:"거리, 다리, 정류장, 공원 또는 도시계획 아이디어에 대한 짧은 글을 써 주세요. 위키에 올라가기 전에 관리자가 검토합니다.",shortF:"짧은 설명",shortEx:"글을 요약하는 한두 문장",artBodyF:"글 본문",heroF:"대표 이미지",heroHint:"이미지를 업로드하거나 기존 사진을 고르세요. 큰 이미지는 자동으로 줄어듭니다.",heroBank:"또는 기존 사진 고르기:",heroNeed:"대표 이미지를 추가하세요. 업로드하거나 기존 사진을 고르세요.",artThanks:"감사합니다. 글을 받았습니다. 검토 후 게시됩니다.",artRelHint:"독자가 이어서 읽으면 좋을 글을 최대 3개 고르세요."});
+Object.assign(A.ko,{'contribute-articles':"글 기고하기",artBody:"거리, 다리, 정류장, 공원 또는 도시계획 아이디어에 대한 짧은 글을 써 주세요. 위키에 올라가기 전에 관리자가 검토합니다.",shortF:"짧은 설명",shortEx:"글을 요약하는 한두 문장",artBodyF:"글 본문",heroF:"대표 이미지",heroHint:"이미지를 업로드하거나 기존 사진을 고르세요. 큰 이미지는 자동으로 줄어듭니다.",heroNeed:"대표 이미지를 추가하세요. 업로드하거나 기존 사진을 고르세요.",artThanks:"감사합니다. 글을 받았습니다. 검토 후 게시됩니다.",artRelHint:"독자가 이어서 읽으면 좋을 글을 최대 3개 고르세요."});
 Object.assign(A.ko.ad,{artsT:"글",descA:"이웃이 보낸 글입니다. 승인하면 위키에 게시됩니다.",viewArt:"글 보기"});
-Object.assign(A.zh,{'contribute-articles':"投稿文章",artBody:"写一篇关于街道、桥梁、站点、公园或规划想法的短文。管理员审核后才会出现在百科中。",shortF:"简短说明",shortEx:"用一两句话概括文章",artBodyF:"文章正文",heroF:"主图",heroHint:"上传一张图片或选择已有照片。大图会自动缩小。",heroBank:"或选择已有照片：",heroNeed:"请添加主图：上传一张或选择已有照片。",artThanks:"谢谢。我们已收到你的文章，审核后会显示。",artRelHint:"最多选择 3 篇读者接下来可能想读的文章。"});
+Object.assign(A.zh,{'contribute-articles':"投稿文章",artBody:"写一篇关于街道、桥梁、站点、公园或规划想法的短文。管理员审核后才会出现在百科中。",shortF:"简短说明",shortEx:"用一两句话概括文章",artBodyF:"文章正文",heroF:"主图",heroHint:"上传一张图片或选择已有照片。大图会自动缩小。",heroNeed:"请添加主图：上传一张或选择已有照片。",artThanks:"谢谢。我们已收到你的文章，审核后会显示。",artRelHint:"最多选择 3 篇读者接下来可能想读的文章。"});
 Object.assign(A.en,{heroBrowse:"Browse photo bank",bankT:"Photo bank",bankHint:"Tap a photo to select it.",bankUse:"Use selected photo"});
 Object.assign(A.es,{heroBrowse:"Explorar el banco de fotos",bankT:"Banco de fotos",bankHint:"Toca una foto para seleccionarla.",bankUse:"Usar la foto seleccionada"});
 Object.assign(A.hi,{heroBrowse:"फ़ोटो बैंक देखें",bankT:"फ़ोटो बैंक",bankHint:"चुनने के लिए किसी फ़ोटो पर टैप करें।",bankUse:"चुनी हुई फ़ोटो इस्तेमाल करें"});
@@ -485,6 +479,11 @@ $('mpok').onclick=()=>{const ll=pin.getLatLng().wrap();d.close();cb(ll.lat,ll.ln
 }).catch(()=>{$('mpm').textContent=t.err});
 }
 const upErr=(m,t)=>/row-level|security|policy|rate/i.test(m)?t.slow:/mime|type/i.test(m)?t.fmt:/size|exceed/i.test(m)?t.big:t.err;
+const share=async(title,t)=>{
+const u=location.href;
+if(navigator.share){try{await navigator.share({title,url:u})}catch(e){}return}
+try{await navigator.clipboard.writeText(u);$('shr').firstChild.className='ph ph-check';$('shr').lastChild.textContent=t.copied}catch(e){}
+};
 const tile=(i,n)=>`<button class="shot" type="button" data-i="${n}">${pic(i.s,500,'',' loading="lazy"')}<span class="cap">${esc(i.t)}</span></button>`;
 const bindGal=(el,list)=>el.addEventListener('click',e=>{const b=e.target.closest('.shot[data-i]');if(b)showPhoto(list[+b.dataset.i])});
 const tagCounts=cat=>{const m=new Map();PUB.filter(p=>!cat||cat==='all'||p.cat===cat).forEach(p=>p.tags.forEach(x=>m.set(x,(m.get(x)||0)+1)));return m};
@@ -606,11 +605,7 @@ document.title=TX(m.title)+' · Our Streets Trenton';
 const mh=mapHref(PUB.filter(p=>(p.rel||[]).some(id=>rel.some(w=>w.id===id))));
 app.innerHTML=`<article class="wiki-article mtg"><p class="kick">${ic('bank')}<span>${fmt(m.meeting_date)}</span></p><h1>${esc(TX(m.title))}</h1>`+(m.outcome?`<p class="pill" data-out="${outK(m.outcome)}">${esc(TX(m.outcome))}</p>`:'')+`<div class="actions">${mh?`<a class="btn" href="${mh}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(m.body)+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(w=>card(iconOf(w.cat),TX(w.title),nameOf(w.cat),TX(w.short),'#wiki/'+w.id,w.img?.src,'res h3')).join(''):'')+`</article>`;
 bindInl(app.querySelector('article'));
-$('shr').addEventListener('click',async()=>{
-const u=location.href;
-if(navigator.share){try{await navigator.share({title:TX(m.title),url:u})}catch(e){}return}
-try{await navigator.clipboard.writeText(u);$('shr').firstChild.className='ph ph-check';$('shr').lastChild.textContent=t.copied}catch(e){}
-});
+$('shr').addEventListener('click',()=>share(TX(m.title),t));
 }
 
 async function wikiArticle(id){
@@ -630,11 +625,7 @@ app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(
 if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'','#council/'+m.id,null,'sm')).join(''));
 if(ph.length)bindGal($('ag'),ph);
 bindInl(app.querySelector('article'));
-$('shr').addEventListener('click',async()=>{
-const u=location.href;
-if(navigator.share){try{await navigator.share({title:TX(w.title),url:u})}catch(e){}return}
-try{await navigator.clipboard.writeText(u);$('shr').firstChild.className='ph ph-check';$('shr').lastChild.textContent=t.copied}catch(e){}
-});
+$('shr').addEventListener('click',()=>share(TX(w.title),t));
 }
 
 const pages={
@@ -841,7 +832,7 @@ if(up.error){const m=up.error.message||'';ok.textContent=upErr(m,t);console.warn
 kind='upload';
 }
 const r=await sb.from('article_submissions').insert({cat:$('ac').value,title:$('atitle').value.trim().replace(/\s+/g,' '),short:$('ashort').value.trim(),body:$('abody').value.trim(),img_path:path,img_kind:kind,...(extra.length?{extra}:{}),...(rel.size?{related:[...rel]}:{})});
-if(r.error){if(kind==='upload')await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;console.warn(r.error.message);if(/extra|img_kind|relation|does not exist|schema cache/i.test(r.error.message||''))ok.textContent=t.err+' ['+r.error.message+']';return}
+if(r.error){if(kind==='upload')await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;console.warn(r.error.message);return}
 ok.textContent=t.artThanks;
 f.reset();rel=new Set();picks=[];rl();showPv('');drawPicks();
 ['atitle','ashort','abody'].forEach(i=>$(i).dispatchEvent(new Event('input')));
