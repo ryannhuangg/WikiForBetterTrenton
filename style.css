@@ -364,7 +364,6 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 #tsel{gap:8px}
 #mt{gap:8px;cursor:pointer}
 .chip small{margin-left:8px}
-.thb{display:flex;gap:8px;flex:none}
 .pmap{height:calc(100dvh - 300px);min-height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--tile);z-index:0}
 .pmap.sm{height:min(56dvh,460px);min-height:260px;margin:8px 0 12px}
 #mpd{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);overflow:auto}

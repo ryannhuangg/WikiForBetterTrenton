@@ -484,6 +484,7 @@ m.on('click',e=>{if(m.getZoom()<15&&!pin)m.setView(e.latlng,Math.min(15,m.getZoo
 $('mpok').onclick=()=>{const ll=pin.getLatLng().wrap();d.close();cb(ll.lat,ll.lng)};
 }).catch(()=>{$('mpm').textContent=t.err});
 }
+const upErr=(m,t)=>/row-level|security|policy|rate/i.test(m)?t.slow:/mime|type/i.test(m)?t.fmt:/size|exceed/i.test(m)?t.big:t.err;
 const tile=(i,n)=>`<button class="shot" type="button" data-i="${n}">${pic(i.s,500,'',' loading="lazy"')}<span class="cap">${esc(i.t)}</span></button>`;
 const bindGal=(el,list)=>el.addEventListener('click',e=>{const b=e.target.closest('.shot[data-i]');if(b)showPhoto(list[+b.dataset.i])});
 const tagCounts=cat=>{const m=new Map();PUB.filter(p=>!cat||cat==='all'||p.cat===cat).forEach(p=>p.tags.forEach(x=>m.set(x,(m.get(x)||0)+1)));return m};
@@ -746,7 +747,7 @@ addTag($('ptag').value);$('ptag').value='';
 const title=$('ptitle').value.trim(),caption=$('pcap').value.trim();
 const path=crypto.randomUUID()+'-'+file.name.replace(/[^\w.-]/g,'_');
 const up=await sb.storage.from('submissions').upload(path,file);
-if(up.error){const m=up.error.message||'';ok.textContent=/row-level|security|policy|rate/i.test(m)?t.slow:(/mime|type/i.test(m)?t.fmt:/size|exceed/i.test(m)?t.big:t.err);console.warn(m);return}
+if(up.error){const m=up.error.message||'';ok.textContent=upErr(m,t);console.warn(m);return}
 const r=await sb.from('submissions').insert({title,caption:caption||null,cat:$('pc').value,photo_path:path,...(loc?{lat:+loc.lat.toFixed(4),lng:+loc.lng.toFixed(4)}:{}),...(tags.length?{tags}:{}),...(rel.size?{related:[...rel]}:{})});
 if(r.error){await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;return}
 ok.textContent=t.thanks;
@@ -836,7 +837,7 @@ const file=await shrink(raw);
 if(bad(file)){ok.textContent=file.size>5242880?t.big:t.fmt;return}
 path=crypto.randomUUID()+'-'+file.name.replace(/[^\w.-]/g,'_');
 const up=await sb.storage.from('submissions').upload(path,file);
-if(up.error){const m=up.error.message||'';ok.textContent=/row-level|security|policy|rate/i.test(m)?t.slow:(/mime|type/i.test(m)?t.fmt:/size|exceed/i.test(m)?t.big:t.err);console.warn(m);path='';return}
+if(up.error){const m=up.error.message||'';ok.textContent=upErr(m,t);console.warn(m);path='';return}
 kind='upload';
 }
 const r=await sb.from('article_submissions').insert({cat:$('ac').value,title:$('atitle').value.trim().replace(/\s+/g,' '),short:$('ashort').value.trim(),body:$('abody').value.trim(),img_path:path,img_kind:kind,...(extra.length?{extra}:{}),...(rel.size?{related:[...rel]}:{})});
