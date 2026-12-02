@@ -265,6 +265,7 @@ if(!L[lang])lang='en';
 
 const T=()=>({...L[lang],...A[lang]});
 const ic=n=>`<i class="ph ph-${n}"></i>`;
+const blankOk=f=>{for(const i of f.querySelectorAll('input[required]:not([type=file]),textarea[required]'))if(!i.value.trim())i.value='';return f.reportValidity()};
 const iconOf=id=>id==='all'?'images':CATS.find(c=>c.id===id).i;
 const nameOf=id=>L[lang].cats[id==='all'?6:CATS.findIndex(c=>c.id===id)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -724,6 +725,7 @@ $('f').addEventListener('submit',async e=>{
 e.preventDefault();
 const f=e.target,ok=$('ok');
 if(busy)return;
+if(!blankOk(f))return;
 if(!sb){ok.textContent=t.notReady;return}
 if(!navigator.onLine){ok.textContent=t.offline;return}
 const raw=f.querySelector('input[type=file]').files[0];
@@ -813,6 +815,7 @@ $('f').addEventListener('submit',async e=>{
 e.preventDefault();
 const f=e.target,ok=$('ok');
 if(busy)return;
+if(!blankOk(f))return;
 if(!sb){ok.textContent=t.notReady;return}
 if(!navigator.onLine){ok.textContent=t.offline;return}
 if($('hp').value){f.reset();ok.textContent=t.artThanks;return}
