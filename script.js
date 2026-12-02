@@ -237,12 +237,12 @@ Object.assign(A.hi,{heroBrowse:"फ़ोटो बैंक देखें",ba
 Object.assign(A.tl,{heroBrowse:"Tingnan ang photo bank",bankT:"Photo bank",bankHint:"I-tap ang larawan para piliin ito.",bankUse:"Gamitin ang napiling larawan"});
 Object.assign(A.ko,{heroBrowse:"사진 보관함 열기",bankT:"사진 보관함",bankHint:"사진을 눌러 선택하세요.",bankUse:"선택한 사진 사용"});
 Object.assign(A.zh,{heroBrowse:"浏览照片库",bankT:"照片库",bankHint:"点击照片即可选中。",bankUse:"使用所选照片"});
-Object.assign(A.en,{heroBrowse:'Choose from photo bank',bankHint:'Tap photos to select them. The first one you pick is the hero image.',bankUse:'Use selected photos',bankUseN:'Use {n} selected',heroBadge:'Hero image',heroMake:'Make hero',heroRm:'Remove {x}',heroMulti:'The hero image is shown at the top. The other photos appear at the end of the article.'});
-Object.assign(A.es,{heroBrowse:'Elegir del banco de fotos',bankHint:'Toca las fotos para seleccionarlas. La primera que elijas será la imagen principal.',bankUse:'Usar las fotos seleccionadas',bankUseN:'Usar {n} seleccionadas',heroBadge:'Imagen principal',heroMake:'Hacer principal',heroRm:'Quitar {x}',heroMulti:'La imagen principal aparece arriba. Las demás fotos aparecen al final del artículo.'});
-Object.assign(A.hi,{heroBrowse:'फ़ोटो बैंक से चुनें',bankHint:'चुनने के लिए तस्वीरों पर टैप करें। पहली चुनी गई तस्वीर मुख्य इमेज होगी।',bankUse:'चुनी गई तस्वीरें इस्तेमाल करें',bankUseN:'{n} चुनी गई इस्तेमाल करें',heroBadge:'मुख्य इमेज',heroMake:'मुख्य बनाएँ',heroRm:'{x} हटाएँ',heroMulti:'मुख्य इमेज सबसे ऊपर दिखती है। बाकी तस्वीरें लेख के अंत में दिखती हैं।'});
-Object.assign(A.tl,{heroBrowse:'Pumili mula sa photo bank',bankHint:'I-tap ang mga larawan para piliin. Ang una mong pipiliin ang magiging pangunahing larawan.',bankUse:'Gamitin ang mga napili',bankUseN:'Gamitin ang {n} napili',heroBadge:'Pangunahing larawan',heroMake:'Gawing pangunahin',heroRm:'Alisin ang {x}',heroMulti:'Nasa itaas ang pangunahing larawan. Nasa dulo ng artikulo ang iba pang larawan.'});
-Object.assign(A.ko,{heroBrowse:'사진 보관함에서 고르기',bankHint:'사진을 눌러 선택하세요. 처음 고른 사진이 대표 이미지가 됩니다.',bankUse:'선택한 사진 사용',bankUseN:'{n}장 사용',heroBadge:'대표 이미지',heroMake:'대표로 지정',heroRm:'{x} 삭제',heroMulti:'대표 이미지는 맨 위에, 나머지 사진은 글 끝에 표시됩니다.'});
-Object.assign(A.zh,{heroBrowse:'从照片库选择',bankHint:'点击照片即可选择。第一张选中的照片为主图。',bankUse:'使用所选照片',bankUseN:'使用 {n} 张所选照片',heroBadge:'主图',heroMake:'设为主图',heroRm:'移除 {x}',heroMulti:'主图显示在顶部，其他照片显示在文章末尾。'});
+Object.assign(A.en,{heroBrowse:'Choose from photo bank',bankHint:'Tap photos to select them. The first one you pick is the hero image.',bankUse:'Use selected photos',bankUseN:'Use {n} selected',heroBadge:'Hero image',heroMake:'Make hero',heroRm:'Remove {x}',heroMulti:'The hero image is shown at the top. The other photos appear in the article’s photo gallery.'});
+Object.assign(A.es,{heroBrowse:'Elegir del banco de fotos',bankHint:'Toca las fotos para seleccionarlas. La primera que elijas será la imagen principal.',bankUse:'Usar las fotos seleccionadas',bankUseN:'Usar {n} seleccionadas',heroBadge:'Imagen principal',heroMake:'Hacer principal',heroRm:'Quitar {x}',heroMulti:'La imagen principal aparece arriba. Las demás fotos aparecen en la galería del artículo.'});
+Object.assign(A.hi,{heroBrowse:'फ़ोटो बैंक से चुनें',bankHint:'चुनने के लिए तस्वीरों पर टैप करें। पहली चुनी गई तस्वीर मुख्य इमेज होगी।',bankUse:'चुनी गई तस्वीरें इस्तेमाल करें',bankUseN:'{n} चुनी गई इस्तेमाल करें',heroBadge:'मुख्य इमेज',heroMake:'मुख्य बनाएँ',heroRm:'{x} हटाएँ',heroMulti:'मुख्य इमेज सबसे ऊपर दिखती है। बाकी तस्वीरें लेख की फ़ोटो गैलरी में दिखती हैं।'});
+Object.assign(A.tl,{heroBrowse:'Pumili mula sa photo bank',bankHint:'I-tap ang mga larawan para piliin. Ang una mong pipiliin ang magiging pangunahing larawan.',bankUse:'Gamitin ang mga napili',bankUseN:'Gamitin ang {n} napili',heroBadge:'Pangunahing larawan',heroMake:'Gawing pangunahin',heroRm:'Alisin ang {x}',heroMulti:'Nasa itaas ang pangunahing larawan. Nasa photo gallery ng artikulo ang iba pang larawan.'});
+Object.assign(A.ko,{heroBrowse:'사진 보관함에서 고르기',bankHint:'사진을 눌러 선택하세요. 처음 고른 사진이 대표 이미지가 됩니다.',bankUse:'선택한 사진 사용',bankUseN:'{n}장 사용',heroBadge:'대표 이미지',heroMake:'대표로 지정',heroRm:'{x} 삭제',heroMulti:'대표 이미지는 맨 위에, 나머지 사진은 글의 사진 모음에 표시됩니다.'});
+Object.assign(A.zh,{heroBrowse:'从照片库选择',bankHint:'点击照片即可选择。第一张选中的照片为主图。',bankUse:'使用所选照片',bankUseN:'使用 {n} 张所选照片',heroBadge:'主图',heroMake:'设为主图',heroRm:'移除 {x}',heroMulti:'主图显示在顶部，其他照片显示在文章的照片区。'});
 Object.assign(A.zh.ad,{artsT:"文章",descA:"邻居提交的文章。批准后会发布到百科。",viewArt:"查看文章"});
 const ICON={council:'bank',photos:'camera',wiki:'book-open'};
 const PICON={account:'user',contribute:'upload-simple','contribute-articles':'article',admin:'shield-check',access:'eye',about:'info',faq:'question'};
@@ -345,7 +345,7 @@ let PUB=[],USR=new Set();
 async function loadWiki(){
 if(!sb)return;
 const{data,error}=await sb.from('wiki_articles').select('*').order('title');
-if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,related:r.related||[],body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
+if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,related:r.related||[],photos:r.photos||[],body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
 let ph;
 for(const cols of ['title,caption,cat,photo_path,tags,related,lat,lng','title,caption,cat,photo_path,tags,related','title,caption,cat,photo_path,tags','title,caption,cat,photo_path']){
 ph=await sb.from('submissions').select(cols).eq('status','approved').order('created_at',{ascending:false});
@@ -547,13 +547,13 @@ const days=d.meetings.reduce((g,m)=>g.set(m.meeting_date,[...(g.get(m.meeting_da
 app.innerHTML=`<h1>${t.recent}</h1>`+(d.meetings.length?[...days].map(([day,ms])=>`<section><h2 class="date">${fmt(day)}</h2>`+ms.map(m=>card('bank',TX(m.title),m.outcome?TX(m.outcome):'',TX(plain(m.body)),'#council/'+m.id,null,'lead',m.outcome?` data-out="${outK(m.outcome)}"`:'')).join('')+`</section>`).join(''):`<div class="none"><p>${t.empty}</p><p>${t.emptyHint}</p><a class="btn" href="#wiki">${ic('book-open')}${t.wiki}</a></div>`);
 reveal(app.querySelectorAll('section .card,section .rel'));
 },
-async photos(tag,cat){
+async photos(tag,cat,skip){
 const t=T(),tok=tokn;
 cat=tag||!cat?'all':cat;
 await prep([...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...WIKI.filter(w=>w.img).flatMap(w=>[w.title,w.short])]);
 if(tok!==tokn)return;
 const com=PUB.map(mkCom);
-const wk=WIKI.filter(w=>w.img).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:[],cat:w.cat,h:'#wiki/'+w.id}));
+const wk=WIKI.filter(w=>w.img&&w.id!==skip).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:[],cat:w.cat,h:'#wiki/'+w.id}));
 const all=(tag?com.filter(p=>(p.tags||[]).includes(tag)):[...com,...wk].filter(p=>cat==='all'||p.cat===cat)).sort(byT);
 const on=id=>!tag&&id===cat;
 app.innerHTML=`<div class="th"><h1>${t.photos}</h1><a class="btn" href="#contribute">${ic('plus')}${t.addPhoto}</a></div><div class="fbar"><div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',TX(tag)))}">${ic('tag')}${esc(TX(tag))}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>${viewSw('photos')}</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
@@ -616,15 +616,16 @@ async function wikiArticle(id){
 const t=T(),tok=tokn,w=WIKI.find(x=>x.id===id);
 if(!w){app.innerHTML=`<div class="none"><p>${t.none}</p><a class="btn" href="#wiki">${ic('book-open')}${t.wiki}</a></div>`;return}
 const img=w.img;
-const pk=w.related||[];const rel=[...pk.map(i=>WIKI.find(x=>x.id===i)).filter(Boolean),...WIKI.filter(x=>x.cat===w.cat&&x.id!==w.id&&!pk.includes(x.id))];
-const ph=PUB.filter(p=>(p.rel||[]).includes(w.id)).map(mkCom).sort(byT);
+const rel=(w.related||[]).map(i=>WIKI.find(x=>x.id===i)).filter(x=>x&&x.id!==w.id);
+const own=(w.photos||[]).map(u=>{if(u.startsWith('photo:')){const p=PUB.find(x=>x.path===u.slice(6));return p?mkCom(p):null}const o=WIKI.find(x=>x.img&&x.img.src===u&&x.id!==w.id);return /^https:\/\//.test(u)?{t:o?TX(o.title):TX(w.title),b:o?TX(o.short):'',s:u,tags:[],cat:o?o.cat:w.cat,...(o?{h:'#wiki/'+o.id}:{})}:null}).filter(Boolean);
+const ph=[...own,...PUB.filter(p=>(p.rel||[]).includes(w.id)&&!(w.photos||[]).includes('photo:'+p.path)).map(mkCom).sort(byT)];
 const dd=await getData();
 if(tok!==tokn)return;
 const mt=dd.err?[]:dd.meetings.filter(m=>dd.links.some(l=>l.meeting_id===m.id&&l.article_id===w.id));
 await prep([w.title,w.short,w.img?.alt,...bodyText(w.body),...rel.flatMap(x=>[x.title,x.short]),...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...mt.map(m=>m.title)]);
 if(tok!==tokn)return;
 document.title=TX(w.title)+' · Our Streets Trenton';
-app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
+app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}/${encodeURIComponent(w.id)}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
 if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'','#council/'+m.id,null,'sm')).join(''));
 if(ph.length)bindGal($('ag'),ph);
 bindInl(app.querySelector('article'));
@@ -1162,9 +1163,10 @@ const up=await sb.storage.from('media').upload(mp,dl.data,{contentType:dl.data.t
 if(up.error){b.disabled=false;fail(up);return}
 src=sb.storage.from('media').getPublicUrl(mp).data.publicUrl;
 }
-const xs=(s.extra||[]).filter(u=>/^(photo:|https:\/\/)/.test(u)).map(u=>`![${s.title.replace(/[\[\]]/g,'')}](${u})`);
-const row={id:wid,cat:s.cat,title:s.title,short:s.short,body:[...paras(s.body),...xs],img_src:src,img_credit:s.img_kind==='url'?((WIKI.find(w=>w.img&&w.img.src===src)||{}).img||{}).credit||null:null,img_alt:s.title,related:s.related||[]};
+const xs=(s.extra||[]).filter(u=>/^(photo:|https:\/\/)/.test(u));
+const row={id:wid,cat:s.cat,title:s.title,short:s.short,body:paras(s.body),...(xs.length?{photos:xs}:{}),img_src:src,img_credit:s.img_kind==='url'?((WIKI.find(w=>w.img&&w.img.src===src)||{}).img||{}).credit||null:null,img_alt:s.title,related:s.related||[]};
 let r=await sb.from('wiki_articles').insert(row);
+if(r.error&&/photos/i.test(r.error.message||'')&&row.photos){row.body=[...row.body,...row.photos.map(u=>`![${s.title.replace(/[\[\]]/g,'')}](${u})`)];delete row.photos;r=await sb.from('wiki_articles').insert(row)}
 if(r.error&&/related/i.test(r.error.message||'')){delete row.related;r=await sb.from('wiki_articles').insert(row)}
 if(r.error){if(mp)await sb.storage.from('media').remove([mp]);b.disabled=false;fail(r);return}
 if(fail(await sb.from('article_submissions').update({status:'approved'}).eq('id',s.id))){b.disabled=false;return}
@@ -1292,10 +1294,11 @@ back.href='#'+cur;
 back.innerHTML=ic('arrow-left')+T().back;
 search(c);
 }else if(h.startsWith('photos/')){
-const c=h.slice(7);
+const[c,sk]=h.slice(7).split('/');
+let skip='';try{skip=decodeURIComponent(sk||'')}catch(e){}
 h='photos';cur='photos';
 back.hidden=true;brand.hidden=false;
-views.photos('',CATS.some(x=>x.id===c)?c:'all');
+views.photos('',CATS.some(x=>x.id===c)?c:'all',skip);
 }else if(h.startsWith('tag/')){
 let nm='';try{nm=decodeURIComponent(h.slice(4))}catch(e){}
 cur='photos';

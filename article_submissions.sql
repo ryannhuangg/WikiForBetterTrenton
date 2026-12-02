@@ -51,3 +51,5 @@ do $$ begin
 end $$;
 
 alter table public.wiki_articles add column if not exists related text[] not null default '{}';
+
+alter table public.wiki_articles add column if not exists photos text[] not null default '{}';
