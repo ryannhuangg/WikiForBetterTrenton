@@ -245,8 +245,8 @@ const PAGES=['account','contribute','contribute-articles','admin','access','abou
 const $=id=>document.getElementById(id);
 const app=$('app'),tabs=$('tabs'),back=$('back'),brand=$('brand'),drawer=$('drawer'),scrim=$('scrim'),menuBtn=$('menuBtn'),langBtn=$('langBtn'),langMenu=$('langMenu'),flag=$('flag');
 
-const pick=()=>{try{return localStorage.getItem('remember')==='0'?sessionStorage:localStorage}catch(e){return sessionStorage}};
-const sbStore={getItem:k=>pick().getItem(k),setItem:(k,v)=>pick().setItem(k,v),removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
+const pick=()=>{try{return localStorage.getItem('remember')==='0'?sessionStorage:localStorage}catch{return sessionStorage}};
+const sbStore={getItem:k=>pick().getItem(k),setItem:(k,v)=>pick().setItem(k,v),removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
 const sb=window.supabase&&window.SB&&SB.url&&SB.key?supabase.createClient(SB.url,SB.key,{auth:{storage:sbStore}}):null;
 
 let lang='en';
@@ -260,7 +260,7 @@ let authMode='in';
 let tokn=0;
 let hNow='',hPrev='';
 let first=true;
-try{lang=localStorage.getItem('lang')||'en'}catch(e){}
+try{lang=localStorage.getItem('lang')||'en'}catch{}
 if(!L[lang])lang='en';
 
 const T=()=>({...L[lang],...A[lang]});
@@ -286,7 +286,7 @@ const outK=o=>/\bnot\b|defund|den(y|ied)|reject|fail|vote[sd]? down/i.test(o)?'n
 console.assert(outK('Not approved')==='no'&&outK('Defunded')==='no'&&outK('Approved 5-2')==='yes'&&outK('Tabled pending funding')==='wait'&&outK('Bypassed')==='wait','outK');
 const TL={en:'en',es:'es',hi:'hi',tl:'tl',ko:'ko',zh:'zh-CN'};
 let TC={};
-try{TC=JSON.parse(localStorage.getItem('tc')||'{}')}catch(e){}
+try{TC=JSON.parse(localStorage.getItem('tc')||'{}')}catch{}
 const TX=s=>TC[lang+'|'+s]||s;
 async function trOne(l,s){
 const k=l+'|'+s;
@@ -305,7 +305,7 @@ return d[0].map(x=>x[0]).join('');
 }));
 const t=out.join(' ').trim();
 if(t)TC[k]=t;
-}catch(e){}
+}catch{}
 }
 async function prep(list){
 const l=lang;
@@ -320,7 +320,7 @@ try{
 let s=JSON.stringify(TC);
 if(s.length>900000){TC={};s='{}'}
 localStorage.setItem('tc',s);
-}catch(e){}
+}catch{}
 }
 const fmt=d=>{const[y,m,x]=d.split('-').map(Number);return new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',day:'numeric'}).format(new Date(y,m-1,x))};
 
@@ -359,7 +359,7 @@ try{
 const r=await sb.from('user_prefs').select('a11y').eq('id',user.id).maybeSingle();
 if(r.data&&r.data.a11y&&Object.keys(r.data.a11y).length)A11Y.load(r.data.a11y);
 else if(A11Y.stored())A11Y.sync(A11Y.get());
-}catch(e){}
+}catch{}
 }
 }
 
@@ -404,11 +404,11 @@ if(sb)A11Y.sync=p=>{if(user)sb.from('user_prefs').upsert({id:user.id,a11y:p}).th
 
 const axHint=$('axHint');
 let hintOn=true;
-try{hintOn=!localStorage.getItem('axSeen')&&!A11Y.stored()}catch(e){}
+try{hintOn=!localStorage.getItem('axSeen')&&!A11Y.stored()}catch{}
 function hideHint(){
 hintOn=false;
 axHint.hidden=true;
-try{localStorage.setItem('axSeen','1')}catch(e){}
+try{localStorage.setItem('axSeen','1')}catch{}
 }
 let hintAt=null;
 function renderHint(){
@@ -436,7 +436,7 @@ const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=
 c.getContext('2d').drawImage(b,0,0,c.width,c.height);if(b.close)b.close();
 const o=await new Promise(res=>c.toBlob(res,'image/jpeg',.85));
 return o?new File([o],f.name.replace(/\.[^.]*$/,'')+'.jpg',{type:'image/jpeg'}):f;
-}catch(x){return f}
+}catch{return f}
 };
 const IMG_RE=/^!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)$/;
 const isImg=p=>IMG_RE.test(String(p).trim());
@@ -478,8 +478,8 @@ $('mpok').onclick=()=>{const ll=pin.getLatLng().wrap();d.close();cb(ll.lat,ll.ln
 const upErr=(m,t)=>/row-level|security|policy|rate/i.test(m)?t.slow:/mime|type/i.test(m)?t.fmt:/size|exceed/i.test(m)?t.big:t.err;
 const share=async(title,t)=>{
 const u=location.href;
-if(navigator.share){try{await navigator.share({title,url:u})}catch(e){}return}
-try{await navigator.clipboard.writeText(u);$('shr').firstChild.className='ph ph-check';$('shr').lastChild.textContent=t.copied}catch(e){}
+if(navigator.share){try{await navigator.share({title,url:u})}catch{}return}
+try{await navigator.clipboard.writeText(u);$('shr').firstChild.className='ph ph-check';$('shr').lastChild.textContent=t.copied}catch{}
 };
 const tile=(i,n)=>`<button class="shot" type="button" data-i="${n}">${pic(i.s,500,'',' loading="lazy"')}<span class="cap">${esc(i.t)}</span></button>`;
 const bindGal=(el,list)=>el.addEventListener('click',e=>{const b=e.target.closest('.shot[data-i]');if(b)showPhoto(list[+b.dataset.i])});
@@ -568,7 +568,7 @@ document.title=t.mapT+' · Our Streets Trenton';
 const pts=PUB.filter(hasLoc).map(mkCom);
 app.innerHTML=`<div class="th"><h1>${t.mapT}</h1></div><div class="fbar">${viewSw('map')}</div>`+(pts.length?`<div class="pmap" id="pmap" role="region" aria-label="${esc(t.mapLbl)}"></div>`:`<div class="none"><p>${t.noMap}</p><a class="btn" href="#photos">${ic('squares-four')}${t.gridView}</a></div>`);
 if(!pts.length)return;
-try{await useMap()}catch(e){$('pmap').textContent=t.err;return}
+try{await useMap()}catch{$('pmap').textContent=t.err;return}
 if(tok!==tokn)return;
 const m=curMap=newMap('pmap');
 const g=window.L.featureGroup(pts.map(p=>window.L.circleMarker([p.lat,p.lng],{radius:10,weight:3,color:'#fff',fillColor:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#1b7a4a',fillOpacity:1}).on('click',()=>showPhoto(p)).bindTooltip(esc(p.t)))).addTo(m);
@@ -630,7 +630,7 @@ access(){
 const t=T();
 app.innerHTML=`<div class="page" id="ax"><h1>${t.access}</h1>`+axHtml(['theme','size','contrast','cvd','motion','marks'])+`<button id="axr" type="button" class="btn ghost">${t.aReset}</button></div>`;
 axBind($('ax'));
-$('axr').addEventListener('click',()=>{const prev=A11Y.stored();A11Y.reset();pages.access();if(A11Y.sync)A11Y.sync(A11Y.get());if(prev)toast(T().axDone,()=>{try{A11Y.load(JSON.parse(prev))}catch(e){}if(location.hash==='#access')pages.access();if(A11Y.sync)A11Y.sync(A11Y.get())})});
+$('axr').addEventListener('click',()=>{const prev=A11Y.stored();A11Y.reset();pages.access();if(A11Y.sync)A11Y.sync(A11Y.get());if(prev)toast(T().axDone,()=>{try{A11Y.load(JSON.parse(prev))}catch{}if(location.hash==='#access')pages.access();if(A11Y.sync)A11Y.sync(A11Y.get())})});
 },
 about(){
 const t=T();
@@ -741,7 +741,7 @@ const r=await sb.from('submissions').insert({title,caption:caption||null,cat:$('
 if(r.error){await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;return}
 ok.textContent=t.thanks;
 f.reset();tags=[];rel=new Set();tl();rl();setLoc(null);$('pprev').hidden=true;
-}catch(x){ok.textContent=t.err}
+}catch{ok.textContent=t.err}
 finally{busy=false;sub.disabled=false}
 });
 },
@@ -835,7 +835,7 @@ if(r.error){if(kind==='upload')await sb.storage.from('submissions').remove([path
 ok.textContent=t.artThanks;
 f.reset();rel=new Set();picks=[];rl();showPv('');drawPicks();
 ['atitle','ashort','abody'].forEach(i=>$(i).dispatchEvent(new Event('input')));
-}catch(x){ok.textContent=t.err}
+}catch{ok.textContent=t.err}
 finally{busy=false;sub.disabled=false}
 });
 },
@@ -861,7 +861,7 @@ try{
 const other=rm?sessionStorage:localStorage;
 Object.keys(other).filter(k=>k.startsWith('sb-')&&k.endsWith('-auth-token')).forEach(k=>other.removeItem(k));
 localStorage.setItem('remember',rm?'1':'0');
-}catch(x){}
+}catch{}
 const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
 if(r.error){
 const c=r.error.code||'',m=(r.error.message||'').toLowerCase();
@@ -965,7 +965,7 @@ const imp=d.querySelector('#imp');
 if(imp)imp.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;pick=bank[+b.dataset.i];d.querySelector('#imf').value='';imp.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!$('ima').value)$('ima').value=pick.t});
 d.querySelector('#imf').addEventListener('change',()=>{pick=null;if(imp)imp.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'))});
 $('imgo').addEventListener('click',async()=>{
-const f=d.querySelector('#imf').files[0],alt=$('ima').value.trim().replace(/[\[\]]/g,''),cap=$('imc').value.trim().replace(/"/g,'”');
+const f=d.querySelector('#imf').files[0],alt=$('ima').value.trim().replace(/[[\]]/g,''),cap=$('imc').value.trim().replace(/"/g,'”');
 if((!f&&!pick)||!alt){$('imo').textContent=a.imgNeed;return}
 let url;
 if(pick)url='photo:'+pick.path;
@@ -1284,12 +1284,12 @@ back.innerHTML=ic('arrow-left')+T().back;
 search(c);
 }else if(h.startsWith('photos/')){
 const[c,sk]=h.slice(7).split('/');
-let skip='';try{skip=decodeURIComponent(sk||'')}catch(e){}
+let skip='';try{skip=decodeURIComponent(sk||'')}catch{}
 h='photos';cur='photos';
 back.hidden=true;brand.hidden=false;
 views.photos('',CATS.some(x=>x.id===c)?c:'all',skip);
 }else if(h.startsWith('tag/')){
-let nm='';try{nm=decodeURIComponent(h.slice(4))}catch(e){}
+let nm='';try{nm=decodeURIComponent(h.slice(4))}catch{}
 cur='photos';
 back.hidden=true;brand.hidden=false;
 views.photos(nm);
@@ -1311,7 +1311,7 @@ cur='wiki';
 back.hidden=false;brand.hidden=true;
 back.href='#wiki';
 back.innerHTML=ic('arrow-left')+T().back;
-let wid=h.slice(5);try{wid=decodeURIComponent(wid)}catch(e){}
+let wid=h.slice(5);try{wid=decodeURIComponent(wid)}catch{}
 wikiArticle(wid);
 }else if(PAGES.includes(h)){
 page=h;
@@ -1326,7 +1326,7 @@ back.hidden=true;brand.hidden=false;
 views[h]();
 }
 document.title=(h.startsWith('wiki/')?TX((WIKI.find(x=>x.id===h.slice(5))||{}).title||'')||T().wiki:h==='search-all'?T().search:h.startsWith('search-')?nameOf(h.slice(7)==='all'||CATS.some(x=>x.id===h.slice(7))?h.slice(7):'all'):(T()[PAGES.includes(h)||SECTIONS.includes(h)?h:'council']||T().ad.admin))+' · Our Streets Trenton';
-if(h.startsWith('tag/')){let n=T().photos;try{n=TX(decodeURIComponent(h.slice(4)))}catch(e){}document.title=n+' · Our Streets Trenton'}
+if(h.startsWith('tag/')){let n=T().photos;try{n=TX(decodeURIComponent(h.slice(4)))}catch{}document.title=n+' · Our Streets Trenton'}
 if(h==='wiki'||h==='photos'||h.startsWith('map')||h.startsWith('search-')||h.startsWith('tag/'))app.dataset.wide='1';else delete app.dataset.wide;
 nav();
 renderDrawer();
@@ -1355,7 +1355,7 @@ const b=e.target.closest('button');
 if(!b)return;
 lang=b.dataset.l;
 $('skip').textContent=T().skip;
-try{localStorage.setItem('lang',lang)}catch(x){}
+try{localStorage.setItem('lang',lang)}catch{}
 route();
 langBtn.focus();
 });
