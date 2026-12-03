@@ -244,6 +244,12 @@ Object.assign(A.hi,{forgot:'पासवर्ड भूल गए?',resetT:'प
 Object.assign(A.tl,{forgot:'Nakalimutan ang password?',resetT:'I-reset ang password',resetBody:'Ilagay ang email mo at magpapadala kami ng link para gumawa ng bagong password.',resetBtn:'Ipadala ang reset link',resetSent:'Kung may account na gumagamit ng email na iyon, papunta na ang reset link.',backIn:'Bumalik sa pag-sign in',newPwT:'Gumawa ng bagong password',savePw:'I-save ang password',pwSaved:'Na-update ang password.',needAcct:'Mag-sign in o gumawa ng libreng account para makapag-ambag. Nakakatulong ang mga account na pigilan ang spam.'});
 Object.assign(A.ko,{forgot:'비밀번호를 잊으셨나요?',resetT:'비밀번호 재설정',resetBody:'이메일을 입력하면 새 비밀번호를 설정할 링크를 보내 드립니다.',resetBtn:'재설정 링크 보내기',resetSent:'해당 이메일로 가입된 계정이 있으면 재설정 링크가 발송됩니다.',backIn:'로그인으로 돌아가기',newPwT:'새 비밀번호 설정',savePw:'비밀번호 저장',pwSaved:'비밀번호가 변경되었습니다.',needAcct:'기여하려면 로그인하거나 무료 계정을 만드세요. 계정은 스팸을 막는 데 도움이 됩니다.'});
 Object.assign(A.zh,{forgot:'忘记密码？',resetT:'重置密码',resetBody:'输入你的邮箱，我们会发送一个设置新密码的链接。',resetBtn:'发送重置链接',resetSent:'如果该邮箱有对应账户，重置链接已发送。',backIn:'返回登录',newPwT:'设置新密码',savePw:'保存密码',pwSaved:'密码已更新。',needAcct:'登录或免费注册账户后即可投稿。账户有助于防止垃圾内容。'});
+Object.assign(A.en,{tagTopic:"That's already a topic. Choose it under Topic instead."});
+Object.assign(A.es,{tagTopic:'Eso ya es un tema. Elígelo en Tema.'});
+Object.assign(A.hi,{tagTopic:'यह पहले से एक विषय है। इसे विषय में चुनें।'});
+Object.assign(A.tl,{tagTopic:'Paksa na iyan. Piliin ito sa Paksa.'});
+Object.assign(A.ko,{tagTopic:'이미 주제에 있는 단어입니다. 주제에서 선택하세요.'});
+Object.assign(A.zh,{tagTopic:'这已经是一个主题了，请在“主题”中选择。'});
 const ICON={council:'bank',photos:'camera',wiki:'book-open'};
 const PICON={account:'user',contribute:'upload-simple','contribute-articles':'article',admin:'shield-check',access:'eye',about:'info',faq:'question'};
 const SECTIONS=['council','photos','wiki'];
@@ -353,7 +359,7 @@ const ph=await sb.from('submissions').select('title,caption,cat,photo_path,tags,
 const rows=ph.data||[];
 const su=rows.length?await sb.storage.from('submissions').createSignedUrls(rows.map(r=>r.photo_path),3600):{data:[]};
 const urls=new Map((su.data||[]).map(u=>[u.path,u.signedUrl]));
-PUB=rows.filter(r=>urls.get(r.photo_path)).map(r=>({path:r.photo_path,cat:r.cat||'all',t:r.title,b:r.caption||'',tags:r.tags||[],rel:r.related||[],s:urls.get(r.photo_path),lat:r.lat??null,lng:r.lng??null}));
+PUB=rows.filter(r=>urls.get(r.photo_path)).map(r=>({path:r.photo_path,cat:r.cat||'all',t:r.title,b:r.caption||'',tags:[...new Set((r.tags||[]).map(x=>x.toLowerCase()))].filter(x=>!isTopic(x)),rel:r.related||[],s:urls.get(r.photo_path),lat:r.lat??null,lng:r.lng??null}));
 USR=new Set(PUB.flatMap(p=>[p.t,p.b,...p.tags]));
 }
 
@@ -491,6 +497,10 @@ try{await navigator.clipboard.writeText(u);$('shr').firstChild.className='ph ph-
 };
 const tile=(i,n)=>`<button class="shot" type="button" data-i="${n}">${pic(i.s,500,'',' loading="lazy"')}<span class="cap">${esc(i.t)}</span></button>`;
 const bindGal=(el,list)=>el.addEventListener('click',e=>{const b=e.target.closest('.shot[data-i]');if(b)showPhoto(list[+b.dataset.i])});
+// tags are stored lowercase; capitalize only for display
+const tagL=x=>{const s=TX(x);return s.charAt(0).toLocaleUpperCase()+s.slice(1)};
+const STARTER_TAGS=['accessibility','bike lanes','bus stops','crosswalks','flooding','historic','housing','lighting','parking','playground','rail','riverfront','sidewalks','stormwater','storefronts','street trees','traffic','vacant lot'];
+const isTopic=x=>CATS.some(c=>c.id===x)||Object.values(L).some(l=>l.cats.slice(0,6).some(n=>n.toLowerCase()===x));
 const tagCounts=cat=>{const m=new Map();PUB.filter(p=>!cat||cat==='all'||p.cat===cat).forEach(p=>p.tags.forEach(x=>m.set(x,(m.get(x)||0)+1)));return m};
 const byT=(a,b)=>a.t.localeCompare(b.t,lang,{sensitivity:'base',numeric:true});
 function showPhoto(o){
@@ -503,7 +513,7 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 const t=T();
 d.setAttribute('aria-label',o.t);
-d.innerHTML=`<button class="btn icon lbx" type="button" aria-label="${t.close}">${ic('x')}</button><div class="lbimg">${o.s?pic(o.s,1280,o.t):''}</div><div class="lbtx"><h2>${esc(o.t)}</h2>${o.user?`<p class="badge">${ic('user')}${esc(t.userSub)}</p>`:''}${o.b?`<p>${esc(o.b)}</p>`:''}${(o.cat&&o.cat!=='all')||(o.tags&&o.tags.length)?`<div class="tags">${o.cat&&o.cat!=='all'?`<a class="tag" href="#photos/${o.cat}">${esc(nameOf(o.cat))}</a>`:''}${(o.tags||[]).map(x=>o.plain?`<span class="tag">${esc(TX(x))}</span>`:`<a class="tag" href="#tag/${encodeURIComponent(x)}">${esc(TX(x))}</a>`).join('')}</div>`:''}${o.rel&&o.rel.length?`<h3>${esc(t.relT)}</h3><div class="tags">${o.rel.map(x=>`<a class="tag" href="#wiki/${esc(x.id)}">${ic('book-open')}${esc(x.title)}</a>`).join('')}</div>`:''}${hasLoc(o)&&!o.plain?`<a class="btn" href="#map/${(+o.lat).toFixed(4)},${(+o.lng).toFixed(4)}">${ic('map-pin')}${t.onMap}</a>`:''}${hasLoc(o)&&o.plain?`<a class="btn" href="https://www.openstreetmap.org/?mlat=${o.lat}&mlon=${o.lng}#map=18/${o.lat}/${o.lng}" target="_blank" rel="noopener">${ic('map-pin')}${o.lat}, ${o.lng}</a>`:''}${o.meta?`<ul class="meta">${o.meta.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${o.h?`<a class="btn" href="${o.h}">${ic('book-open')}${esc(t.readArt)}</a>`:''}</div>`;
+d.innerHTML=`<button class="btn icon lbx" type="button" aria-label="${t.close}">${ic('x')}</button><div class="lbimg">${o.s?pic(o.s,1280,o.t):''}</div><div class="lbtx"><h2>${esc(o.t)}</h2>${o.user?`<p class="badge">${ic('user')}${esc(t.userSub)}</p>`:''}${o.b?`<p>${esc(o.b)}</p>`:''}${(o.cat&&o.cat!=='all')||(o.tags&&o.tags.length)?`<div class="tags">${o.cat&&o.cat!=='all'?`<a class="tag" href="#photos/${o.cat}">${esc(nameOf(o.cat))}</a>`:''}${(o.tags||[]).filter(x=>!isTopic(x)).map(x=>o.plain?`<span class="tag">${esc(tagL(x))}</span>`:`<a class="tag" href="#tag/${encodeURIComponent(x)}">${esc(tagL(x))}</a>`).join('')}</div>`:''}${o.rel&&o.rel.length?`<h3>${esc(t.relT)}</h3><div class="tags">${o.rel.map(x=>`<a class="tag" href="#wiki/${esc(x.id)}">${ic('book-open')}${esc(x.title)}</a>`).join('')}</div>`:''}${hasLoc(o)&&!o.plain?`<a class="btn" href="#map/${(+o.lat).toFixed(4)},${(+o.lng).toFixed(4)}">${ic('map-pin')}${t.onMap}</a>`:''}${hasLoc(o)&&o.plain?`<a class="btn" href="https://www.openstreetmap.org/?mlat=${o.lat}&mlon=${o.lng}#map=18/${o.lat}/${o.lng}" target="_blank" rel="noopener">${ic('map-pin')}${o.lat}, ${o.lng}</a>`:''}${o.meta?`<ul class="meta">${o.meta.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${o.h?`<a class="btn" href="${o.h}">${ic('book-open')}${esc(t.readArt)}</a>`:''}</div>`;
 d.querySelector('.lbx').addEventListener('click',()=>d.close());
 d.showModal();
 }
@@ -561,7 +571,7 @@ const com=PUB.map(mkCom);
 const wk=WIKI.filter(w=>w.img&&w.id!==skip).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:[],cat:w.cat,h:'#wiki/'+w.id}));
 const all=(tag?com.filter(p=>(p.tags||[]).includes(tag)):[...com,...wk].filter(p=>cat==='all'||p.cat===cat)).sort(byT);
 const on=id=>!tag&&id===cat;
-app.innerHTML=`<div class="th"><h1>${t.photos}</h1><a class="btn" href="#contribute">${ic('plus')}${t.addPhoto}</a></div><div class="fbar"><div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',TX(tag)))}">${ic('tag')}${esc(TX(tag))}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>${viewSw('photos')}</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
+app.innerHTML=`<div class="th"><h1>${t.photos}</h1><a class="btn" href="#contribute">${ic('plus')}${t.addPhoto}</a></div><div class="fbar"><div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',tagL(tag)))}">${ic('tag')}${esc(tagL(tag))}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>${viewSw('photos')}</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
 const sel=$('tsel')||$('pch').querySelector('.on');if(sel)$('pch').scrollLeft=sel.offsetLeft-$('pch').offsetLeft-16;
 const mt=$('mt');if(mt)mt.addEventListener('click',()=>tagPicker(tag));
 const g=$('gal');
@@ -651,7 +661,7 @@ app.innerHTML=`<div class="page"><h1>${t.faq}</h1>`+[1,2,3].map(n=>`<details><su
 async contribute(){
 const t=T(),tok=tokn;
 if(gate(t))return;
-await prep([...WIKI.map(w=>w.short),...PUB.flatMap(p=>p.tags)]);
+await prep([...WIKI.map(w=>w.short),...PUB.flatMap(p=>p.tags),...STARTER_TAGS]);
 if(tok!==tokn)return;
 app.innerHTML=`<div class="page"><h1>${t.contribute}</h1><p>${t.contribBody}</p><form id="f"><label class="field">${t.photoF}<span class="drop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" accept="image/*" required></span><small class="hint">${t.photoHint}</small></label><label class="field">${t.topicF}<select id="pc">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="ptitle" required maxlength="120" aria-describedby="ptc" placeholder="${esc(t.titleEx)}"><small class="hint" id="ptc"></small></label><label class="field">${t.capF}<input type="text" id="pcap" maxlength="300" aria-describedby="pcc" placeholder="${esc(t.capEx)}"><small class="hint" id="pcc"></small></label><div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh">${t.relHint}</small></fieldset><div class="field"><span id="plocL">${t.locF}</span><small class="hint" id="ploc" role="status">${t.locNone}</small><div class="locb" role="group" aria-labelledby="plocL"><button class="btn" type="button" id="plme">${ic('crosshair')}${t.locMe}</button><button class="btn" type="button" id="plpick">${ic('map-pin')}${t.locPick}</button><button class="btn icon" type="button" id="plx" hidden aria-label="${esc(t.locRm)}">${ic('x')}</button></div></div><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
 const counter=(i,o,n)=>{const u=()=>{const l=i.value.length;o.textContent=t.maxC.replace('{n}',n)+' · '+l+'/'+n;o.classList.toggle('warn',l>=n)};i.addEventListener('input',u);u()};
@@ -675,19 +685,20 @@ $('prc').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b
 $('pc').addEventListener('change',rl);
 rl();
 const tl=()=>{
-$('ptl').innerHTML=tags.map((x,n)=>`<button type="button" class="tag rm" data-n="${n}" aria-label="${esc(t.rmTag.replace('{x}',TX(x)))}">${esc(TX(x))}${ic('x')}</button>`).join('');
+$('ptl').innerHTML=tags.map((x,n)=>`<button type="button" class="tag rm" data-n="${n}" aria-label="${esc(t.rmTag.replace('{x}',tagL(x)))}">${esc(tagL(x))}${ic('x')}</button>`).join('');
 $('ptg').textContent=t.tagHint.replace('{n}',5)+' · '+tags.length+'/5';
 };
 const addTag=raw=>{
 const v=raw.trim().toLowerCase().replace(/\s+/g,' ').slice(0,24);
 if(!v||tags.includes(v))return;
+if(isTopic(v)){$('ptg').textContent=t.tagTopic;$('ptg').classList.add('warn');return}
 if(tags.length>=5){$('ptg').textContent=t.tagMax;$('ptg').classList.add('warn');return}
 tags.push(v);$('ptg').classList.remove('warn');tl();
 };
 const ts=()=>{
 const q=$('ptag').value.trim().toLowerCase();
-const l=[...tagCounts()].filter(([x])=>!tags.includes(x)&&(!q||(x+' '+TX(x)).toLowerCase().includes(q))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6);
-$('pts').innerHTML=tags.length>=5?'':l.map(([x])=>`<button type="button" class="opt" data-t="${esc(x)}"><b>${esc(TX(x))}</b></button>`).join('');
+const l=[...new Map([...STARTER_TAGS.map(x=>[x,0]),...tagCounts()])].filter(([x])=>!tags.includes(x)&&(!q||(x+' '+TX(x)).toLowerCase().includes(q))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6);
+$('pts').innerHTML=tags.length>=5?'':l.map(([x])=>`<button type="button" class="opt" data-t="${esc(x)}"><b>${esc(tagL(x))}</b></button>`).join('');
 };
 $('pts').addEventListener('pointerdown',e=>e.preventDefault());
 $('pts').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){addTag(b.dataset.t);$('ptag').value='';ts()}});
@@ -1124,7 +1135,7 @@ e.preventDefault();const n=l[(j+l.length)%l.length];n.focus();n.click();
 });
 $('sf').addEventListener('submit',async e=>{
 e.preventDefault();
-if(fail(await sb.from('submissions').update({cat:$('sc').value,title:$('st').value.trim(),caption:$('sp').value.trim()||null,tags:[...new Set($('stg').value.split(',').map(x=>x.trim().toLowerCase().slice(0,24)).filter(Boolean))].slice(0,5)}).eq('id',$('sid').value)))return;
+if(fail(await sb.from('submissions').update({cat:$('sc').value,title:$('st').value.trim(),caption:$('sp').value.trim()||null,tags:[...new Set($('stg').value.split(',').map(x=>x.trim().toLowerCase().slice(0,24)).filter(x=>x&&!isTopic(x)))].slice(0,5)}).eq('id',$('sid').value)))return;
 $('sfp').hidden=true;
 await draw();
 });
@@ -1223,7 +1234,7 @@ if(!d){d=document.createElement('dialog');d.id='tgd';document.body.appendChild(d
 d.setAttribute('aria-labelledby','tgdh');
 d.innerHTML=`<div class="tgh"><h2 id="tgdh">${t.tagsL}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div><input type="search" id="tgq" placeholder="${esc(t.tagSearch)}" aria-label="${esc(t.tagSearch)}" autocomplete="off"><div class="chips wrap" id="tgl"></div>`;
 const l=[...tagCounts('all')].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-const draw=()=>{const q=$('tgq').value.trim().toLowerCase();const v=l.filter(([x])=>!q||(x+' '+TX(x)).toLowerCase().includes(q));$('tgl').innerHTML=v.length?v.map(([x,n])=>`<a class="chip${x===cur?' on':''}" href="${x===cur?'#photos':'#tag/'+encodeURIComponent(x)}"${x===cur?` aria-current="true" aria-label="${esc(t.rmTag.replace('{x}',TX(x)))}"`:''}>${esc(TX(x))} <small>${n}</small>${x===cur?ic('x'):''}</a>`).join(''):`<p class="hint">${t.none}</p>`};
+const draw=()=>{const q=$('tgq').value.trim().toLowerCase();const v=l.filter(([x])=>!q||(x+' '+TX(x)).toLowerCase().includes(q));$('tgl').innerHTML=v.length?v.map(([x,n])=>`<a class="chip${x===cur?' on':''}" href="${x===cur?'#photos':'#tag/'+encodeURIComponent(x)}"${x===cur?` aria-current="true" aria-label="${esc(t.rmTag.replace('{x}',tagL(x)))}"`:''}>${esc(tagL(x))} <small>${n}</small>${x===cur?ic('x'):''}</a>`).join(''):`<p class="hint">${t.none}</p>`};
 $('tgq').addEventListener('input',draw);
 draw();
 d.showModal();
@@ -1247,7 +1258,7 @@ const items=[
 ].sort(byT);
 const drawTags=s=>{
 const l=[...tagCounts(cat)].filter(([x])=>!s||(x+' '+TX(x)).toLowerCase().includes(s)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8);
-$('tg').innerHTML=l.length?`<span class="lbl">${t.tagsL}</span>`+l.map(([x,n])=>`<a class="chip" href="#tag/${encodeURIComponent(x)}">${esc(TX(x))} <small>${n}</small></a>`).join(''):'';
+$('tg').innerHTML=l.length?`<span class="lbl">${t.tagsL}</span>`+l.map(([x,n])=>`<a class="chip" href="#tag/${encodeURIComponent(x)}">${esc(tagL(x))} <small>${n}</small></a>`).join(''):'';
 };
 const draw=()=>{
 const s=q.value.trim().toLowerCase();
