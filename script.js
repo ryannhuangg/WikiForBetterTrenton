@@ -238,6 +238,12 @@ Object.assign(A.tl,{heroBrowse:'Pumili mula sa photo bank',bankHint:'I-tap ang m
 Object.assign(A.ko,{heroBrowse:'사진 보관함에서 고르기',bankHint:'사진을 눌러 선택하세요. 처음 고른 사진이 대표 이미지가 됩니다.',bankUse:'선택한 사진 사용',bankUseN:'{n}장 사용',heroBadge:'대표 이미지',heroMake:'대표로 지정',heroRm:'{x} 삭제',heroMulti:'대표 이미지는 맨 위에, 나머지 사진은 글의 사진 모음에 표시됩니다.'});
 Object.assign(A.zh,{heroBrowse:'从照片库选择',bankHint:'点击照片即可选择。第一张选中的照片为主图。',bankUse:'使用所选照片',bankUseN:'使用 {n} 张所选照片',heroBadge:'主图',heroMake:'设为主图',heroRm:'移除 {x}',heroMulti:'主图显示在顶部，其他照片显示在文章的照片区。'});
 Object.assign(A.zh.ad,{artsT:"文章",descA:"邻居提交的文章。批准后会发布到百科。",viewArt:"查看文章"});
+Object.assign(A.en,{forgot:'Forgot password?',resetT:'Reset password',resetBody:"Enter your email and we'll send you a link to set a new password.",resetBtn:'Send reset link',resetSent:'If an account uses that email, a reset link is on its way.',backIn:'Back to sign in',newPwT:'Set a new password',savePw:'Save password',pwSaved:'Password updated.',needAcct:'Sign in or create a free account to contribute. Accounts help keep spam out.'});
+Object.assign(A.es,{forgot:'¿Olvidaste tu contraseña?',resetT:'Restablecer contraseña',resetBody:'Escribe tu correo y te enviaremos un enlace para crear una nueva contraseña.',resetBtn:'Enviar enlace',resetSent:'Si hay una cuenta con ese correo, el enlace va en camino.',backIn:'Volver a iniciar sesión',newPwT:'Crear una nueva contraseña',savePw:'Guardar contraseña',pwSaved:'Contraseña actualizada.',needAcct:'Inicia sesión o crea una cuenta gratuita para contribuir. Las cuentas ayudan a evitar el spam.'});
+Object.assign(A.hi,{forgot:'पासवर्ड भूल गए?',resetT:'पासवर्ड रीसेट करें',resetBody:'अपना ईमेल डालें, हम नया पासवर्ड बनाने के लिए एक लिंक भेजेंगे।',resetBtn:'रीसेट लिंक भेजें',resetSent:'अगर इस ईमेल से कोई खाता है, तो रीसेट लिंक भेज दिया गया है।',backIn:'साइन इन पर वापस जाएँ',newPwT:'नया पासवर्ड बनाएँ',savePw:'पासवर्ड सहेजें',pwSaved:'पासवर्ड बदल गया।',needAcct:'योगदान देने के लिए साइन इन करें या मुफ़्त खाता बनाएँ। खातों से स्पैम रोकने में मदद मिलती है।'});
+Object.assign(A.tl,{forgot:'Nakalimutan ang password?',resetT:'I-reset ang password',resetBody:'Ilagay ang email mo at magpapadala kami ng link para gumawa ng bagong password.',resetBtn:'Ipadala ang reset link',resetSent:'Kung may account na gumagamit ng email na iyon, papunta na ang reset link.',backIn:'Bumalik sa pag-sign in',newPwT:'Gumawa ng bagong password',savePw:'I-save ang password',pwSaved:'Na-update ang password.',needAcct:'Mag-sign in o gumawa ng libreng account para makapag-ambag. Nakakatulong ang mga account na pigilan ang spam.'});
+Object.assign(A.ko,{forgot:'비밀번호를 잊으셨나요?',resetT:'비밀번호 재설정',resetBody:'이메일을 입력하면 새 비밀번호를 설정할 링크를 보내 드립니다.',resetBtn:'재설정 링크 보내기',resetSent:'해당 이메일로 가입된 계정이 있으면 재설정 링크가 발송됩니다.',backIn:'로그인으로 돌아가기',newPwT:'새 비밀번호 설정',savePw:'비밀번호 저장',pwSaved:'비밀번호가 변경되었습니다.',needAcct:'기여하려면 로그인하거나 무료 계정을 만드세요. 계정은 스팸을 막는 데 도움이 됩니다.'});
+Object.assign(A.zh,{forgot:'忘记密码？',resetT:'重置密码',resetBody:'输入你的邮箱，我们会发送一个设置新密码的链接。',resetBtn:'发送重置链接',resetSent:'如果该邮箱有对应账户，重置链接已发送。',backIn:'返回登录',newPwT:'设置新密码',savePw:'保存密码',pwSaved:'密码已更新。',needAcct:'登录或免费注册账户后即可投稿。账户有助于防止垃圾内容。'});
 const ICON={council:'bank',photos:'camera',wiki:'book-open'};
 const PICON={account:'user',contribute:'upload-simple','contribute-articles':'article',admin:'shield-check',access:'eye',about:'info',faq:'question'};
 const SECTIONS=['council','photos','wiki'];
@@ -257,6 +263,8 @@ let isAdmin=false;
 let ready=!sb;
 let store=null;
 let authMode='in';
+let nextPage='';
+const gate=t=>{if(!sb||user)return false;app.innerHTML=`<div class="page"><h1>${t[page]}</h1>${ready?`<p>${t.needAcct}</p><a class="btn solid" href="#account">${ic('user')}${t.signin}</a>`:`<div class="none">${t.loading}</div>`}</div>`;nextPage=page;return true};
 let tokn=0;
 let hNow='',hPrev='';
 let first=true;
@@ -642,6 +650,7 @@ app.innerHTML=`<div class="page"><h1>${t.faq}</h1>`+[1,2,3].map(n=>`<details><su
 },
 async contribute(){
 const t=T(),tok=tokn;
+if(gate(t))return;
 await prep([...WIKI.map(w=>w.short),...PUB.flatMap(p=>p.tags)]);
 if(tok!==tokn)return;
 app.innerHTML=`<div class="page"><h1>${t.contribute}</h1><p>${t.contribBody}</p><form id="f"><label class="field">${t.photoF}<span class="drop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" accept="image/*" required></span><small class="hint">${t.photoHint}</small></label><label class="field">${t.topicF}<select id="pc">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="ptitle" required maxlength="120" aria-describedby="ptc" placeholder="${esc(t.titleEx)}"><small class="hint" id="ptc"></small></label><label class="field">${t.capF}<input type="text" id="pcap" maxlength="300" aria-describedby="pcc" placeholder="${esc(t.capEx)}"><small class="hint" id="pcc"></small></label><div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh">${t.relHint}</small></fieldset><div class="field"><span id="plocL">${t.locF}</span><small class="hint" id="ploc" role="status">${t.locNone}</small><div class="locb" role="group" aria-labelledby="plocL"><button class="btn" type="button" id="plme">${ic('crosshair')}${t.locMe}</button><button class="btn" type="button" id="plpick">${ic('map-pin')}${t.locPick}</button><button class="btn icon" type="button" id="plx" hidden aria-label="${esc(t.locRm)}">${ic('x')}</button></div></div><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
@@ -747,6 +756,7 @@ finally{busy=false;sub.disabled=false}
 },
 async 'contribute-articles'(){
 const t=T(),tok=tokn;
+if(gate(t))return;
 await prep(WIKI.map(w=>w.short));
 if(tok!==tokn)return;
 const seen=new Set(),bank=[...PUB.map(p=>({t:TX(p.t),s:p.s,ref:'photo:'+p.path,kind:'bank',path:p.path})),...WIKI.filter(w=>w.img&&/^https:\/\//.test(w.img.src)).map(w=>({t:TX(w.title),s:w.img.src,ref:w.img.src,kind:'url',path:w.img.src}))].filter(p=>p.s&&!seen.has(p.ref)&&seen.add(p.ref)).sort(byT);
@@ -843,14 +853,42 @@ account(){
 const t=T();
 if(!sb){app.innerHTML=`<div class="page"><h1>${t.account}</h1><div class="none">${t.notReady}</div></div>`;return}
 if(!ready){app.innerHTML=`<div class="page"><h1>${t.account}</h1><div class="none">${t.loading}</div></div>`;return}
+if(user&&authMode==='newpw'){
+app.innerHTML=`<div class="page"><h1>${t.newPwT}</h1><form id="f"><label class="field">${t.pass}<input type="password" id="npw" autocomplete="new-password" minlength="6" required aria-describedby="pwh"><small class="hint" id="pwh">${t.pwHint}</small></label><button class="btn solid" type="submit">${ic('password')}${t.savePw}</button><div class="ok" id="ok" role="status"></div></form></div>`;
+$('f').addEventListener('submit',async e=>{
+e.preventDefault();
+const ok=$('ok'),b=e.target.querySelector('button');
+ok.textContent='';b.disabled=true;
+const r=await sb.auth.updateUser({password:$('npw').value});
+b.disabled=false;
+if(r.error){const m=(r.error.message||'').toLowerCase();ok.textContent=r.error.code==='same_password'||r.error.code==='weak_password'||m.includes('password')?t.weakPw:t.err;return}
+authMode='in';pages.account();toast(t.pwSaved,()=>{},null);
+});
+return;
+}
 if(user){
 app.innerHTML=`<div class="page"><h1>${t.account}</h1><p>${t.signedAs}<br><b>${esc(user.email)}</b></p><button id="out" class="btn solid">${ic('sign-out')}${t.signout}</button></div>`;
 $('out').addEventListener('click',()=>sb.auth.signOut());
 return;
 }
+if(authMode==='reset'){
+app.innerHTML=`<div class="page"><h1>${t.resetT}</h1><p>${t.resetBody}</p><form id="f"><label class="field">${t.email}<input type="email" autocomplete="email" required></label><button class="btn solid" type="submit">${t.resetBtn}</button><div class="ok" id="ok" role="status"></div></form><button id="sw" class="btn ghost" type="button">${t.backIn}</button></div>`;
+$('sw').addEventListener('click',()=>{authMode='in';pages.account()});
+$('f').addEventListener('submit',async e=>{
+e.preventDefault();
+const ok=$('ok'),b=e.target.querySelector('button');
+ok.textContent='';b.disabled=true;
+const r=await sb.auth.resetPasswordForEmail(e.target.querySelector('input').value.trim(),{redirectTo:location.origin+location.pathname});
+b.disabled=false;
+ok.textContent=!r.error?t.resetSent:r.error.status===429?t.rate:t.err;
+});
+return;
+}
+if(authMode==='newpw')authMode='in';
 const up=authMode==='up';
-app.innerHTML=`<div class="page"><h1>${up?t.signup:t.signin}</h1><form id="f"><label class="field">${t.email}<input type="email" autocomplete="email" required></label><label class="field">${t.pass}<input type="password" autocomplete="${up?'new-password':'current-password'}" minlength="6" required${up?' aria-describedby="pwh"':''}>${up?`<small class="hint" id="pwh">${t.pwHint}</small>`:''}</label><label class="check"><input type="checkbox" id="rm" checked>${t.remember}</label><button class="btn solid" type="submit">${up?t.signup:t.signin}</button><div class="ok" id="ok" role="status"></div></form><button id="sw" class="btn ghost" type="button">${up?t.haveAcct:t.noAcct}</button></div>`;
+app.innerHTML=`<div class="page"><h1>${up?t.signup:t.signin}</h1><form id="f"><label class="field">${t.email}<input type="email" autocomplete="email" required></label><label class="field">${t.pass}<input type="password" autocomplete="${up?'new-password':'current-password'}" minlength="6" required${up?' aria-describedby="pwh"':''}>${up?`<small class="hint" id="pwh">${t.pwHint}</small>`:''}</label><label class="check"><input type="checkbox" id="rm" checked>${t.remember}</label><button class="btn solid" type="submit">${up?t.signup:t.signin}</button><div class="ok" id="ok" role="status"></div></form>${up?'':`<button id="fg" class="btn ghost" type="button">${t.forgot}</button>`}<button id="sw" class="btn ghost" type="button">${up?t.haveAcct:t.noAcct}</button></div>`;
 $('sw').addEventListener('click',()=>{authMode=up?'in':'up';pages.account()});
+if(!up)$('fg').addEventListener('click',()=>{authMode='reset';pages.account()});
 $('f').addEventListener('submit',async e=>{
 e.preventDefault();
 const[em,pw]=[...e.target.querySelectorAll('input')].map(i=>i.value);
@@ -1185,7 +1223,7 @@ if(!d){d=document.createElement('dialog');d.id='tgd';document.body.appendChild(d
 d.setAttribute('aria-labelledby','tgdh');
 d.innerHTML=`<div class="tgh"><h2 id="tgdh">${t.tagsL}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div><input type="search" id="tgq" placeholder="${esc(t.tagSearch)}" aria-label="${esc(t.tagSearch)}" autocomplete="off"><div class="chips wrap" id="tgl"></div>`;
 const l=[...tagCounts('all')].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-const draw=()=>{const q=$('tgq').value.trim().toLowerCase();const v=l.filter(([x])=>!q||(x+' '+TX(x)).toLowerCase().includes(q));$('tgl').innerHTML=v.length?v.map(([x,n])=>`<a class="chip${x===cur?' on':''}" href="#tag/${encodeURIComponent(x)}"${x===cur?' aria-current="true"':''}>${esc(TX(x))} <small>${n}</small></a>`).join(''):`<p class="hint">${t.none}</p>`};
+const draw=()=>{const q=$('tgq').value.trim().toLowerCase();const v=l.filter(([x])=>!q||(x+' '+TX(x)).toLowerCase().includes(q));$('tgl').innerHTML=v.length?v.map(([x,n])=>`<a class="chip${x===cur?' on':''}" href="${x===cur?'#photos':'#tag/'+encodeURIComponent(x)}"${x===cur?` aria-current="true" aria-label="${esc(t.rmTag.replace('{x}',TX(x)))}"`:''}>${esc(TX(x))} <small>${n}</small>${x===cur?ic('x'):''}</a>`).join(''):`<p class="hint">${t.none}</p>`};
 $('tgq').addEventListener('input',draw);
 draw();
 d.showModal();
@@ -1366,16 +1404,21 @@ if(!langMenu.hidden){setLang(false);langBtn.focus()}
 else if(drawer.classList.contains('open'))setDrawer(false);
 });
 addEventListener('hashchange',route);
+document.addEventListener('wheel',e=>{const c=e.target.closest('.chips:not(.wrap)');if(!c||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;const max=c.scrollWidth-c.clientWidth;if(e.deltaY<0?c.scrollLeft>0:c.scrollLeft<max-1){c.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);e.preventDefault()}},{passive:false});
 nav();renderLang();
 let wikiReady=loadWiki();
 
-if(sb)sb.auth.onAuthStateChange((_e,s)=>{
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+if(sb)sb.auth.onAuthStateChange((ev,s)=>{
+if(ev==='PASSWORD_RECOVERY')authMode='newpw';
 setTimeout(async()=>{
 const nid=s?s.user.id:null;
-if(ready&&nid===(user?user.id:null))return;
+if(ready&&nid===(user?user.id:null)){if(ev==='PASSWORD_RECOVERY')go('account');return}
 await loadUser(s);
 store=null;
 ready=true;
+if(authMode==='newpw'&&user){go('account');return}
+if(user&&nextPage){const n=nextPage;nextPage='';go(n);return}
 route();
 },0);
 });
