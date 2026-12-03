@@ -21,7 +21,7 @@ if(m)m.content=p.contrast?(dark?'#000000':'#ffffff'):(dark?'#0f1a14':'#fbfdfb');
 }
 var tm;
 function save(p){try{localStorage.setItem(k,JSON.stringify(p))}catch{}apply()}
-function set(o){var p=Object.assign(get(),o);save(p);if(A11Y.sync){clearTimeout(tm);tm=setTimeout(function(){A11Y.sync&&A11Y.sync(get())},600)}}
+function set(o){var p=Object.assign(get(),o,{at:Date.now()});save(p);if(A11Y.sync){clearTimeout(tm);tm=setTimeout(function(){A11Y.sync&&A11Y.sync(get())},600)}}
 function load(o){save(Object.assign(get(),o))}
 function stored(){try{return localStorage.getItem(k)}catch{return null}}
 function reset(){try{localStorage.removeItem(k)}catch{}apply()}

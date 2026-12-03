@@ -456,3 +456,12 @@ html:lang(zh){--serif:"Songti SC","Noto Serif SC","PingFang SC",serif}
 .hsb{background:var(--accent);color:var(--on)}
 .hsm{background:rgba(0,0,0,.65);color:#fff;cursor:pointer;min-height:44px}
 .hsx{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:1.125rem}
+.mine{list-style:none;margin:0;padding:0}
+.mine li{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.mine li>.ph{font-size:1.25rem;color:var(--mut)}
+.mine li>span:first-of-type{flex:1;min-width:0;display:flex;flex-direction:column}
+.mine b{color:var(--fg);overflow-wrap:anywhere}
+.mine small{color:var(--mut)}
+.mine .tag{text-transform:capitalize;flex:none}
+.mine .st-approved{color:var(--accent)}
+.mine .st-rejected{background:var(--no-bg);color:var(--no-fg)}

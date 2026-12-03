@@ -250,6 +250,12 @@ Object.assign(A.hi,{tagTopic:'यह पहले से एक विषय ह
 Object.assign(A.tl,{tagTopic:'Paksa na iyan. Piliin ito sa Paksa.'});
 Object.assign(A.ko,{tagTopic:'이미 주제에 있는 단어입니다. 주제에서 선택하세요.'});
 Object.assign(A.zh,{tagTopic:'这已经是一个主题了，请在“主题”中选择。'});
+Object.assign(A.en,{myContrib:'Your contributions',noContrib:'Nothing yet. Photos and articles you send in will show up here with their review status.'});
+Object.assign(A.es,{myContrib:'Tus aportes',noContrib:'Todavía nada. Las fotos y artículos que envíes aparecerán aquí con su estado de revisión.'});
+Object.assign(A.hi,{myContrib:'आपके योगदान',noContrib:'अभी कुछ नहीं। आपकी भेजी तस्वीरें और लेख समीक्षा की स्थिति के साथ यहाँ दिखेंगे।'});
+Object.assign(A.tl,{myContrib:'Iyong mga ambag',noContrib:'Wala pa. Lalabas dito ang mga larawan at artikulong ipinadala mo, kasama ang status ng pagsusuri.'});
+Object.assign(A.ko,{myContrib:'내 기여',noContrib:'아직 없습니다. 보낸 사진과 글이 검토 상태와 함께 여기에 표시됩니다.'});
+Object.assign(A.zh,{myContrib:'我的投稿',noContrib:'还没有投稿。你提交的照片和文章会和审核状态一起显示在这里。'});
 const ICON={council:'bank',photos:'camera',wiki:'book-open'};
 const PICON={account:'user',contribute:'upload-simple','contribute-articles':'article',admin:'shield-check',access:'eye',about:'info',faq:'question'};
 const SECTIONS=['council','photos','wiki'];
@@ -371,8 +377,10 @@ const{data}=await sb.from('profiles').select('is_admin').eq('id',user.id).maybeS
 isAdmin=!!(data&&data.is_admin);
 try{
 const r=await sb.from('user_prefs').select('a11y').eq('id',user.id).maybeSingle();
-if(r.data&&r.data.a11y&&Object.keys(r.data.a11y).length)A11Y.load(r.data.a11y);
-else if(A11Y.stored())A11Y.sync(A11Y.get());
+// newest change wins, so a setting made on this device isn't overwritten by older account prefs on reload
+const sv=r.data&&r.data.a11y,lc=A11Y.stored()?A11Y.get():null;
+if(sv&&Object.keys(sv).length&&(!lc||(sv.at||0)>(lc.at||0)))A11Y.load(sv);
+else if(lc)A11Y.sync(lc);
 }catch{}
 }
 }
@@ -691,7 +699,7 @@ app.innerHTML=`<div class="page"><h1>${t.about}</h1><p>${t.aboutBody}</p></div>`
 },
 faq(){
 const t=T();
-app.innerHTML=`<div class="page"><h1>${t.faq}</h1>`+[1,2,3].map(n=>`<details><summary>${t['q'+n]}</summary><p>${t['a'+n]}</p></details>`).join('')+`</div>`;
+app.innerHTML=`<div class="page"><h1>${t.faq}</h1>`+[1,2,3,4].map(n=>`<details><summary>${t['q'+n]}</summary><p>${t['a'+n]}</p></details>`).join('')+`</div>`;
 },
 async contribute(){
 const t=T(),tok=tokn;
@@ -890,8 +898,14 @@ authMode='in';pages.account();toast(t.pwSaved,()=>{},null);
 return;
 }
 if(user){
-app.innerHTML=`<div class="page"><h1>${t.account}</h1><p>${t.signedAs}<br><b>${esc(user.email)}</b></p><button id="out" class="btn solid">${ic('sign-out')}${t.signout}</button></div>`;
+app.innerHTML=`<div class="page"><h1>${t.account}</h1><p>${t.signedAs}<br><b>${esc(user.email)}</b></p><button id="out" class="btn solid">${ic('sign-out')}${t.signout}</button><h2 class="sec">${t.myContrib}</h2><div id="mc" role="status"><p>${t.loading}</p></div></div>`;
 $('out').addEventListener('click',()=>sb.auth.signOut());
+const tok=tokn,q=tb=>sb.from(tb).select('title,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false});
+Promise.all([q('submissions'),q('article_submissions')]).then(([ph,ar])=>{
+if(tok!==tokn||!$('mc'))return;
+const a=t.ad,rows=[...(ph.data||[]).map(r=>({...r,i:'camera',k:t.photos})),...(ar.data||[]).map(r=>({...r,i:'article',k:t.wiki}))].sort((x,y)=>y.created_at.localeCompare(x.created_at));
+$('mc').innerHTML=rows.length?`<ul class="mine">${rows.map(r=>`<li>${ic(r.i)}<span><b>${esc(r.title)}</b><small>${esc(r.k)} · ${fmt(r.created_at.slice(0,10))}</small></span><span class="tag st-${r.status}">${esc(a[r.status]||r.status)}</span></li>`).join('')}</ul>`:`<p>${t.noContrib}</p>`;
+});
 return;
 }
 if(authMode==='reset'){
