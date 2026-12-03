@@ -354,7 +354,7 @@ let PUB=[],USR=new Set();
 async function loadWiki(){
 if(!sb)return;
 const{data,error}=await sb.from('wiki_articles').select('*').order('title');
-if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,related:r.related||[],photos:r.photos||[],body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
+if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,related:r.related||[],photos:r.photos||[],tags:[...new Set((r.tags||[]).map(x=>x.toLowerCase()))].filter(x=>!isTopic(x)),body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
 const ph=await sb.from('submissions').select('title,caption,cat,photo_path,tags,related,lat,lng').eq('status','approved').order('created_at',{ascending:false});
 const rows=ph.data||[];
 const su=rows.length?await sb.storage.from('submissions').createSignedUrls(rows.map(r=>r.photo_path),3600):{data:[]};
@@ -501,7 +501,7 @@ const bindGal=(el,list)=>el.addEventListener('click',e=>{const b=e.target.closes
 const tagL=x=>{const s=TX(x);return s.charAt(0).toLocaleUpperCase()+s.slice(1)};
 const STARTER_TAGS=['accessibility','bike lanes','bus stops','crosswalks','flooding','historic','housing','lighting','parking','playground','rail','riverfront','sidewalks','stormwater','storefronts','street trees','traffic','vacant lot'];
 const isTopic=x=>CATS.some(c=>c.id===x)||Object.values(L).some(l=>l.cats.slice(0,6).some(n=>n.toLowerCase()===x));
-const tagCounts=cat=>{const m=new Map();PUB.filter(p=>!cat||cat==='all'||p.cat===cat).forEach(p=>p.tags.forEach(x=>m.set(x,(m.get(x)||0)+1)));return m};
+const tagCounts=cat=>{const m=new Map();[...PUB,...WIKI.map(w=>({cat:w.cat,tags:w.tags||[]}))].filter(p=>!cat||cat==='all'||p.cat===cat).forEach(p=>p.tags.forEach(x=>m.set(x,(m.get(x)||0)+1)));return m};
 const byT=(a,b)=>a.t.localeCompare(b.t,lang,{sensitivity:'base',numeric:true});
 function showPhoto(o){
 let d=$('lb');
@@ -549,6 +549,38 @@ tst.querySelector('button').onclick=()=>{clearTimeout(undoT.tm);undoT=null;hideT
 }
 addEventListener('pagehide',flushUndo);
 
+const tagField=t=>`<div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div>`;
+// tag chips + suggestions for the contribute forms; get() also commits any half-typed tag
+function tagInput(t){
+let tags=[];
+const tl=()=>{
+$('ptl').innerHTML=tags.map((x,n)=>`<button type="button" class="tag rm" data-n="${n}" aria-label="${esc(t.rmTag.replace('{x}',tagL(x)))}">${esc(tagL(x))}${ic('x')}</button>`).join('');
+$('ptg').textContent=t.tagHint.replace('{n}',5)+' · '+tags.length+'/5';
+};
+const addTag=raw=>{
+const v=raw.trim().toLowerCase().replace(/\s+/g,' ').slice(0,24);
+if(!v||tags.includes(v))return;
+if(isTopic(v)){$('ptg').textContent=t.tagTopic;$('ptg').classList.add('warn');return}
+if(tags.length>=5){$('ptg').textContent=t.tagMax;$('ptg').classList.add('warn');return}
+tags.push(v);$('ptg').classList.remove('warn');tl();
+};
+const ts=()=>{
+const q=$('ptag').value.trim().toLowerCase();
+const l=[...new Map([...STARTER_TAGS.map(x=>[x,0]),...tagCounts()])].filter(([x])=>!tags.includes(x)&&(!q||(x+' '+TX(x)).toLowerCase().includes(q))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6);
+$('pts').innerHTML=tags.length>=5?'':l.map(([x])=>`<button type="button" class="opt" data-t="${esc(x)}"><b>${esc(tagL(x))}</b></button>`).join('');
+};
+$('pts').addEventListener('pointerdown',e=>e.preventDefault());
+$('pts').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){addTag(b.dataset.t);$('ptag').value='';ts()}});
+$('ptag').addEventListener('input',ts);
+$('ptag').addEventListener('focus',ts);
+$('ptag').addEventListener('blur',()=>setTimeout(()=>{const p=$('pts');if(p)p.innerHTML=''},150));
+tl();
+$('ptag').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();addTag($('ptag').value);$('ptag').value=''}});
+$('ptag').addEventListener('input',e=>{const v=e.target.value;if(v.includes(',')){v.split(',').forEach(addTag);e.target.value=''}});
+$('ptag').addEventListener('blur',e=>{addTag(e.target.value);e.target.value=''});
+$('ptl').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){tags.splice(+b.dataset.n,1);$('ptg').classList.remove('warn');tl()}});
+return{get:()=>{addTag($('ptag').value);$('ptag').value='';return tags},reset:()=>{tags=[];tl()}};
+}
 const views={
 async council(){
 const t=T(),tok=tokn;
@@ -568,8 +600,8 @@ cat=tag||!cat?'all':cat;
 await prep([...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...WIKI.filter(w=>w.img).flatMap(w=>[w.title,w.short])]);
 if(tok!==tokn)return;
 const com=PUB.map(mkCom);
-const wk=WIKI.filter(w=>w.img&&w.id!==skip).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:[],cat:w.cat,h:'#wiki/'+w.id}));
-const all=(tag?com.filter(p=>(p.tags||[]).includes(tag)):[...com,...wk].filter(p=>cat==='all'||p.cat===cat)).sort(byT);
+const wk=WIKI.filter(w=>w.img&&w.id!==skip).map(w=>({t:TX(w.title),b:TX(w.short),s:w.img.src,tags:w.tags||[],cat:w.cat,h:'#wiki/'+w.id}));
+const all=(tag?[...com,...wk].filter(p=>(p.tags||[]).includes(tag)):[...com,...wk].filter(p=>cat==='all'||p.cat===cat)).sort(byT);
 const on=id=>!tag&&id===cat;
 app.innerHTML=`<div class="th"><h1>${t.photos}</h1><a class="btn" href="#contribute">${ic('plus')}${t.addPhoto}</a></div><div class="fbar"><div class="chips" id="pch">`+['all',...CATS.map(c=>c.id)].map(id=>`<a class="chip${on(id)?' on':''}" href="#photos${id==='all'?'':'/'+id}"${on(id)?' aria-current="true"':''}>${nameOf(id)}</a>`).join('')+(tag?`<a class="chip on" id="tsel" href="#photos" aria-label="${esc(t.rmTag.replace('{x}',tagL(tag)))}">${ic('tag')}${esc(tagL(tag))}${ic('x')}</a>`:'')+(tagCounts('all').size?`<button class="chip" id="mt" type="button" aria-haspopup="dialog">${ic('sliders-horizontal')}${t.moreTags}</button>`:'')+`</div>${viewSw('photos')}</div>`+(all.length?`<div class="gal" id="gal">${all.map(tile).join('')}</div>`:tag||cat!=='all'?`<div class="none"><p>${tag?t.noTagged:t.noCat}</p><a class="btn" href="#photos">${ic('camera')}${t.photos}</a></div>`:`<div class="none"><p>${t.firstPhoto}</p><a class="btn" href="#contribute">${ic('upload-simple')}${t.contribute}</a></div>`);
 const sel=$('tsel')||$('pch').querySelector('.on');if(sel)$('pch').scrollLeft=sel.offsetLeft-$('pch').offsetLeft-16;
@@ -636,7 +668,7 @@ const mt=dd.err?[]:dd.meetings.filter(m=>dd.links.some(l=>l.meeting_id===m.id&&l
 await prep([w.title,w.short,w.img?.alt,...bodyText(w.body),...rel.flatMap(x=>[x.title,x.short]),...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...mt.map(m=>m.title)]);
 if(tok!==tokn)return;
 document.title=TX(w.title)+' · Our Streets Trenton';
-app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p><div class="actions"><a class="btn" href="#photos/${w.cat}/${encodeURIComponent(w.id)}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
+app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p>${(w.tags||[]).length?`<div class="tags">${w.tags.map(x=>`<a class="tag" href="#tag/${encodeURIComponent(x)}">${ic('tag')}${esc(tagL(x))}</a>`).join('')}</div>`:''}<div class="actions"><a class="btn" href="#photos/${w.cat}/${encodeURIComponent(w.id)}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
 if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'','#council/'+m.id,null,'sm')).join(''));
 if(ph.length)bindGal($('ag'),ph);
 bindInl(app.querySelector('article'));
@@ -663,11 +695,12 @@ const t=T(),tok=tokn;
 if(gate(t))return;
 await prep([...WIKI.map(w=>w.short),...PUB.flatMap(p=>p.tags),...STARTER_TAGS]);
 if(tok!==tokn)return;
-app.innerHTML=`<div class="page"><h1>${t.contribute}</h1><p>${t.contribBody}</p><form id="f"><label class="field">${t.photoF}<span class="drop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" accept="image/*" required></span><small class="hint">${t.photoHint}</small></label><label class="field">${t.topicF}<select id="pc">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="ptitle" required maxlength="120" aria-describedby="ptc" placeholder="${esc(t.titleEx)}"><small class="hint" id="ptc"></small></label><label class="field">${t.capF}<input type="text" id="pcap" maxlength="300" aria-describedby="pcc" placeholder="${esc(t.capEx)}"><small class="hint" id="pcc"></small></label><div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh">${t.relHint}</small></fieldset><div class="field"><span id="plocL">${t.locF}</span><small class="hint" id="ploc" role="status">${t.locNone}</small><div class="locb" role="group" aria-labelledby="plocL"><button class="btn" type="button" id="plme">${ic('crosshair')}${t.locMe}</button><button class="btn" type="button" id="plpick">${ic('map-pin')}${t.locPick}</button><button class="btn icon" type="button" id="plx" hidden aria-label="${esc(t.locRm)}">${ic('x')}</button></div></div><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
+app.innerHTML=`<div class="page"><h1>${t.contribute}</h1><p>${t.contribBody}</p><form id="f"><label class="field">${t.photoF}<span class="drop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" accept="image/*" required></span><small class="hint">${t.photoHint}</small></label><label class="field">${t.topicF}<select id="pc">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="ptitle" required maxlength="120" aria-describedby="ptc" placeholder="${esc(t.titleEx)}"><small class="hint" id="ptc"></small></label><label class="field">${t.capF}<input type="text" id="pcap" maxlength="300" aria-describedby="pcc" placeholder="${esc(t.capEx)}"><small class="hint" id="pcc"></small></label>${tagField(t)}<fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh">${t.relHint}</small></fieldset><div class="field"><span id="plocL">${t.locF}</span><small class="hint" id="ploc" role="status">${t.locNone}</small><div class="locb" role="group" aria-labelledby="plocL"><button class="btn" type="button" id="plme">${ic('crosshair')}${t.locMe}</button><button class="btn" type="button" id="plpick">${ic('map-pin')}${t.locPick}</button><button class="btn icon" type="button" id="plx" hidden aria-label="${esc(t.locRm)}">${ic('x')}</button></div></div><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
 const counter=(i,o,n)=>{const u=()=>{const l=i.value.length;o.textContent=t.maxC.replace('{n}',n)+' · '+l+'/'+n;o.classList.toggle('warn',l>=n)};i.addEventListener('input',u);u()};
 counter($('ptitle'),$('ptc'),120);
 counter($('pcap'),$('pcc'),300);
-let tags=[],rel=new Set();
+let rel=new Set();
+const tg=tagInput(t);
 const rl=()=>{
 const q=$('prs').value.trim().toLowerCase();
 $('prc').innerHTML=[...rel].map(id=>{const w=WIKI.find(x=>x.id===id);return w?`<button type="button" class="tag rm" data-id="${esc(id)}" aria-label="${esc(t.rmTag.replace('{x}',TX(w.title)))}">${esc(TX(w.title))}${ic('x')}</button>`:''}).join('');
@@ -684,32 +717,6 @@ $('prr').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b
 $('prc').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){rel.delete(b.dataset.id);rl()}});
 $('pc').addEventListener('change',rl);
 rl();
-const tl=()=>{
-$('ptl').innerHTML=tags.map((x,n)=>`<button type="button" class="tag rm" data-n="${n}" aria-label="${esc(t.rmTag.replace('{x}',tagL(x)))}">${esc(tagL(x))}${ic('x')}</button>`).join('');
-$('ptg').textContent=t.tagHint.replace('{n}',5)+' · '+tags.length+'/5';
-};
-const addTag=raw=>{
-const v=raw.trim().toLowerCase().replace(/\s+/g,' ').slice(0,24);
-if(!v||tags.includes(v))return;
-if(isTopic(v)){$('ptg').textContent=t.tagTopic;$('ptg').classList.add('warn');return}
-if(tags.length>=5){$('ptg').textContent=t.tagMax;$('ptg').classList.add('warn');return}
-tags.push(v);$('ptg').classList.remove('warn');tl();
-};
-const ts=()=>{
-const q=$('ptag').value.trim().toLowerCase();
-const l=[...new Map([...STARTER_TAGS.map(x=>[x,0]),...tagCounts()])].filter(([x])=>!tags.includes(x)&&(!q||(x+' '+TX(x)).toLowerCase().includes(q))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6);
-$('pts').innerHTML=tags.length>=5?'':l.map(([x])=>`<button type="button" class="opt" data-t="${esc(x)}"><b>${esc(tagL(x))}</b></button>`).join('');
-};
-$('pts').addEventListener('pointerdown',e=>e.preventDefault());
-$('pts').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){addTag(b.dataset.t);$('ptag').value='';ts()}});
-$('ptag').addEventListener('input',ts);
-$('ptag').addEventListener('focus',ts);
-$('ptag').addEventListener('blur',()=>setTimeout(()=>{const p=$('pts');if(p)p.innerHTML=''},150));
-tl();
-$('ptag').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();addTag($('ptag').value);$('ptag').value=''}});
-$('ptag').addEventListener('input',e=>{const v=e.target.value;if(v.includes(',')){v.split(',').forEach(addTag);e.target.value=''}});
-$('ptag').addEventListener('blur',e=>{addTag(e.target.value);e.target.value=''});
-$('ptl').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){tags.splice(+b.dataset.n,1);$('ptg').classList.remove('warn');tl()}});
 const bad=file=>!file||!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5242880;
 const why=file=>file&&file.size>5242880?t.big:t.fmt;
 const sub=$('f').querySelector('button[type=submit]');
@@ -752,7 +759,7 @@ try{
 if(pend)await pend;
 const file=await shrink(raw);
 if(bad(file)){ok.textContent=why(file);return}
-addTag($('ptag').value);$('ptag').value='';
+const tags=tg.get();
 const title=$('ptitle').value.trim(),caption=$('pcap').value.trim();
 const path=crypto.randomUUID()+'-'+file.name.replace(/[^\w.-]/g,'_');
 const up=await sb.storage.from('submissions').upload(path,file);
@@ -760,7 +767,7 @@ if(up.error){const m=up.error.message||'';ok.textContent=upErr(m,t);console.warn
 const r=await sb.from('submissions').insert({title,caption:caption||null,cat:$('pc').value,photo_path:path,...(loc?{lat:+loc.lat.toFixed(4),lng:+loc.lng.toFixed(4)}:{}),...(tags.length?{tags}:{}),...(rel.size?{related:[...rel]}:{})});
 if(r.error){await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;return}
 ok.textContent=t.thanks;
-f.reset();tags=[];rel=new Set();tl();rl();setLoc(null);$('pprev').hidden=true;
+f.reset();tg.reset();rel=new Set();rl();setLoc(null);$('pprev').hidden=true;
 }catch{ok.textContent=t.err}
 finally{busy=false;sub.disabled=false}
 });
@@ -768,13 +775,14 @@ finally{busy=false;sub.disabled=false}
 async 'contribute-articles'(){
 const t=T(),tok=tokn;
 if(gate(t))return;
-await prep(WIKI.map(w=>w.short));
+await prep([...WIKI.map(w=>w.short),...STARTER_TAGS,...PUB.flatMap(p=>p.tags)]);
 if(tok!==tokn)return;
 const seen=new Set(),bank=[...PUB.map(p=>({t:TX(p.t),s:p.s,ref:'photo:'+p.path,kind:'bank',path:p.path})),...WIKI.filter(w=>w.img&&/^https:\/\//.test(w.img.src)).map(w=>({t:TX(w.title),s:w.img.src,ref:w.img.src,kind:'url',path:w.img.src}))].filter(p=>p.s&&!seen.has(p.ref)&&seen.add(p.ref)).sort(byT);
-app.innerHTML=`<div class="page"><h1>${t['contribute-articles']}</h1><p>${t.artBody}</p><form id="f"><label class="field">${t.topicF}<select id="ac">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="atitle" required maxlength="80" aria-describedby="atc"><small class="hint" id="atc"></small></label><label class="field">${t.shortF}<input type="text" id="ashort" required maxlength="200" aria-describedby="asc" placeholder="${esc(t.shortEx)}"><small class="hint" id="asc"></small></label><div class="field"><span id="heroL">${t.heroF}</span><span class="drop" id="hdrop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" id="hfile" accept="image/*" aria-labelledby="heroL"></span><div class="hsel" id="hsel" aria-live="polite"></div>${bank.length?`<button class="btn ghost" type="button" id="hbrowse" aria-haspopup="dialog">${ic('images')}${t.heroBrowse}</button>`:''}<small class="hint" id="hhint">${t.heroHint}</small></div><label class="field">${t.artBodyF}<textarea id="abody" rows="10" required maxlength="3000" aria-describedby="abc"></textarea><small class="hint" id="abc"></small></label><fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh"></small></fieldset><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
+app.innerHTML=`<div class="page"><h1>${t['contribute-articles']}</h1><p>${t.artBody}</p><form id="f"><label class="field">${t.topicF}<select id="ac">${CATS.map(c=>`<option value="${c.id}">${nameOf(c.id)}</option>`).join('')}</select></label><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="field">${t.titleF}<input type="text" id="atitle" required maxlength="80" aria-describedby="atc"><small class="hint" id="atc"></small></label><label class="field">${t.shortF}<input type="text" id="ashort" required maxlength="200" aria-describedby="asc" placeholder="${esc(t.shortEx)}"><small class="hint" id="asc"></small></label><div class="field"><span id="heroL">${t.heroF}</span><span class="drop" id="hdrop"><img id="pprev" alt="" hidden>${ic('camera-plus')}<input type="file" id="hfile" accept="image/*" aria-labelledby="heroL"></span><div class="hsel" id="hsel" aria-live="polite"></div>${bank.length?`<button class="btn ghost" type="button" id="hbrowse" aria-haspopup="dialog">${ic('images')}${t.heroBrowse}</button>`:''}<small class="hint" id="hhint">${t.heroHint}</small></div><label class="field">${t.artBodyF}<textarea id="abody" rows="10" required maxlength="3000" aria-describedby="abc"></textarea><small class="hint" id="abc"></small></label>${tagField(t)}<fieldset class="field rels"><legend>${t.relF}</legend><input type="text" id="prs" role="combobox" aria-expanded="false" aria-controls="prr" aria-autocomplete="list" autocomplete="off" placeholder="${esc(t.relPh)}"><div id="prc" class="tags"></div><div id="prr" class="sug" role="listbox"></div><small class="hint" id="prh"></small></fieldset><button class="btn solid" type="submit">${t.submit}</button><div class="ok" id="ok" role="status"></div></form></div>`;
 const counter=(i,o,n)=>{const u=()=>{const l=i.value.length;o.textContent=t.maxC.replace('{n}',n)+' · '+l+'/'+n;o.classList.toggle('warn',l>=n)};i.addEventListener('input',u);u()};
 counter($('atitle'),$('atc'),80);counter($('ashort'),$('asc'),200);counter($('abody'),$('abc'),3000);
 let rel=new Set(),picks=[];
+const tg=tagInput(t);
 const rl=()=>{
 const q=$('prs').value.trim().toLowerCase();
 $('prc').innerHTML=[...rel].map(id=>{const w=WIKI.find(x=>x.id===id);return w?`<button type="button" class="tag rm" data-id="${esc(id)}" aria-label="${esc(t.rmTag.replace('{x}',TX(w.title)))}">${esc(TX(w.title))}${ic('x')}</button>`:''}).join('');
@@ -851,10 +859,11 @@ const up=await sb.storage.from('submissions').upload(path,file);
 if(up.error){const m=up.error.message||'';ok.textContent=upErr(m,t);console.warn(m);path='';return}
 kind='upload';
 }
-const r=await sb.from('article_submissions').insert({cat:$('ac').value,title:$('atitle').value.trim().replace(/\s+/g,' '),short:$('ashort').value.trim(),body:$('abody').value.trim(),img_path:path,img_kind:kind,...(extra.length?{extra}:{}),...(rel.size?{related:[...rel]}:{})});
+const tags=tg.get();
+const r=await sb.from('article_submissions').insert({...(tags.length?{tags}:{}),cat:$('ac').value,title:$('atitle').value.trim().replace(/\s+/g,' '),short:$('ashort').value.trim(),body:$('abody').value.trim(),img_path:path,img_kind:kind,...(extra.length?{extra}:{}),...(rel.size?{related:[...rel]}:{})});
 if(r.error){if(kind==='upload')await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;console.warn(r.error.message);return}
 ok.textContent=t.artThanks;
-f.reset();rel=new Set();picks=[];rl();showPv('');drawPicks();
+f.reset();tg.reset();rel=new Set();picks=[];rl();showPv('');drawPicks();
 ['atitle','ashort','abody'].forEach(i=>$(i).dispatchEvent(new Event('input')));
 }catch{ok.textContent=t.err}
 finally{busy=false;sub.disabled=false}
@@ -951,6 +960,7 @@ app.innerHTML=`<div class="page"><h1>${a.admin}</h1>
 <label class="field">${a.title}<input type="text" id="wt" required maxlength="80" aria-describedby="wurl"><small class="hint" id="wurl"></small></label>
 <label class="field">${a.shortS}<input type="text" id="ws" required></label>
 <label class="field">${a.bodyF}<textarea id="wbd" rows="8" required aria-describedby="wbh"></textarea></label><div class="imgrow"><button class="btn" type="button" data-img="wbd">${ic('image')}${a.insImg}</button><small class="hint" id="wbh">${a.imgHelp}</small></div>
+<label class="field">${a.tagsCsv}<input type="text" id="wtg"></label>
 <label class="field">${a.imgUrl}<input type="url" id="wimg"></label>
 <label class="field">${a.imgCr}<input type="text" id="wcr"></label>
 <label class="field">${a.imgAlt}<input type="text" id="wal"></label>
@@ -1097,7 +1107,7 @@ const key=$('wkey').value;
 const title=$('wt').value.trim().replace(/\s+/g,' '),id=slug(title);
 if(!id){$('wok').textContent=a.badTitle;return}
 if(WIKI.some(w=>w.id!==key&&(w.id===id||w.title.toLowerCase()===title.toLowerCase()))){$('wok').textContent=a.dupTitle;$('wt').focus();return}
-const p={id,cat:$('wc').value,title,short:$('ws').value.trim(),body:$('wbd').value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean),img_src:$('wimg').value.trim()||null,img_credit:$('wcr').value.trim()||null,img_alt:$('wal').value.trim()||null};
+const p={id,cat:$('wc').value,title,short:$('ws').value.trim(),body:$('wbd').value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean),img_src:$('wimg').value.trim()||null,img_credit:$('wcr').value.trim()||null,img_alt:$('wal').value.trim()||null,tags:[...new Set($('wtg').value.split(',').map(x=>x.trim().toLowerCase().slice(0,24)).filter(x=>x&&!isTopic(x)))].slice(0,5)};
 const r=key?await sb.from('wiki_articles').update(p).eq('id',key):await sb.from('wiki_articles').insert(p);
 if(r.error){$('wok').textContent=r.error.code==='23505'?a.dupTitle:a.couldNot+r.error.message;return}
 if(key&&key!==id){const{data:rs}=await sb.from('submissions').select('id,related').contains('related',[key]);for(const x of rs||[])await sb.from('submissions').update({related:x.related.map(v=>v===key?id:v)}).eq('id',x.id)}
@@ -1112,7 +1122,7 @@ const b=e.target.closest('button');
 if(!b)return;
 if(b.dataset.we){
 const w=WIKI.find(x=>x.id===b.dataset.we);
-$('wkey').value=w.id;$('wc').value=w.cat;$('wt').value=w.title;$('ws').value=w.short;$('wbd').value=paras(w.body).join('\n\n');$('wimg').value=w.img?.src||'';$('wcr').value=w.img?.credit||'';$('wal').value=w.img?.alt||'';wu();
+$('wkey').value=w.id;$('wc').value=w.cat;$('wt').value=w.title;$('ws').value=w.short;$('wbd').value=paras(w.body).join('\n\n');$('wimg').value=w.img?.src||'';$('wcr').value=w.img?.credit||'';$('wal').value=w.img?.alt||'';$('wtg').value=(w.tags||[]).join(', ');wu();
 $('wx').hidden=false;$('wok').textContent='';$('wfh').textContent=a.editW;
 window.scrollTo(0,0);
 }else if(b.dataset.wd){
@@ -1204,7 +1214,7 @@ if(up.error){b.disabled=false;fail(up);return}
 src=sb.storage.from('media').getPublicUrl(mp).data.publicUrl;
 }
 const xs=(s.extra||[]).filter(u=>/^(photo:|https:\/\/)/.test(u));
-const row={id:wid,cat:s.cat,title:s.title,short:s.short,body:paras(s.body),...(xs.length?{photos:xs}:{}),img_src:src,img_credit:s.img_kind==='url'?((WIKI.find(w=>w.img&&w.img.src===src)||{}).img||{}).credit||null:null,img_alt:s.title,related:s.related||[]};
+const row={id:wid,cat:s.cat,title:s.title,short:s.short,body:paras(s.body),...(xs.length?{photos:xs}:{}),img_src:src,img_credit:s.img_kind==='url'?((WIKI.find(w=>w.img&&w.img.src===src)||{}).img||{}).credit||null:null,img_alt:s.title,related:s.related||[],...(s.tags&&s.tags.length?{tags:s.tags}:{})};
 const r=await sb.from('wiki_articles').insert(row);
 if(r.error){if(mp)await sb.storage.from('media').remove([mp]);b.disabled=false;fail(r);return}
 if(fail(await sb.from('article_submissions').update({status:'approved'}).eq('id',s.id))){b.disabled=false;return}
@@ -1253,7 +1263,7 @@ const q=$('q');
 const res=$('res');
 const items=[
 ...PUB.map(p=>({cat:p.cat,t:TX(p.t),k:t.photo,b:p.b?TX(p.b):'',h:null,s:p.s,user:true,tags:p.tags,rel:relOf(p.rel)})),
-...WIKI.map(w=>({cat:w.cat,t:TX(w.title),k:t.article,b:TX(w.short),h:'#wiki/'+w.id,s:w.img?.src})),
+...WIKI.map(w=>({cat:w.cat,tags:w.tags||[],t:TX(w.title),k:t.article,b:TX(w.short),h:'#wiki/'+w.id,s:w.img?.src})),
 ...MT.map(m=>({cats:dd.links.filter(l=>l.meeting_id===m.id).map(l=>(WIKI.find(w=>w.id===l.article_id)||{}).cat),t:TX(m.title),k:t.meeting+' · '+fmt(m.meeting_date),b:TX(plain(m.body)),h:'#council/'+m.id,ic:'bank'}))
 ].sort(byT);
 const drawTags=s=>{
