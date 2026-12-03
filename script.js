@@ -827,7 +827,7 @@ showPv(fl?URL.createObjectURL(fl):'');
 });
 const openBank=()=>{
 const d=document.createElement('dialog');d.id='pbd';d.setAttribute('aria-labelledby','pbh');
-d.innerHTML=`<div class="tgh"><h2 id="pbh">${t.bankT}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div><p class="hint">${t.bankHint}</p><div class="pbg">${bank.map((p,i)=>`<button type="button" class="pbt" data-i="${i}" aria-pressed="false" aria-label="${esc(p.t)}">${pic(p.s,300,'',' loading="lazy"')}<span class="ck">${ic('check')}</span></button>`).join('')}</div><div class="pbbar"><button class="btn solid" type="button" id="pbok" disabled>${t.bankUse}</button></div>`;
+d.innerHTML=`<div class="tgh"><h2 id="pbh">${t.bankT}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div><p class="hint">${t.bankHint}</p><div class="pbg">${bank.map((p,i)=>`<button type="button" class="pbt" data-i="${i}" aria-pressed="false" aria-label="${esc(p.t)}"><span class="pbi">${pic(p.s,300,'',' loading="lazy"')}<span class="ck">${ic('check')}</span></span><span class="pbn" aria-hidden="true">${esc(p.t)}</span></button>`).join('')}</div><div class="pbbar"><button class="btn solid" type="button" id="pbok" disabled>${t.bankUse}</button></div>`;
 document.body.appendChild(d);
 let sel=picks.map(p=>bank.indexOf(p)).filter(i=>i>=0);
 const go=d.querySelector('#pbok');
@@ -1028,7 +1028,7 @@ const d=document.createElement('dialog');d.id='imd';d.setAttribute('aria-labelle
 const bank=PUB.slice().sort(byT);
 d.innerHTML=`<div class="tgh"><h2 id="imdh">${a.insImg}</h2><button class="btn icon" type="button" data-x aria-label="${esc(t.close)}">${ic('x')}</button></div>
 <label class="field">${a.imgUp}<input type="file" id="imf" accept="image/*"></label>
-${bank.length?`<p class="hint">${a.imgBank}</p><div class="imgpick" id="imp">${bank.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(p.t)}">${pic(p.s,300,'',' loading="lazy"')}</button>`).join('')}</div>`:''}
+${bank.length?`<p class="hint">${a.imgBank}</p><div class="imgpick" id="imp">${bank.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(p.t)}"><span class="pbi">${pic(p.s,300,'',' loading="lazy"')}</span><span class="pbn" aria-hidden="true">${esc(p.t)}</span></button>`).join('')}</div>`:''}
 <label class="field">${a.imgAltF}<input type="text" id="ima" maxlength="200"></label>
 <label class="field">${a.imgCapF}<input type="text" id="imc" maxlength="200"></label>
 <div class="ok" id="imo" role="status"></div>
