@@ -363,8 +363,11 @@ const{data,error}=await sb.from('wiki_articles').select('*').order('title');
 if(!error&&data)WIKI=data.map(r=>({id:r.id,cat:r.cat,title:r.title,short:r.short,related:r.related||[],photos:r.photos||[],tags:[...new Set((r.tags||[]).map(x=>x.toLowerCase()))].filter(x=>!isTopic(x)),body:r.body,img:r.img_src?{src:r.img_src,credit:r.img_credit||'',alt:r.img_alt||''}:null}));
 const ph=await sb.from('submissions').select('title,caption,cat,photo_path,tags,related,lat,lng').eq('status','approved').order('created_at',{ascending:false});
 const rows=ph.data||[];
-const su=rows.length?await sb.storage.from('submissions').createSignedUrls(rows.map(r=>r.photo_path),3600):{data:[]};
+const ext=p=>/^https?:\/\//.test(p||'');
+const own=rows.filter(r=>!ext(r.photo_path));
+const su=own.length?await sb.storage.from('submissions').createSignedUrls(own.map(r=>r.photo_path),3600):{data:[]};
 const urls=new Map((su.data||[]).map(u=>[u.path,u.signedUrl]));
+rows.filter(r=>ext(r.photo_path)).forEach(r=>urls.set(r.photo_path,r.photo_path));
 PUB=rows.filter(r=>urls.get(r.photo_path)).map(r=>({path:r.photo_path,cat:r.cat||'all',t:r.title,b:r.caption||'',tags:[...new Set((r.tags||[]).map(x=>x.toLowerCase()))].filter(x=>!isTopic(x)),rel:r.related||[],s:urls.get(r.photo_path),lat:r.lat??null,lng:r.lng??null}));
 USR=new Set(PUB.flatMap(p=>[p.t,p.b,...p.tags]));
 }
@@ -1175,7 +1178,7 @@ const id=b.dataset.sv||b.dataset.se||b.dataset.sa||b.dataset.sr||b.dataset.sd;
 const s=S.find(x=>x.id===id);
 if(!s)return;
 if(b.dataset.sv){
-const{data}=await sb.storage.from('submissions').createSignedUrl(s.photo_path,300);
+const{data}=/^https?:\/\//.test(s.photo_path||'')?{data:{signedUrl:s.photo_path}}:await sb.storage.from('submissions').createSignedUrl(s.photo_path,300);
 showPhoto({t:s.title,b:s.caption||'',s:data?data.signedUrl:'',cat:s.cat,plain:true,lat:s.lat,lng:s.lng,tags:s.tags||[],rel:relOf(s.related),meta:[a.status+(a[s.status]||s.status),a.topicL+nameOf(s.cat&&CATS.some(c=>c.id===s.cat)?s.cat:'all'),a.submitted+new Date(s.created_at).toLocaleString(lang)]});
 }else if(b.dataset.se){
 $('sid').value=s.id;$('sc').value=s.cat||CATS[0].id;$('st').value=s.title;$('sp').value=s.caption||'';$('stg').value=(s.tags||[]).join(', ');
