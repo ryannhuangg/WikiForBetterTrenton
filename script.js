@@ -327,20 +327,24 @@ const t=out.join(' ').trim();
 if(t)TC[k]=t;
 }catch{}
 }
+const tried=new Set();
+const saveTC=()=>{try{let s=JSON.stringify(TC);if(s.length>900000){TC={};s='{}'}localStorage.setItem('tc',s)}catch{}};
 async function prep(list){
 const l=lang;
-const all=l==='en'?list.filter(s=>USR.has(s)):[...list,...WIKI.map(w=>w.title)];
-const todo=[...new Set(all.filter(s=>s&&!TC[l+'|'+s]))];
+// in English only user text with non-ASCII letters (likely another language) is sent, which keeps the free translator under its rate limit
+const all=l==='en'?list.filter(s=>USR.has(s)&&/[^\x00-\x7f]/.test(s)):[...list,...WIKI.map(w=>w.title)];
+// each string is requested once per session, so a slow or rate-limited translator only delays the first render
+const todo=[...new Set(all.filter(s=>s&&!TC[l+'|'+s]&&!tried.has(l+'|'+s)))];
 if(!todo.length)return;
-app.innerHTML=`<div class="none">${T().loading}</div>`;
+todo.forEach(s=>tried.add(l+'|'+s));
 let i=0;
 const worker=async()=>{while(i<todo.length)await trOne(l,todo[i++])};
-await Promise.race([Promise.all(Array.from({length:6},worker)),new Promise(r=>setTimeout(r,6000))]);
-try{
-let s=JSON.stringify(TC);
-if(s.length>900000){TC={};s='{}'}
-localStorage.setItem('tc',s);
-}catch{}
+const done=Promise.all(Array.from({length:6},worker)).then(saveTC);
+// English only translates the odd non-English submission, so it never holds up the page
+if(l==='en')return;
+app.innerHTML=`<div class="none">${T().loading}</div>`;
+await Promise.race([done,new Promise(r=>setTimeout(r,6000))]);
+saveTC();
 }
 const fmt=d=>{const[y,m,x]=d.split('-').map(Number);return new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',day:'numeric'}).format(new Date(y,m-1,x))};
 
@@ -550,16 +554,18 @@ function flushUndo(){if(!undoT)return;clearTimeout(undoT.tm);const c=undoT.commi
 function toast(msg,undo,commit){
 flushUndo();
 const t=T();
-tst.innerHTML=`<span>${esc(msg)}</span><button type="button" class="btn">${ic('arrow-counter-clockwise')}${t.undo}</button>`;
+tst.innerHTML=`<span>${esc(msg)}</span>`+(undo?`<button type="button" class="btn">${ic('arrow-counter-clockwise')}${t.undo}</button>`:'');
 tst.hidden=false;
 const arm=()=>{clearTimeout(undoT.tm);undoT.tm=setTimeout(flushUndo,7000)};
 undoT={commit,tm:0};arm();
 tst.onmouseenter=tst.onfocusin=()=>clearTimeout(undoT&&undoT.tm);
 tst.onmouseleave=tst.onfocusout=e=>{if(undoT&&!tst.contains(e.relatedTarget))arm()};
-tst.querySelector('button').onclick=()=>{clearTimeout(undoT.tm);undoT=null;hideT();undo()};
+if(undo)tst.querySelector('button').onclick=()=>{clearTimeout(undoT.tm);undoT=null;hideT();undo()};
 }
 addEventListener('pagehide',flushUndo);
 
+let keep=null;
+const refill=()=>{for(const[id,v]of keep||[]){const i=$(id);if(i){i.value=v;i.dispatchEvent(new Event(i.tagName==='SELECT'?'change':'input'))}}keep=null};
 const tagField=t=>`<div class="field"><label for="ptag">${t.tagsF}</label><input type="text" id="ptag" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="ptg" placeholder="${esc(t.tagPh)}"><div id="ptl" class="tags"></div><div id="pts" class="sug"></div><small class="hint" id="ptg"></small></div>`;
 // tag chips + suggestions for the contribute forms; get() also commits any half-typed tag
 function tagInput(t){
@@ -589,7 +595,7 @@ $('ptag').addEventListener('input',ts);
 $('ptag').addEventListener('focus',ts);
 $('ptag').addEventListener('blur',()=>setTimeout(()=>{const p=$('pts');if(p)p.innerHTML=''},150));
 tl();
-$('ptag').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();addTag($('ptag').value);$('ptag').value=''}});
+$('ptag').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();$('ptag').value.split(',').forEach(addTag);$('ptag').value=''}});
 $('ptag').addEventListener('input',e=>{const v=e.target.value;if(v.includes(',')){v.split(',').forEach(addTag);e.target.value=''}});
 $('ptag').addEventListener('blur',e=>{addTag(e.target.value);e.target.value=''});
 $('ptl').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){tags.splice(+b.dataset.n,1);$('ptg').classList.remove('warn');tl()}});
@@ -630,7 +636,7 @@ await prep(PUB.flatMap(p=>[p.t,p.b,...p.tags]));
 if(tok!==tokn)return;
 document.title=t.mapT+' · Our Streets Trenton';
 const pts=PUB.filter(hasLoc).map(mkCom);
-app.innerHTML=`<div class="th"><h1>${t.mapT}</h1></div><div class="fbar">${viewSw('map')}</div>`+(pts.length?`<div class="pmap" id="pmap" role="region" aria-label="${esc(t.mapLbl)}"></div>`:`<div class="none"><p>${t.noMap}</p><a class="btn" href="#photos">${ic('squares-four')}${t.gridView}</a></div>`);
+app.innerHTML=`<div class="th"><h1>${t.mapT}</h1>${viewSw('map')}</div>`+(pts.length?`<div class="pmap" id="pmap" role="region" aria-label="${esc(t.mapLbl)}"></div>`:`<div class="none"><p>${t.noMap}</p><a class="btn" href="#photos">${ic('squares-four')}${t.gridView}</a></div>`);
 if(!pts.length)return;
 try{await useMap()}catch{$('pmap').textContent=t.err;return}
 if(tok!==tokn)return;
@@ -682,7 +688,7 @@ const mt=dd.err?[]:dd.meetings.filter(m=>dd.links.some(l=>l.meeting_id===m.id&&l
 await prep([w.title,w.short,w.img?.alt,...bodyText(w.body),...rel.flatMap(x=>[x.title,x.short]),...PUB.flatMap(p=>[p.t,p.b,...p.tags]),...mt.map(m=>m.title)]);
 if(tok!==tokn)return;
 document.title=TX(w.title)+' · Our Streets Trenton';
-app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p>${(w.tags||[]).length?`<div class="tags">${w.tags.map(x=>`<a class="tag" href="#tag/${encodeURIComponent(x)}">${ic('tag')}${esc(tagL(x))}</a>`).join('')}</div>`:''}<div class="actions"><a class="btn" href="#photos/${w.cat}/${encodeURIComponent(w.id)}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),'',TX(x.short),'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
+app.innerHTML=`<article class="wiki-article">`+(img?`<figure class="hero">${pic(img.src,960,TX(img.alt||w.title))}<figcaption>${esc(img.credit)}</figcaption></figure>`:'')+`<a class="cat" data-c="${w.cat}" href="#search-${w.cat}">${ic(iconOf(w.cat))}<span>${nameOf(w.cat)}</span>${ic('caret-right')}</a><h1>${esc(TX(w.title))}</h1><p class="lede">${esc(TX(w.short))}</p>${(w.tags||[]).length?`<div class="tags">${w.tags.map(x=>`<a class="tag" href="#tag/${encodeURIComponent(x)}">${ic('tag')}${esc(tagL(x))}</a>`).join('')}</div>`:''}<div class="actions"><a class="btn" href="#photos/${w.cat}/${encodeURIComponent(w.id)}">${ic('images')}${t.seeImg}</a>${mapHref(ph)?`<a class="btn" href="${mapHref(ph)}">${ic('map-pin')}${t.onMap}</a>`:''}<button class="btn" id="shr" type="button">${ic('share-network')}${t.share}</button></div>`+renderBody(w.body)+(ph.length?`<h2 class="rel">${t.photosOf}</h2><div class="gal" id="ag">${ph.map(tile).join('')}</div>`:'')+(rel.length?`<h2 class="rel">${t.related}</h2>`+rel.map(x=>card(iconOf(x.cat),TX(x.title),nameOf(x.cat),TX(x.short),'#wiki/'+x.id,x.img?.src,'res h3')).join(''):'')+`</article>`;
 if(mt.length)app.querySelector('article').insertAdjacentHTML('beforeend',`<h2 class="rel">${t.discussed}</h2>`+mt.map(m=>card('bank',TX(m.title),fmt(m.meeting_date),'','#council/'+m.id,null,'sm')).join(''));
 if(ph.length)bindGal($('ag'),ph);
 bindInl(app.querySelector('article'));
@@ -730,7 +736,7 @@ $('prs').addEventListener('focus',rl);$('prr').addEventListener('pointerdown',e=
 $('prr').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&rel.size<3){rel.add(b.dataset.id);$('prs').value='';rl();$('prs').focus()}});
 $('prc').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){rel.delete(b.dataset.id);rl()}});
 $('pc').addEventListener('change',rl);
-rl();
+rl();refill();
 const bad=file=>!file||!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5242880;
 const why=file=>file&&file.size>5242880?t.big:t.fmt;
 const sub=$('f').querySelector('button[type=submit]');
@@ -782,6 +788,7 @@ const r=await sb.from('submissions').insert({title,caption:caption||null,cat:$('
 if(r.error){await sb.storage.from('submissions').remove([path]);ok.textContent=/rate_limited/.test(r.error.message||'')?t.slow:r.error.code==='42501'?t.limit:t.err;return}
 ok.textContent=t.thanks;
 f.reset();tg.reset();rel=new Set();rl();setLoc(null);$('pprev').hidden=true;
+['ptitle','pcap'].forEach(i=>$(i).dispatchEvent(new Event('input')));
 }catch{ok.textContent=t.err}
 finally{busy=false;sub.disabled=false}
 });
@@ -810,7 +817,7 @@ $('prh').textContent=full?t.relMax:t.artRelHint;
 $('prs').addEventListener('input',rl);$('prs').addEventListener('focus',rl);$('prr').addEventListener('pointerdown',e=>e.preventDefault());$('prs').addEventListener('blur',()=>setTimeout(rl,150));
 $('prr').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&rel.size<3){rel.add(b.dataset.id);$('prs').value='';rl();$('prs').focus()}});
 $('prc').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){rel.delete(b.dataset.id);rl()}});
-rl();
+rl();refill();
 const pv=$('pprev');
 const showPv=src=>{if(pv.src.startsWith('blob:'))URL.revokeObjectURL(pv.src);pv.hidden=!src;pv.src=src||''};
 const drawPicks=()=>{
@@ -896,7 +903,7 @@ ok.textContent='';b.disabled=true;
 const r=await sb.auth.updateUser({password:$('npw').value});
 b.disabled=false;
 if(r.error){const m=(r.error.message||'').toLowerCase();ok.textContent=r.error.code==='same_password'||r.error.code==='weak_password'||m.includes('password')?t.weakPw:t.err;return}
-authMode='in';pages.account();toast(t.pwSaved,()=>{},null);
+authMode='in';pages.account();toast(t.pwSaved);
 });
 return;
 }
@@ -1241,7 +1248,7 @@ if(fail(await sb.from('article_submissions').update({status:'approved'}).eq('id'
 wikiReady=loadWiki();await wikiReady;
 $('aerr').textContent='';
 await draw();
-toast(a.sApp,()=>{},null);
+toast(a.sApp);
 }else if(b.dataset.ar){
 const prev=s.status;
 const set=async st=>{if(fail(await sb.from('article_submissions').update({status:st}).eq('id',s.id)))return;await draw()};
@@ -1349,8 +1356,7 @@ flushUndo();
 if(!sdd.hidden)setSearch(false);
 if(curMap){curMap.remove();curMap=null}
 const n=++tokn;
-const lbd=$('lb');if(lbd&&lbd.open)lbd.close();
-const tgd=$('tgd');if(tgd&&tgd.open)tgd.close();
+document.querySelectorAll('dialog[open]').forEach(d=>d.close());
 if(!app.innerHTML)app.innerHTML=`<div class="none">${T().loading}</div>`;
 const slow=await Promise.race([wikiReady.then(()=>0),new Promise(r=>setTimeout(()=>r(1),4000))]);
 if(slow)wikiReady.then(()=>route());
@@ -1409,8 +1415,8 @@ cur=h;
 back.hidden=true;brand.hidden=false;
 views[h]();
 }
-document.title=(h.startsWith('wiki/')?TX((WIKI.find(x=>x.id===h.slice(5))||{}).title||'')||T().wiki:h==='search-all'?T().search:h.startsWith('search-')?nameOf(h.slice(7)==='all'||CATS.some(x=>x.id===h.slice(7))?h.slice(7):'all'):(T()[PAGES.includes(h)||SECTIONS.includes(h)?h:'council']||T().ad.admin))+' · Our Streets Trenton';
-if(h.startsWith('tag/')){let n=T().photos;try{n=TX(decodeURIComponent(h.slice(4)))}catch{}document.title=n+' · Our Streets Trenton'}
+document.title=(h.startsWith('wiki/')?TX((WIKI.find(x=>x.id===h.slice(5))||{}).title||'')||T().wiki:h==='search-all'?T().search:h.startsWith('search-')?(CATS.some(x=>x.id===h.slice(7))?nameOf(h.slice(7)):T().search):(T()[PAGES.includes(h)||SECTIONS.includes(h)?h:'council']||T().ad.admin))+' · Our Streets Trenton';
+if(h.startsWith('tag/')){let n=T().photos;try{n=tagL(decodeURIComponent(h.slice(4)))}catch{}document.title=n+' · Our Streets Trenton'}
 if(h==='wiki'||h==='photos'||h.startsWith('map')||h.startsWith('search-')||h.startsWith('tag/'))app.dataset.wide='1';else delete app.dataset.wide;
 nav();
 renderDrawer();
@@ -1465,6 +1471,8 @@ langMenu.addEventListener('click',e=>{
 const b=e.target.closest('button');
 if(!b)return;
 lang=b.dataset.l;
+// switching language re-renders the page, so carry over what was typed into a contribute form
+if(page.startsWith('contribute'))keep=[...app.querySelectorAll('form input[id],form textarea[id],form select[id]')].filter(i=>i.value&&!['file','hidden'].includes(i.type)&&!['hp','ptag','prs'].includes(i.id)).map(i=>[i.id,i.value]);
 $('skip').textContent=T().skip;
 try{localStorage.setItem('lang',lang)}catch{}
 route();

@@ -44,7 +44,7 @@ Other fixed values: scrim `rgba(16,36,26,.3)`; photo caption gradient `transpare
 - Touch targets: 48px buttons, 56px inputs and primary buttons, 56px nav items, 44-46px chips.
 
 ## Elevation and glass
-- Header: `--glass`, blur 18px, saturate 1.5, 1px `--line` bottom border, sticky.
+- Header: `--glass`, blur 18px, saturate 1.5, 1px `--line` bottom border, sticky. Its controls always align to the wide column, so they don't shift between narrow and wide pages.
 - Floating nav pill: bottom center, 400px max, `--glass`, blur 20px, shadow `0 8px 28px rgba(16,60,36,.12)`.
 - Drawer: solid `--bg` (no see-through). Language menu: `--glass2`, blur 18px, shadow `0 12px 32px rgba(16,60,36,.12)`.
 - Cards are flat: 1px border, no shadow.
@@ -57,17 +57,17 @@ Other fixed values: scrim `rgba(16,36,26,.3)`; photo caption gradient `transpare
   - `.media` image on top at 16:10, text below.
   - `.lead` larger title, no thumb (Council meeting).
   - `.sm` compact, no thumb ("Discussed at" meeting links on wiki articles).
-- **View switch `.vsw`:** icon-only Grid/Map pair (labels in `aria-label`), at the right end of the filter bar `.fbar` beside the chips on Photos and Map.
+- **View switch `.vsw`:** icon-only Grid/Map pair (labels in `aria-label`), at the right end of the filter bar `.fbar` beside the chips on Photos, and beside the h1 in `.th` on Map.
 - **Page header `.th`:** h1 plus one labeled action (Photos: "Add photo"); wraps below the h1 when narrow.
 - **Accessibility hint `#axHint`:** one compact row (text, Adjust, close icon) under the header, shown only on the first page of a first visit; navigating away dismisses it for good.
 - **Photo picker `.drop`:** dashed `--lane` box with a camera icon that becomes a preview once a photo is chosen.
 - **Thumb `.thumb`:** tile-colored box with centered Phosphor icon, or an image. Falls back to the category icon when no image.
-- **Photo tile `.shot`:** square, cover image, bottom gradient caption.
+- **Photo tile `.shot`:** square, cover image, bottom gradient caption clamped to 2 lines (full title in the lightbox).
 - **Row `.row`:** horizontal snap scroller on phones, 3-column grid from 900px.
 - **Nav pill `#tabs`:** all three sections, current marked by `aria-current` with tile background and accent text.
 - **Drawer:** left, 310px max, slides in with 250ms ease; scrim behind it. Page content is inert while open.
 - **Skip button `.skip`:** hidden above the screen until focused.
-- **Form field `.field`:** label above, 56px input, 12px radius, hairline border.
+- **Form field `.field`:** label above, 56px input, 12px radius, hairline border. Selects carry a caret on the right.
 - **Admin:** chip tabs, hairline-separated rows `.arow`, filter input, error banner `#aerr`.
 
 ## Signature: lane lines and category tints
